@@ -1,6 +1,6 @@
 {
-  "version": "1.036",
-  "notes": "v1.036: Ap dung 100% bo cuc tuy chinh (3 giao dien + Menu nhanh 6 hang de bam); dong bo toc do BYD OBD khop 1:1 voi ODO & Cruise (43/394); gop OBD Xe xang + Spark/Fadil thanh 1 muc XE XANG; thong so xe xang chi hien icon + so; chi hien 1 so PRNDL dang dung can giua khi OBD doc duoc.",
+  "version": "1.039",
+  "notes": "v1.039: Bo sung day du 12 bien bao QCVN 41 (P.102 Cam nguoc chieu, P.101 Duong cam, DP.134 Het gioi han, P.106a Cam tai, P.126 Cam tai vuot, Cam di thang, Cam coi, STOP, Nguoi di bo, Truong hoc, Duong tron, Vong xuyen); can deu BT/WiFi/OBD khong chong de; bien so dong ty le; Menu nhanh gon ro.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

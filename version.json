@@ -1,0 +1,8 @@
+{
+  "version": "1.033",
+  "notes": "v1.033: Mat dong ho kim AR cho tu dong sau 15s (va che do chi dong ho cho mach chua khoa); o to 3D kem den phanh LED sang & bien so khu rang cua muot tuy chinh 10 ky tu tren Web (mac dinh VN6666); sua loi Cruise thap hon 2 km/h & khoa mutex NVS chong xung dot da nhan.",
+  "v1": "firmware/byd_hud_v1_ota.ebin",
+  "v2": "firmware/byd_hud_v2_ota.ebin",
+  "v1_enc": "firmware/byd_hud_v1_ota.ebin",
+  "v2_enc": "firmware/byd_hud_v2_ota.ebin"
+}

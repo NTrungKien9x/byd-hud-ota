@@ -1,6 +1,6 @@
 {
-  "version": "1.034",
-  "notes": "v1.034: Chinh lai vi tri BT/WiFi/OBD khong chong de tren ca 3 giao dien; mac dinh bat WiFi & tat OBD khi nap moi; sua loi OTA flash cho mach ban cu (<=v1.029); dong ho kim AR cho 15s, o to 3D den phanh LED + bien so muot tuy chinh 10 ky tu.",
+  "version": "1.035",
+  "notes": "v1.035: Tich hop san cau hinh GM Spark/Fadil (LIM, Cruise, can so P/R/N/D/L, nhiet do dau CVT 221940, dau may 015C, ODO 01A6, den phanh 3D 0x0F1); bam 2 lan man hinh chuyen 3 che do thong so tren ca 3 giao dien; cap nhat /test va nut do GM tren /rx.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

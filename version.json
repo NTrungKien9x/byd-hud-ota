@@ -1,8 +1,8 @@
 {
-  "version": "1.033",
-  "notes": "v1.033: Mat dong ho kim AR cho tu dong sau 15s (va che do chi dong ho cho mach chua khoa); o to 3D kem den phanh LED sang & bien so khu rang cua muot tuy chinh 10 ky tu tren Web (mac dinh VN6666); sua loi Cruise thap hon 2 km/h & khoa mutex NVS chong xung dot da nhan.",
-  "v1": "firmware/byd_hud_v1_ota.ebin",
-  "v2": "firmware/byd_hud_v2_ota.ebin",
+  "version": "1.034",
+  "notes": "v1.034: Chinh lai vi tri BT/WiFi/OBD khong chong de tren ca 3 giao dien; mac dinh bat WiFi & tat OBD khi nap moi; sua loi OTA flash cho mach ban cu (<=v1.029); dong ho kim AR cho 15s, o to 3D den phanh LED + bien so muot tuy chinh 10 ky tu.",
+  "v1": "firmware/byd_hud_v1_ota.bin",
+  "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin"
 }

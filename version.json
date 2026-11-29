@@ -1,6 +1,6 @@
 {
-  "version": "1.035",
-  "notes": "v1.035: Tich hop san cau hinh GM Spark/Fadil (LIM, Cruise, can so P/R/N/D/L, nhiet do dau CVT 221940, dau may 015C, ODO 01A6, den phanh 3D 0x0F1); bam 2 lan man hinh chuyen 3 che do thong so tren ca 3 giao dien; cap nhat /test va nut do GM tren /rx.",
+  "version": "1.036",
+  "notes": "v1.036: Ap dung 100% bo cuc tuy chinh (3 giao dien + Menu nhanh 6 hang de bam); dong bo toc do BYD OBD khop 1:1 voi ODO & Cruise (43/394); gop OBD Xe xang + Spark/Fadil thanh 1 muc XE XANG; thong so xe xang chi hien icon + so; chi hien 1 so PRNDL dang dung can giua khi OBD doc duoc.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

@@ -1,6 +1,6 @@
 {
-  "version": "1.039",
-  "notes": "v1.039: Bo sung day du 12 bien bao QCVN 41 (P.102 Cam nguoc chieu, P.101 Duong cam, DP.134 Het gioi han, P.106a Cam tai, P.126 Cam tai vuot, Cam di thang, Cam coi, STOP, Nguoi di bo, Truong hoc, Duong tron, Vong xuyen); can deu BT/WiFi/OBD khong chong de; bien so dong ty le; Menu nhanh gon ro.",
+  "version": "1.040",
+  "notes": "v1.040: Can chinh co so toc do toi da khong chen de ten duong & dong so PRND; sua triet de loi trung bien & xung dot Cam vuot/Het cam vuot cung luc tu VietMap Live; du 47 bien bao QCVN 41:2019.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

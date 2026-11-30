@@ -1,6 +1,6 @@
 {
   "version": "1.040",
-  "notes": "v1.040: Can chinh co so toc do toi da khong chen de ten duong & dong so PRND; sua triet de loi trung bien & xung dot Cam vuot/Het cam vuot cung luc tu VietMap Live; du 47 bien bao QCVN 41:2019.",
+  "notes": "v1.040: Them giao dien Xe xang Sport (VinFast Fadil 3D doi mau son qua Web, vong cung RPM tu chuyen toc do khi mat OBD, tu dong thay the chong lop bien bao <-> xang/nuoc mat, xADAS nhay do cung vach lan duong, luan phien 15s dong ho/tieu hao, dieu huong kem lan duong); du 47 bien bao QCVN 41:2019 & sua trung bien VietMap Live.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

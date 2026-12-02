@@ -1,6 +1,6 @@
 {
-  "version": "1.045",
-  "notes": "v1.045: Nang cap bo 26 bieu tuong o to 3D chan thuc theo 8 hang xe (BYD [Dolphin 2026, Atto 3, Seal], Lynk & Co, Omoda & Jaecoo, VinFast du bo [Fadil, Minio Green VF 2, VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Limo Green MPV 7], Hyundai, Honda, Kia, Toyota), chon hang/dong xe & doi mau son truc quan tren Web; bien so 1:1 sieu gon 3x5 khop dung hoc bien so xe; chuan hoa bo giai ma CAN Fadil 2021.",
+  "version": "1.046",
+  "notes": "v1.046: Nang cap bo 26 bieu tuong o to 3D chan thuc theo 8 hang xe (BYD [Dolphin 2026, Atto 3, Seal], Lynk & Co, Omoda & Jaecoo, VinFast du bo [Fadil, Minio Green VF 2, VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Limo Green MPV 7], Hyundai, Honda, Kia, Toyota), chon hang/dong xe & doi mau son truc quan tren Web; bien so 1:1 sieu gon 3x5 khop dung hoc bien so xe; chuan hoa bo giai ma CAN Fadil 2021.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

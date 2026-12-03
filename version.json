@@ -1,6 +1,6 @@
 {
-  "version": "1.052",
-  "notes": "v1.052: Them hien thi anh giao lo thuc te 3D (Junction View) qua che do VietMap H50 (co ACK chunk + PSRAM 240x140); them popup o to 3D mo cua to giua man hinh theo dung dong xe & mau son dang chon (doc OBD da hang, dung vi tri 6 cua, tu tat khi dong); cap nhat Sport Chrono vung do EV 25-40 kW, hien dia chi IP WiFi tren menu nhanh, toi uu song BLE H50 + xADAS.",
+  "version": "1.053",
+  "notes": "v1.053: Them hien thi anh giao lo thuc te 3D (Junction View) qua che do VietMap H50 (co ACK chunk + PSRAM 240x140); them popup o to 3D mo cua to giua man hinh theo dung dong xe & mau son dang chon (doc OBD da hang, dung vi tri 6 cua, tu tat khi dong); cap nhat Sport Chrono vung do EV 25-40 kW, hien dia chi IP WiFi tren menu nhanh, toi uu song BLE H50 + xADAS.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

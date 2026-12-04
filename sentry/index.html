@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NTK SentryEV" />
+  <meta name="theme-color" content="#060A13" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>NTK SentryEV · Điều khiển xe iOS &amp; Android</title>
+  <style>
+    :root {
+      --bg: #060A13;
+      --card: #0E1729;
+      --card2: #131F36;
+      --border: #1E2E4A;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #38BDF8;
+      --green: #34D399;
+      --red: #EF4444;
+      --amber: #FBBF24;
+      --blue: #2563EB;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      min-height: 100%; overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 520px; margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--card2);
+      border: 1px solid var(--border); display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .pill {
+      padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .pill.on { color: #FCA5A5; background: rgba(239,68,68,.18); border-color: rgba(239,68,68,.55); }
+    .pill.live { color: var(--green); background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.45); }
+    .pill.demo { color: var(--amber); background: rgba(251,191,36,.12); border-color: rgba(251,191,36,.45); }
+
+    .banner {
+      background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.35);
+      color: #FDE68A; border-radius: 12px; padding: 9px 12px; font-size: 12px;
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .banner button {
+      background: rgba(251,191,36,.22); border: 1px solid rgba(251,191,36,.5);
+      color: #FEF3C7; border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card), #0A1120);
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: .6px;
+      text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between;
+    }
+
+    /* Telemetry hero */
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .stat-val { font-size: 19px; font-weight: 800; color: var(--text); }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
+    .soc-bar-wrap { height: 7px; border-radius: 99px; background: #1E293B; overflow: hidden; margin-bottom: 10px; }
+    .soc-bar { height: 100%; width: 78%; background: linear-gradient(90deg, #10B981, #38BDF8); transition: width .35s; }
+    .sub-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 11px; text-align: center;
+    }
+    .sub-strip div {
+      background: rgba(255,255,255,.025); border-radius: 8px; padding: 6px 4px;
+    }
+    .sub-strip b { display: block; font-size: 13px; color: #E2E8F0; }
+    .sub-strip span { color: var(--muted); font-size: 10px; }
+
+    /* Studio Car + 4-corner TPMS */
+    .car-stage {
+      position: relative; height: 245px; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(56,189,248,.12), transparent 68%);
+      border-radius: 14px; overflow: hidden;
+    }
+    .car-stage img {
+      height: 222px; width: auto; object-fit: contain; border-radius: 14px;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.65));
+    }
+    .tpms {
+      position: absolute; background: rgba(10,17,32,.88); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 9px; font-size: 11px; font-weight: 700; min-width: 78px;
+      text-align: center; backdrop-filter: blur(6px);
+    }
+    .tpms small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .tpms.ok { color: var(--green); }
+    .tpms.low { color: var(--red); border-color: rgba(239,68,68,.6); }
+    .tpms-fl { top: 14px; left: 8px; }
+    .tpms-fr { top: 14px; right: 8px; }
+    .tpms-rl { bottom: 14px; left: 8px; }
+    .tpms-rr { bottom: 14px; right: 8px; }
+
+    .door-pill {
+      margin-top: 10px; text-align: center; font-size: 12px; font-weight: 700;
+      padding: 8px; border-radius: 10px; background: rgba(52,211,153,.10); color: var(--green);
+    }
+    .door-pill.open { background: rgba(239,68,68,.16); color: #FCA5A5; }
+
+    /* Controls */
+    .btn {
+      width: 100%; border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      border-radius: 12px; padding: 13px 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: transform .08s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); opacity: .88; }
+    .btn-sentry-off { background: linear-gradient(135deg, #059669, #10B981); border-color: #34D399; color: #fff; font-size: 14px; }
+    .btn-sentry-on { background: linear-gradient(135deg, #B91C1C, #EF4444); border-color: #F87171; color: #fff; font-size: 14px; }
+    .btn-blue { background: linear-gradient(135deg, #1D4ED8, #2563EB); border-color: #60A5FA; color: #fff; }
+    .btn-red { background: linear-gradient(135deg, #991B1B, #DC2626); border-color: #F87171; color: #fff; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .ac-row { display: grid; grid-template-columns: 1fr 52px 52px; gap: 8px; margin-top: 8px; }
+
+    /* GPS Row */
+    .gps-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(56,189,248,.07); border: 1px solid rgba(56,189,248,.25);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .gps-row .coords { font-size: 12px; color: #CBD5E1; font-family: ui-monospace, monospace; }
+    .gps-row a {
+      text-decoration: none; background: var(--blue); color: #fff; padding: 8px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+
+    /* Camera 360 Tab */
+    .cam-frame {
+      width: 100%; aspect-ratio: 16/9; background: #02050B; border-radius: 12px;
+      overflow: hidden; position: relative; border: 1px solid var(--border);
+    }
+    .cam-frame img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease;
+      transform-origin: 0 0; display: block;
+    }
+    .cam-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: var(--muted); font-size: 12px;
+      padding: 16px; text-align: center;
+    }
+    .quad-bar { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .quad-btn {
+      padding: 9px 4px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--muted); font-size: 11px; font-weight: 700;
+    }
+    .quad-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(56,189,248,.14); }
+
+    /* Clips */
+    .clip-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 10px; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .clip-item:last-child { border-bottom: none; }
+    .clip-name { font-size: 13px; font-weight: 700; word-break: break-all; }
+    .clip-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Settings inputs */
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #070D19; color: var(--text); font-size: 14px; outline: none;
+    }
+    .field input:focus { border-color: var(--cyan); }
+    .guide-box {
+      font-size: 12px; color: #CBD5E1; line-height: 1.55; background: #070D19;
+      border-radius: 10px; padding: 10px 12px; border: 1px solid var(--border);
+    }
+
+    /* Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(9, 14, 26, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      display: flex; justify-content: space-around; max-width: 520px; margin: 0 auto;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 12px;
+      cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--cyan); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .toast {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      background: rgba(15, 23, 42, 0.96); border: 1px solid var(--cyan);
+      color: #F8FAFC; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; max-width: 90%; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Clip viewer modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 120;
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.show { display: flex; }
+    .modal video, .modal img { max-width: 100%; max-height: 75vh; border-radius: 12px; background: #000; }
+    .modal .close-btn { margin-top: 14px; width: auto; padding: 10px 26px; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-dot">🛡</div>
+      <div>
+        <h1 id="hdrCarId">NTK SentryEV</h1>
+        <small id="hdrSub">Đang khởi tạo kết nối xe...</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span id="pillConn" class="pill demo">DEMO</span>
+      <span id="pillSentry" class="pill">● CHỜ</span>
+    </div>
+  </div>
+
+  <div id="demoBanner" class="banner" style="display:none;">
+    <span>Đang chạy <b>Chế độ Demo</b>. Nhập IP xe (WiFi) hoặc URL 4G Relay để điều khiển xe thật.</span>
+    <button onclick="switchTab('settings')">Kết nối</button>
+  </div>
+
+  <!-- TAB 1: VEHICLE CONTROL -->
+  <section id="tab-car" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>THÔNG SỐ XE BYD THỜI GIAN THỰC</span>
+        <span id="lblUpdated">--:--:--</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="valSoc" style="color:var(--green);">--%</div>
+          <div class="stat-lbl" id="lblCharge">Pin cao áp SOC</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="valRng" style="color:var(--cyan);">-- km</div>
+          <div class="stat-lbl">Quãng đường</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="valGear">P</div>
+          <div class="stat-lbl" id="lblSpd">0 km/h</div>
+        </div>
+      </div>
+      <div class="soc-bar-wrap"><div id="socBar" class="soc-bar"></div></div>
+      <div class="sub-strip">
+        <div><b id="valPwr">-- kW</b><span>Công suất</span></div>
+        <div><b id="valV12">-- V</b><span>Ắc quy 12V</span></div>
+        <div><b id="valOdo">--</b><span>ODO km</span></div>
+        <div><b id="valTemps">--/--°C</b><span>Trong/Ngoài</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>ÁP SUẤT LỐP TPMS &amp; TRẠNG THÁI 6 CỬA</span>
+        <span id="lblLockState">🔒 Đã khóa</span>
+      </div>
+      <div class="car-stage">
+        <img src="./car_ev_topdown.jpg" alt="EV Top-Down" />
+        <div id="tpmsFL" class="tpms tpms-fl ok">FL -- bar<small>--°C</small></div>
+        <div id="tpmsFR" class="tpms tpms-fr ok">FR -- bar<small>--°C</small></div>
+        <div id="tpmsRL" class="tpms tpms-rl ok">RL -- bar<small>--°C</small></div>
+        <div id="tpmsRR" class="tpms tpms-rr ok">RR -- bar<small>--°C</small></div>
+      </div>
+      <div id="doorPill" class="door-pill">✓ Tất cả 6 cửa đã đóng kín</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>ĐIỀU KHIỂN TỪ XA 1 CHẠM</span>
+        <span id="lblEvents">Sự kiện: 0</span>
+      </div>
+      <button id="btnSentryToggle" class="btn btn-sentry-off" onclick="toggleSentry()">🛡 BẬT CHẾ ĐỘ CANH GÁC SENTRY 24/7</button>
+      <div class="grid2">
+        <button class="btn btn-blue" onclick="sendCmd('lock')">🔒 Khóa cửa</button>
+        <button class="btn" onclick="sendCmd('unlock')">🔓 Mở khóa</button>
+      </div>
+      <div class="ac-row">
+        <button id="btnAcToggle" class="btn" onclick="sendCmd('ac_toggle')">❄ Điều hòa A/C (23°C)</button>
+        <button class="btn" onclick="sendCmd('ac_down')">−</button>
+        <button class="btn" onclick="sendCmd('ac_up')">+</button>
+      </div>
+      <div class="grid2">
+        <button class="btn" onclick="sendCmd('win_close')">⬆ Đóng 4 kính</button>
+        <button class="btn" onclick="sendCmd('win_open')">⬇ Hạ thông gió</button>
+      </div>
+      <div class="grid2">
+        <button class="btn btn-red" onclick="sendCmd('flash')">🚨 Nháy đèn tìm xe</button>
+        <button class="btn" onclick="sendCmd('trunk')">📦 Mở cốp sau</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>VỊ TRÍ GPS ĐỊNH VỊ XE</span></div>
+      <div class="gps-row">
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:2px;">Tọa độ GPS hiện tại</div>
+          <div id="valGps" class="coords">Chưa có tín hiệu GPS</div>
+        </div>
+        <a id="btnOpenMaps" href="#" target="_blank" rel="noopener">📍 Mở Bản đồ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LIVE CAMERA 360 -->
+  <section id="tab-cam" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>CAMERA 360° TRỰC TIẾP TỪ XE</span>
+        <span id="lblCamStatus">Sẵn sàng</span>
+      </div>
+      <div class="cam-frame">
+        <img id="camImg" alt="Camera 360 Live" style="display:none;" />
+        <div id="camPlaceholder" class="cam-placeholder">
+          <div style="font-size:28px;margin-bottom:6px;">📷</div>
+          <div>Chưa có khung hình Camera 360°.<br/>Mở app NTK SentryEV trên màn hình xe BYD và bấm <b>Chụp mới</b>.</div>
+        </div>
+      </div>
+      <div class="quad-bar">
+        <button class="quad-btn active" onclick="setQuad(0, this)">4 Mắt</button>
+        <button class="quad-btn" onclick="setQuad(1, this)">Trước</button>
+        <button class="quad-btn" onclick="setQuad(2, this)">Sau</button>
+        <button class="quad-btn" onclick="setQuad(3, this)">Trái</button>
+        <button class="quad-btn" onclick="setQuad(4, this)">Phải</button>
+      </div>
+      <div class="grid2" style="margin-top:10px;">
+        <button class="btn btn-blue" onclick="refreshCameraNow()">📸 Chụp / Tải ảnh mới</button>
+        <button class="btn btn-red" onclick="sendCmd('alert_test')">👁 Bật mắt đỏ cảnh báo</button>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);text-align:center;" id="lblLastEvent">
+        Sự kiện gần nhất: Chưa có
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SAVED CLIPS -->
+  <section id="tab-clips" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>KHO VIDEO &amp; ẢNH SỰ KIỆN SENTRY</span>
+        <button onclick="loadClips()" style="background:none;border:none;color:var(--cyan);font-size:11px;font-weight:800;cursor:pointer;">↻ Làm mới</button>
+      </div>
+      <div id="clipsList">
+        <div style="padding:18px;text-align:center;color:var(--muted);font-size:12px;">
+          Đang tải danh sách clip từ xe...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CONNECTION & INSTALL GUIDE -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span>CẤU HÌNH KẾT NỐI XE (iOS &amp; ANDROID)</span></div>
+      <div class="field">
+        <label>Chế độ kết nối</label>
+        <select id="inpMode" onchange="toggleModeFields()">
+          <option value="local">WiFi / Hotspot trực tiếp tới xe (:8787)</option>
+          <option value="relay">4G Cloud Relay (Điều khiển từ xa mọi nơi)</option>
+          <option value="demo">Chế độ Demo (Chạy thử giao diện)</option>
+        </select>
+      </div>
+      <div class="field" id="grpLocalUrl">
+        <label>Địa chỉ IP xe BYD (xem trong Tab ⚙ Cài đặt trên màn hình xe)</label>
+        <input id="inpLocalUrl" type="url" placeholder="http://192.168.43.1:8787" />
+      </div>
+      <div class="field" id="grpRelayUrl">
+        <label>URL 4G Cloud Relay (Cloudflare Worker)</label>
+        <input id="inpRelayUrl" type="url" placeholder="https://ntk-sentry-relay.yourname.workers.dev" />
+      </div>
+      <div class="grid2" style="margin-top:0;">
+        <div class="field">
+          <label>Mã xe (Car ID)</label>
+          <input id="inpCarId" type="text" placeholder="BYD-01" />
+        </div>
+        <div class="field">
+          <label>Mã PIN bảo mật</label>
+          <input id="inpPin" type="password" inputmode="numeric" placeholder="123456" />
+        </div>
+      </div>
+      <div class="grid2">
+        <button class="btn btn-blue" onclick="saveSettings()">💾 Lưu &amp; Kết nối</button>
+        <button class="btn" onclick="pingServer()">⚡ Kiểm tra Ping</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>CÀI THÀNH APP TRÊN IPHONE &amp; ANDROID</span></div>
+      <div class="guide-box">
+        <b>📱 Trên iPhone (iOS Safari):</b><br/>
+        1. Mở link này bằng <b>Safari</b>.<br/>
+        2. Bấm nút <b>Chia sẻ (↑)</b> ở cạnh dưới → chọn <b>Thêm vào MH chính (Add to Home Screen)</b>.<br/>
+        3. Mở icon <b>NTK SentryEV</b> ngoài màn hình chính như app App Store (toàn màn hình, không cần tài khoản Apple \$99).<br/><br/>
+        <b>🤖 Trên Android (Chrome):</b><br/>
+        1. Mở bằng <b>Chrome</b> → bấm menu <b>⋮</b> → chọn <b>Cài đặt ứng dụng / Thêm vào MH chính</b>.<br/><br/>
+        <b>📶 2 Cách kết nối xe:</b><br/>
+        • <b>WiFi / Hotspot trực tiếp:</b> Nối điện thoại vào WiFi/Hotspot của xe rồi mở đúng địa chỉ <code>http://&lt;IP_XE&gt;:8787</code> (xem Live 360° &amp; tải Video MP4 cực nhanh, 0 tốn 4G).<br/>
+        • <b>4G từ xa mọi nơi:</b> Triển khai 1 file <code>cloudflare_worker_relay.js</code> miễn phí + điền Telegram Bot để nhận ảnh báo động tức thì về điện thoại.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="car" onclick="switchTab('car')"><span class="ico">🚗</span>Xe</button>
+  <button class="nav-item" data-tab="cam" onclick="switchTab('cam')"><span class="ico">📷</span>Cam 360°</button>
+  <button class="nav-item" data-tab="clips" onclick="switchTab('clips')"><span class="ico">🎞</span>Clip</button>
+  <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙</span>Kết nối</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<div id="clipModal" class="modal" onclick="closeClipModal(event)">
+  <div id="clipModalBody"></div>
+  <button class="btn btn-blue close-btn" onclick="closeClipModal()">Đóng</button>
+</div>
+
+<script>
+const LS_KEY = 'ntk_sentryev_remote_cfg_v110';
+const isServedFromCar = (location.port === '8787');
+
+let cfg = {
+  mode: isServedFromCar ? 'local' : 'demo',
+  localUrl: isServedFromCar ? location.origin : 'http://192.168.43.1:8787',
+  relayUrl: '',
+  carId: 'BYD-01',
+  pin: '123456',
+};
+
+let demoState = {
+  armed: false, events: 2, lastEvent: 'Phát hiện người đi sát cửa trái (Demo)',
+  cam: 'BYD AVM 360° (Demo)', clips: 3, bydHal: true,
+  spd: 0, soc: 82, rng: 342, pwr: 0.4, v12: 13.8, odo: 14820, gear: 'P',
+  locked: true, door: 0, acOn: false, acTemp: 23, cabinTemp: 29, outTemp: 33,
+  charging: false, tpmsP: [248, 250, 245, 246], tpmsT: [31, 31, 30, 30],
+  lat: 21.028511, lng: 105.804817
+};
+
+let curState = { ...demoState };
+let activeTab = 'car';
+let activeQuad = 0;
+
+function loadCfg() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (saved) cfg = { ...cfg, ...saved };
+    if (isServedFromCar) {
+      cfg.mode = 'local';
+      cfg.localUrl = location.origin;
+    }
+  } catch (e) {}
+  document.getElementById('inpMode').value = cfg.mode;
+  document.getElementById('inpLocalUrl').value = cfg.localUrl;
+  document.getElementById('inpRelayUrl').value = cfg.relayUrl;
+  document.getElementById('inpCarId').value = cfg.carId;
+  document.getElementById('inpPin').value = cfg.pin;
+  toggleModeFields();
+}
+
+function toggleModeFields() {
+  const m = document.getElementById('inpMode').value;
+  document.getElementById('grpLocalUrl').style.display = (m === 'local') ? 'block' : 'none';
+  document.getElementById('grpRelayUrl').style.display = (m === 'relay') ? 'block' : 'none';
+}
+
+function saveSettings() {
+  cfg.mode = document.getElementById('inpMode').value;
+  cfg.localUrl = document.getElementById('inpLocalUrl').value.trim().replace(/\/+$/, '');
+  cfg.relayUrl = document.getElementById('inpRelayUrl').value.trim().replace(/\/+$/, '');
+  cfg.carId = document.getElementById('inpCarId').value.trim() || 'BYD-01';
+  cfg.pin = document.getElementById('inpPin').value.trim() || '123456';
+  localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+  toast('Đã lưu cấu hình kết nối');
+  pollStatus();
+  switchTab('car');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function switchTab(name) {
+  activeTab = name;
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  if (name === 'cam') refreshCameraNow();
+  if (name === 'clips') loadClips();
+}
+
+function apiUrl(kind, extraQuery = '') {
+  const pinQ = 'pin=' + encodeURIComponent(cfg.pin) + (extraQuery ? '&' + extraQuery : '');
+  if (cfg.mode === 'local') {
+    return `${cfg.localUrl}/api/${kind}?${pinQ}`;
+  }
+  return `${cfg.relayUrl}/api/car/${encodeURIComponent(cfg.carId)}/${kind}?${pinQ}`;
+}
+
+async function pingServer() {
+  if (cfg.mode === 'demo') return toast('Đang ở chế độ Demo');
+  const u = (cfg.mode === 'local' ? cfg.localUrl : cfg.relayUrl) + '/api/ping';
+  try {
+    const r = await fetch(u, { cache: 'no-store' });
+    const j = await r.json();
+    toast(j.ok ? 'Kết nối thành công! (' + (j.app || j.service || 'OK') + ')' : 'Phản hồi lỗi');
+  } catch (e) {
+    toast('Không kết nối được: ' + e.message);
+  }
+}
+
+async function pollStatus() {
+  document.getElementById('hdrCarId').textContent = 'NTK SentryEV · ' + cfg.carId;
+  document.getElementById('demoBanner').style.display = (cfg.mode === 'demo') ? 'flex' : 'none';
+
+  if (cfg.mode === 'demo') {
+    renderStatus(demoState, 'DEMO');
+    return;
+  }
+
+  try {
+    const res = await fetch(apiUrl('status'), { cache: 'no-store' });
+    if (res.status === 401) {
+      setConnBadge('SAI PIN', 'on');
+      document.getElementById('hdrSub').textContent = 'Sai mã PIN — vào Tab Kết nối để sửa';
+      return;
+    }
+    const data = await res.json();
+    if (!res.ok || data.ok === false) throw new Error(data.error || ('HTTP ' + res.status));
+    curState = data;
+    renderStatus(data, cfg.mode === 'local' ? 'WiFi LIVE' : '4G LIVE');
+  } catch (e) {
+    setConnBadge('OFFLINE', 'on');
+    document.getElementById('hdrSub').textContent = 'Mất kết nối xe: ' + e.message;
+  }
+}
+
+function setConnBadge(text, cls) {
+  const p = document.getElementById('pillConn');
+  p.textContent = text;
+  p.className = 'pill ' + cls;
+}
+
+function renderStatus(s, modeLabel) {
+  setConnBadge(modeLabel, modeLabel === 'DEMO' ? 'demo' : 'live');
+  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+  document.getElementById('lblUpdated').textContent = nowStr;
+  document.getElementById('hdrSub').textContent = s.bydHal ? 'BYD DiLink HAL trực tuyến' : 'Chế độ chuẩn (không thấy BYD HAL)';
+
+  const armed = Boolean(s.armed);
+  const pillS = document.getElementById('pillSentry');
+  pillS.textContent = armed ? '● SENTRY ON' : '● CHỜ';
+  pillS.className = 'pill ' + (armed ? 'on' : '');
+  const btnS = document.getElementById('btnSentryToggle');
+  btnS.textContent = armed ? '🔴 TẮT CANH GÁC SENTRY 24/7' : '🛡 BẬT CHẾ ĐỘ CANH GÁC SENTRY 24/7';
+  btnS.className = 'btn ' + (armed ? 'btn-sentry-on' : 'btn-sentry-off');
+
+  const soc = (typeof s.soc === 'number' && s.soc >= 0) ? s.soc : null;
+  document.getElementById('valSoc').textContent = soc !== null ? (soc + '%') : '--%';
+  document.getElementById('socBar').style.width = (soc !== null ? Math.min(100, soc) : 0) + '%';
+  document.getElementById('lblCharge').textContent = s.charging ? '⚡ Đang sạc pin' : 'Pin cao áp SOC';
+
+  document.getElementById('valRng').textContent = (s.rng >= 0) ? (s.rng + ' km') : '-- km';
+  document.getElementById('valGear').textContent = s.gear || 'P';
+  document.getElementById('lblSpd').textContent = (s.spd >= 0 ? s.spd : 0) + ' km/h';
+
+  document.getElementById('valPwr').textContent = (s.pwr !== null && s.pwr !== undefined) ? (s.pwr + ' kW') : '-- kW';
+  document.getElementById('valV12').textContent = (s.v12 !== null && s.v12 !== undefined) ? (s.v12 + ' V') : '-- V';
+  document.getElementById('valOdo').textContent = (s.odo >= 0) ? Number(s.odo).toLocaleString('vi-VN') : '--';
+  const cT = (s.cabinTemp > -40) ? s.cabinTemp : '--';
+  const oT = (s.outTemp > -40) ? s.outTemp : '--';
+  document.getElementById('valTemps').textContent = `${cT}/${oT}°C`;
+
+  document.getElementById('lblLockState').textContent = s.locked ? '🔒 Đã khóa' : '🔓 Đang mở';
+  document.getElementById('btnAcToggle').textContent = (s.acOn ? '❄ Tắt A/C (' : '❄ Bật A/C (') + (s.acTemp || 23) + '°C)';
+  document.getElementById('lblEvents').textContent = 'Sự kiện: ' + (s.events || 0);
+  document.getElementById('lblCamStatus').textContent = s.cam || 'Sẵn sàng';
+  document.getElementById('lblLastEvent').textContent = 'Sự kiện gần nhất: ' + (s.lastEvent || 'Chưa có');
+
+  const tp = s.tpmsP || [-1,-1,-1,-1];
+  const tt = s.tpmsT || [-99,-99,-99,-99];
+  setTpms('tpmsFL', 'FL', tp[0], tt[0]);
+  setTpms('tpmsFR', 'FR', tp[1], tt[1]);
+  setTpms('tpmsRL', 'RL', tp[2], tt[2]);
+  setTpms('tpmsRR', 'RR', tp[3], tt[3]);
+
+  const mask = s.door || 0;
+  const doorEl = document.getElementById('doorPill');
+  if (mask === 0) {
+    doorEl.className = 'door-pill';
+    doorEl.textContent = '✓ Tất cả 6 cửa đã đóng kín';
+  } else {
+    const names = ['Cửa Lái', 'Cửa Phụ', 'Sau Trái', 'Sau Phải', 'Cốp Sau', 'Nắp Capo'];
+    const opened = names.filter((_, idx) => (mask & (1 << idx)) !== 0);
+    doorEl.className = 'door-pill open';
+    doorEl.textContent = '⚠ Đang mở: ' + opened.join(', ');
+  }
+
+  const gpsEl = document.getElementById('valGps');
+  const mapBtn = document.getElementById('btnOpenMaps');
+  if (s.lat !== null && s.lat !== undefined && s.lng !== null && s.lng !== undefined) {
+    gpsEl.textContent = `${Number(s.lat).toFixed(6)}, ${Number(s.lng).toFixed(6)}`;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    mapBtn.href = isIOS
+      ? `https://maps.apple.com/?ll=${s.lat},${s.lng}&q=BYD+SentryEV`
+      : `https://maps.google.com/?q=${s.lat},${s.lng}`;
+    mapBtn.style.opacity = '1';
+  } else {
+    gpsEl.textContent = 'Chưa có tín hiệu GPS từ xe';
+    mapBtn.href = '#';
+    mapBtn.style.opacity = '0.45';
+  }
+}
+
+function setTpms(id, label, kpa, temp) {
+  const el = document.getElementById(id);
+  if (kpa > 0) {
+    const bar = (kpa / 100).toFixed(1);
+    el.className = 'tpms ' + id.replace('tpms', 'tpms-').toLowerCase() + (kpa < 200 ? ' low' : ' ok');
+    el.innerHTML = `${label} ${bar} bar<small>${temp > -40 ? temp + '°C' : '--°C'}</small>`;
+  } else {
+    el.className = 'tpms ' + id.replace('tpms', 'tpms-').toLowerCase();
+    el.innerHTML = `${label} -- bar<small>--°C</small>`;
+  }
+}
+
+function toggleSentry() {
+  sendCmd(curState.armed ? 'disarm' : 'arm');
+}
+
+async function sendCmd(action, arg = '') {
+  if (cfg.mode === 'demo') {
+    if (action === 'arm') demoState.armed = true;
+    else if (action === 'disarm') demoState.armed = false;
+    else if (action === 'lock') demoState.locked = true;
+    else if (action === 'unlock') demoState.locked = false;
+    else if (action === 'ac_toggle') demoState.acOn = !demoState.acOn;
+    else if (action === 'ac_up') { demoState.acOn = true; demoState.acTemp = Math.min(32, demoState.acTemp + 1); }
+    else if (action === 'ac_down') { demoState.acOn = true; demoState.acTemp = Math.max(17, demoState.acTemp - 1); }
+    curState = { ...demoState };
+    renderStatus(demoState, 'DEMO');
+    toast('[Demo] Đã thực thi lệnh: ' + action);
+    return;
+  }
+  try {
+    const u = apiUrl('cmd', 'action=' + encodeURIComponent(action) + (arg ? '&arg=' + encodeURIComponent(arg) : ''));
+    const r = await fetch(u, { cache: 'no-store' });
+    const j = await r.json();
+    toast(j.msg || j.error || 'Đã gửi lệnh');
+    setTimeout(pollStatus, 650);
+  } catch (e) {
+    toast('Lỗi gửi lệnh: ' + e.message);
+  }
+}
+
+function setQuad(q, btn) {
+  activeQuad = q;
+  document.querySelectorAll('.quad-btn').forEach((b) => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const img = document.getElementById('camImg');
+  if (q === 0) img.style.transform = 'scale(1) translate(0, 0)';
+  else if (q === 1) img.style.transform = 'scale(2) translate(0%, 0%)';
+  else if (q === 2) img.style.transform = 'scale(2) translate(-50%, 0%)';
+  else if (q === 3) img.style.transform = 'scale(2) translate(0%, -50%)';
+  else if (q === 4) img.style.transform = 'scale(2) translate(-50%, -50%)';
+}
+
+function refreshCameraNow() {
+  const img = document.getElementById('camImg');
+  const ph = document.getElementById('camPlaceholder');
+  if (cfg.mode === 'demo') {
+    img.src = './car_ev_topdown.jpg';
+    img.style.display = 'block';
+    ph.style.display = 'none';
+    return;
+  }
+  const nextUrl = apiUrl('cam.jpg', 't=' + Date.now());
+  const probe = new Image();
+  probe.onload = () => {
+    img.src = nextUrl;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+  };
+  probe.onerror = () => {
+    img.style.display = 'none';
+    ph.style.display = 'flex';
+  };
+  probe.src = nextUrl;
+}
+
+async function loadClips() {
+  const box = document.getElementById('clipsList');
+  if (cfg.mode !== 'local') {
+    box.innerHTML = '<div style="padding:16px;text-align:center;color:var(--muted);font-size:12px;">Xem trực tiếp kho Video MP4 hoạt động ở chế độ <b>WiFi / Hotspot trực tiếp tới xe (:8787)</b> để tốc độ cao và không tốn dung lượng 4G.</div>';
+    return;
+  }
+  try {
+    const r = await fetch(apiUrl('clips'), { cache: 'no-store' });
+    const j = await r.json();
+    const list = j.clips || [];
+    if (!list.length) {
+      box.innerHTML = '<div style="padding:16px;text-align:center;color:var(--muted);font-size:12px;">Chưa có video hoặc ảnh Sentry nào trên xe.</div>';
+      return;
+    }
+    box.innerHTML = list.map((c) => {
+      const kb = Math.round(c.size / 1024);
+      const dt = new Date(c.ts).toLocaleString('vi-VN');
+      const fullUrl = `${cfg.localUrl}${c.url}?pin=${encodeURIComponent(cfg.pin)}`;
+      return `<div class="clip-item" onclick="openClip('${fullUrl}','${c.type}')">
+        <div>
+          <div class="clip-name">${c.type === 'mp4' ? '🎞' : '📸'} ${c.name}</div>
+          <div class="clip-meta">${kb} KB · ${dt}</div>
+        </div>
+        <span style="color:var(--cyan);font-weight:800;font-size:12px;">Xem ▸</span>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    box.innerHTML = `<div style="padding:16px;text-align:center;color:var(--red);font-size:12px;">Lỗi tải danh sách clip: ${e.message}</div>`;
+  }
+}
+
+function openClip(url, type) {
+  const body = document.getElementById('clipModalBody');
+  body.innerHTML = (type === 'mp4')
+    ? `<video src="${url}" controls autoplay playsinline></video>`
+    : `<img src="${url}" alt="Sentry Snapshot" />`;
+  document.getElementById('clipModal').classList.add('show');
+}
+
+function closeClipModal(ev) {
+  if (ev && ev.target && ev.target.id !== 'clipModal') return;
+  document.getElementById('clipModalBody').innerHTML = '';
+  document.getElementById('clipModal').classList.remove('show');
+}
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+loadCfg();
+pollStatus();
+setInterval(pollStatus, 3000);
+setInterval(() => { if (activeTab === 'cam' && cfg.mode !== 'demo') refreshCameraNow(); }, 2500);
+</script>
+</body>
+</html>

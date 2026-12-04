@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="NTK SentryEV" />
   <meta name="theme-color" content="#060A13" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <title>NTK SentryEV · Điều khiển xe iOS &amp; Android</title>
   <style>
     :root {
@@ -41,9 +41,10 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-dot {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--card2);
-      border: 1px solid var(--border); display: grid; place-items: center; font-size: 18px;
+      width: 40px; height: 40px; border-radius: 11px; overflow: hidden;
+      border: 1px solid rgba(52,211,153,.35); display: block; flex-shrink: 0;
     }
+    .brand-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.3px; }
     .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
     .pill {
@@ -233,7 +234,7 @@
 <div class="app-shell">
   <div class="topbar">
     <div class="brand">
-      <div class="brand-dot">🛡</div>
+      <div class="brand-dot"><img src="./icon-192.png" alt="Logo Quả Bơ" /></div>
       <div>
         <h1 id="hdrCarId">NTK SentryEV</h1>
         <small id="hdrSub">Đang khởi tạo kết nối xe...</small>
@@ -354,7 +355,7 @@
         <button class="quad-btn" onclick="setQuad(4, this)">Phải</button>
       </div>
       <div class="grid2" style="margin-top:10px;">
-        <button class="btn btn-blue" onclick="refreshCameraNow()">📸 Chụp / Tải ảnh mới</button>
+        <button class="btn btn-blue" onclick="refreshCameraNow(true)">📸 Chụp / Tải ảnh mới</button>
         <button class="btn btn-red" onclick="sendCmd('alert_test')">👁 Bật mắt đỏ cảnh báo</button>
       </div>
       <div style="margin-top:10px;font-size:11px;color:var(--muted);text-align:center;" id="lblLastEvent">
@@ -385,8 +386,8 @@
       <div class="field">
         <label>Chế độ kết nối</label>
         <select id="inpMode" onchange="toggleModeFields()">
+          <option value="relay">4G từ xa 24/7 (Firebase RTDB / Cloudflare Relay)</option>
           <option value="local">WiFi / Hotspot trực tiếp tới xe (:8787)</option>
-          <option value="relay">4G Cloud Relay (Điều khiển từ xa mọi nơi)</option>
           <option value="demo">Chế độ Demo (Chạy thử giao diện)</option>
         </select>
       </div>
@@ -395,8 +396,8 @@
         <input id="inpLocalUrl" type="url" placeholder="http://192.168.43.1:8787" />
       </div>
       <div class="field" id="grpRelayUrl">
-        <label>URL 4G Cloud Relay (Cloudflare Worker)</label>
-        <input id="inpRelayUrl" type="url" placeholder="https://ntk-sentry-relay.yourname.workers.dev" />
+        <label>URL Firebase Realtime DB (khuyên dùng 24/7 miễn phí) hoặc Worker</label>
+        <input id="inpRelayUrl" type="url" placeholder="https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app" />
       </div>
       <div class="grid2" style="margin-top:0;">
         <div class="field">
@@ -424,8 +425,8 @@
         <b>🤖 Trên Android (Chrome):</b><br/>
         1. Mở bằng <b>Chrome</b> → bấm menu <b>⋮</b> → chọn <b>Cài đặt ứng dụng / Thêm vào MH chính</b>.<br/><br/>
         <b>📶 2 Cách kết nối xe:</b><br/>
-        • <b>WiFi / Hotspot trực tiếp:</b> Nối điện thoại vào WiFi/Hotspot của xe rồi mở đúng địa chỉ <code>http://&lt;IP_XE&gt;:8787</code> (xem Live 360° &amp; tải Video MP4 cực nhanh, 0 tốn 4G).<br/>
-        • <b>4G từ xa mọi nơi:</b> Triển khai 1 file <code>cloudflare_worker_relay.js</code> miễn phí + điền Telegram Bot để nhận ảnh báo động tức thì về điện thoại.
+        • <b>4G 24/7 miễn phí (Firebase Realtime DB — Khuyên dùng):</b> Tạo Realtime Database tại <code>console.firebase.google.com</code> (Singapore), copy URL <code>https://...-rtdb.asia-southeast1.firebasedatabase.app</code> dán vào cả xe lẫn điện thoại → chạy 24/7 không giới hạn lượt ghi.<br/>
+        • <b>WiFi / Hotspot trực tiếp:</b> Nối điện thoại vào WiFi/Hotspot của xe rồi nhập <code>http://&lt;IP_XE&gt;:8787</code> (xem Live 360° &amp; tải Video MP4 cực nhanh, 0 tốn 4G).
       </div>
     </div>
   </section>
@@ -523,6 +524,17 @@ function switchTab(name) {
   if (name === 'clips') loadClips();
 }
 
+function isFirebaseUrl(u) {
+  const s = (u || '').toLowerCase();
+  return s.includes('firebaseio.com') || s.includes('firebasedatabase.app');
+}
+
+function fbNodeBase() {
+  const safeCar = (cfg.carId || 'BYD-01').replace(/[^A-Za-z0-9_-]/g, '') || 'BYD-01';
+  const safePin = (cfg.pin || '123456').replace(/[^A-Za-z0-9_-]/g, '') || '123456';
+  return `${cfg.relayUrl}/sentry/${safeCar}_${safePin}`;
+}
+
 function apiUrl(kind, extraQuery = '') {
   const pinQ = 'pin=' + encodeURIComponent(cfg.pin) + (extraQuery ? '&' + extraQuery : '');
   if (cfg.mode === 'local') {
@@ -533,8 +545,14 @@ function apiUrl(kind, extraQuery = '') {
 
 async function pingServer() {
   if (cfg.mode === 'demo') return toast('Đang ở chế độ Demo');
-  const u = (cfg.mode === 'local' ? cfg.localUrl : cfg.relayUrl) + '/api/ping';
   try {
+    if (cfg.mode === 'relay' && isFirebaseUrl(cfg.relayUrl)) {
+      const r = await fetch(fbNodeBase() + '/status.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' (kiểm tra Rules Firebase)');
+      const j = await r.json();
+      return toast(j && j.app ? ('Firebase 4G OK! Xe ' + cfg.carId + ' đã online') : 'Firebase OK! Đang chờ xe gửi dữ liệu...');
+    }
+    const u = (cfg.mode === 'local' ? cfg.localUrl : cfg.relayUrl) + '/api/ping';
     const r = await fetch(u, { cache: 'no-store' });
     const j = await r.json();
     toast(j.ok ? 'Kết nối thành công! (' + (j.app || j.service || 'OK') + ')' : 'Phản hồi lỗi');
@@ -553,6 +571,22 @@ async function pollStatus() {
   }
 
   try {
+    if (cfg.mode === 'relay' && isFirebaseUrl(cfg.relayUrl)) {
+      const res = await fetch(fbNodeBase() + '/status.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      const data = await res.json();
+      if (!data) {
+        setConnBadge('CHỜ XE', 'demo');
+        document.getElementById('hdrSub').textContent = 'Firebase OK · Chưa thấy dữ liệu từ xe ' + cfg.carId;
+        return;
+      }
+      curState = data;
+      const ageSec = data.ts ? Math.max(0, Math.round((Date.now() - data.ts) / 1000)) : 0;
+      const label = ageSec <= 45 ? '4G LIVE' : `4G (${ageSec}s)`;
+      renderStatus(data, label);
+      return;
+    }
+
     const res = await fetch(apiUrl('status'), { cache: 'no-store' });
     if (res.status === 401) {
       setConnBadge('SAI PIN', 'on');
@@ -677,6 +711,20 @@ async function sendCmd(action, arg = '') {
     return;
   }
   try {
+    if (cfg.mode === 'relay' && isFirebaseUrl(cfg.relayUrl)) {
+      const cmdId = Date.now();
+      const r = await fetch(fbNodeBase() + '/cmd.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: cmdId, action, arg })
+      });
+      if (!r.ok) throw new Error('Firebase HTTP ' + r.status);
+      toast('Đã gửi lệnh qua 4G (chờ xe phản hồi ~2-4s)...');
+      setTimeout(() => checkFirebaseAck(cmdId), 2600);
+      setTimeout(pollStatus, 3200);
+      return;
+    }
+
     const u = apiUrl('cmd', 'action=' + encodeURIComponent(action) + (arg ? '&arg=' + encodeURIComponent(arg) : ''));
     const r = await fetch(u, { cache: 'no-store' });
     const j = await r.json();
@@ -685,6 +733,17 @@ async function sendCmd(action, arg = '') {
   } catch (e) {
     toast('Lỗi gửi lệnh: ' + e.message);
   }
+}
+
+async function checkFirebaseAck(cmdId) {
+  try {
+    const r = await fetch(fbNodeBase() + '/cmdAck.json', { cache: 'no-store' });
+    const ack = await r.json();
+    if (ack && ack.id === cmdId && ack.msg) {
+      toast('✓ Xe đã nhận: ' + ack.msg);
+      pollStatus();
+    }
+  } catch (e) {}
 }
 
 function setQuad(q, btn) {
@@ -699,7 +758,7 @@ function setQuad(q, btn) {
   else if (q === 4) img.style.transform = 'scale(2) translate(-50%, -50%)';
 }
 
-function refreshCameraNow() {
+async function refreshCameraNow(forceSnap = false) {
   const img = document.getElementById('camImg');
   const ph = document.getElementById('camPlaceholder');
   if (cfg.mode === 'demo') {
@@ -708,6 +767,29 @@ function refreshCameraNow() {
     ph.style.display = 'none';
     return;
   }
+  if (cfg.mode === 'relay' && isFirebaseUrl(cfg.relayUrl)) {
+    if (forceSnap) {
+      await sendCmd('snap');
+      setTimeout(() => refreshCameraNow(false), 3200);
+    }
+    try {
+      const r = await fetch(fbNodeBase() + '/cam.json', { cache: 'no-store' });
+      const cam = await r.json();
+      if (cam && cam.b64) {
+        img.src = 'data:image/jpeg;base64,' + cam.b64;
+        img.style.display = 'block';
+        ph.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        ph.style.display = 'flex';
+      }
+    } catch (e) {
+      img.style.display = 'none';
+      ph.style.display = 'flex';
+    }
+    return;
+  }
+
   const nextUrl = apiUrl('cam.jpg', 't=' + Date.now());
   const probe = new Image();
   probe.onload = () => {

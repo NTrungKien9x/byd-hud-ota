@@ -1,5 +1,13 @@
-const CACHE_NAME = 'ntk-sentryev-pwa-v110';
-const ASSETS = ['./index.html', './manifest.json', './icon.svg', './car_ev_topdown.jpg'];
+const CACHE_NAME = 'ntk-sentryev-pwa-v121';
+const ASSETS = [
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './car_ev_topdown.jpg'
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));

@@ -196,6 +196,16 @@
       </div>
     </div>
 
+    <div class="card" id="cardApp" style="margin-bottom: 16px; border-color: rgba(40, 230, 110, 0.35);">
+      <h2 style="color: var(--good);" id="appTitle">App Android — HudBridge (Universal BLE HUD)</h2>
+      <div class="sku" id="appMeta">Gói: com.ntk.hudbridge • Tự động kiểm tra &amp; cập nhật OTA Online trong app</div>
+      <p class="desc" id="appNotes">Ứng dụng cầu nối đa dòng xe (BYD DiLink HAL, CANbus, GPS, Google Maps, VietMap, Waze, GOFA, Navitel) gửi trực tiếp lên HUD qua BLE 8A7E0006. Hỗ trợ tự động kiểm tra và cài đè OTA Online không mất quyền ADB.</p>
+      <div class="btn-row">
+        <a id="btnDlApp" class="btn-flash update-mode" href="app/HudBridge.apk" download="HudBridge.apk" style="text-decoration:none; display:inline-block;">⬇ TẢI HUDBRIDGE.APK</a>
+        <a class="btn-dl" href="app/hudbridge.json" target="_blank">Xem manifest OTA (hudbridge.json)</a>
+      </div>
+    </div>
+
     <div class="info-box">
       <h3>1. Hướng dẫn nạp Firmware Full qua USB (Web Flasher)</h3>
       <ol>
@@ -255,6 +265,23 @@
         if (d.version) {
           serverVer = d.version;
           document.getElementById("verBadge").textContent = "BYD HUD ESP32-S3 • v" + d.version;
+        }
+      })
+      .catch(() => {});
+
+    fetch("app/hudbridge.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(a => {
+        if (a && a.versionName) {
+          const kb = a.size ? (a.size / 1024).toFixed(1) + " KB" : "";
+          const sha = a.sha256 ? a.sha256.slice(0, 12) + "..." : "";
+          document.getElementById("appTitle").textContent = "App Android — HudBridge v" + a.versionName;
+          document.getElementById("appMeta").textContent =
+            `Gói: ${a.package || "com.ntk.hudbridge"} • Build ${a.versionCode || ""} • ${kb} • SHA-256: ${sha}`;
+          if (a.notes) document.getElementById("appNotes").textContent = a.notes;
+          const btn = document.getElementById("btnDlApp");
+          btn.href = a.apk || "app/HudBridge.apk";
+          btn.textContent = `⬇ TẢI HUDBRIDGE v${a.versionName} (.APK)`;
         }
       })
       .catch(() => {});

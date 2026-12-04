@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 212,
-  "versionName": "2.1.2",
+  "versionCode": 213,
+  "versionName": "2.1.3",
   "apk": "app/HudBridge.apk",
-  "size": 116299,
-  "sha256": "0b48f2d0ac0e420b923368f8e91eb4c4a310d095481a4f7f8b6c0d5f7769409a",
-  "notes": "v2.1.2: Them cap nhat Online OTA truc tiep trong app (kiem tra ban moi, tai APK, xac thuc SHA-256 va cai de 1 cham); sua phanh tay (P) BYD, chong nhay toc do 0, kenh BLE 8A7E0006 doc lap cho Bridge, tu khoi dong he thong + mo DiLinkWifi.",
-  "updatedAt": "2026-12-04 09:48:08"
+  "size": 128587,
+  "sha256": "1c533304576ee8065f5e31339b09600366f93ab7d58ac7f4f3eedb9cb6aaa06e",
+  "notes": "v2.1.3: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
+  "updatedAt": "2026-12-04 10:09:26"
 }

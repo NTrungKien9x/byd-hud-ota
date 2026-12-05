@@ -1,11 +1,11 @@
 {
-  "version": "1.055",
-  "notes": "v1.055: Ca 3 giao dien Chrono hien thi TOC DO tren vong cung cho xe dien (bo kW tieu thu tuc thoi); giao dien Sport sua PRND khong de o Volt va hien so PRND co lon toi da ngay vi tri bien P.127 trong 15s moi khi chuyen so; on dinh ket noi BLE HudBridge + xADAS (timeout 10s, chong kick khi dung den do), bo tro dan duong tu HudBridge khi dang noi app ban do, nhan Cruise/LIM & phanh tay (P) chuan xac.",
+  "version": "1.056",
+  "notes": "v1.056: Tach rieng slot nav HudBridge (gNavComp.bridge) bo tro mui ten chi duong va tu an tam khi map chinh co lan/huong di; khoa cung uu tien toc do tu OBD vat ly; bieu tuong Cruise Control (ISO) & LIM chuan OEM kem toc do SET; popup TPMS & mo cua khi dang chay tu quay ve man toc do sau 5s kem icon TPMS vang / cua mo do nhap nhay goc duoi.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.1.6",
-  "hudbridge_code": 216
+  "hudbridge_version": "2.1.7",
+  "hudbridge_code": 217
 }

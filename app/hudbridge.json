@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 216,
-  "versionName": "2.1.6",
+  "versionCode": 217,
+  "versionName": "2.1.7",
   "apk": "app/HudBridge.apk",
-  "size": 173726,
-  "sha256": "fca1e2a9797d1f2922ae9c3583a9fc2e464d84b9caea7d3639bef58fa8382697",
-  "notes": "Tich hop Tro ly AI Hey SEN (Gemini 3.8 Live + Firebase Free)",
-  "updatedAt": "2026-12-05 11:42:43"
+  "size": 177822,
+  "sha256": "a2b39c8d300ec5d6aca61f97e29d9a1c9ff35974f6e88e78540482c7e8a505a2",
+  "notes": "On dinh dan duong BLE (retry khi GATT ban), giu thong bao map lien tuc khong bi timeout 30s, bao toan ten duong/ETA khi Accessibility cap nhat.",
+  "updatedAt": "2026-12-05 13:32:26"
 }

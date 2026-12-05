@@ -3,8 +3,8 @@
   "versionCode": 217,
   "versionName": "2.1.7",
   "apk": "app/HudBridge.apk",
-  "size": 186014,
-  "sha256": "18a262bef291ad10aa4d448b58b17a099adcd5eb5a3f64caa503feb359ce0b72",
+  "size": 222878,
+  "sha256": "99d5861184b411add3351fc67031bb41ae5224361c362d4e8179b75029af87b3",
   "notes": "Sua loi speechConfig.voiceConfig Gemini 3.8 Live, nhung san Firebase RTDB cho Hey SEN, tu dong tai cau hinh khi bam icon SEN, bo sung dien ap binh 12V (v12).",
-  "updatedAt": "2026-12-05 16:16:47"
+  "updatedAt": "2026-12-05 20:53:06"
 }

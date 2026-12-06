@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D2A24"/>
+      <stop offset="100%" stop-color="#050C12"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="52%" r="46%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#229442"/>
+      <stop offset="100%" stop-color="#0C3A1E"/>
+    </linearGradient>
+    <radialGradient id="flesh" cx="48%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#FEFAC3"/>
+      <stop offset="62%" stop-color="#D9F99D"/>
+      <stop offset="100%" stop-color="#84CC16"/>
+    </radialGradient>
+    <radialGradient id="pit" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#E0883A"/>
+      <stop offset="55%" stop-color="#9A4216"/>
+      <stop offset="100%" stop-color="#4C1E0A"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="266" r="225" fill="url(#aura)"/>
+  <path d="M252 108 C248 80 260 68 270 72" fill="none" stroke="#7D4C26" stroke-width="11" stroke-linecap="round"/>
+  <path d="M262 86 C286 46 348 50 366 78 C332 112 284 110 262 86 Z" fill="#34D399"/>
+  <path d="M270 85 C298 76 328 74 353 78" fill="none" stroke="#ECFDF5" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+  <path d="M256 96 C308 96 315 144 321 193 C329 241 398 269 398 328 C398 408 333 442 256 442 C179 442 114 408 114 328 C114 269 183 241 191 193 C197 144 204 96 256 96 Z" fill="url(#skin)" stroke="#86EFAC" stroke-opacity="0.48" stroke-width="4"/>
+  <path d="M256 120 C296 120 301 161 306 204 C312 246 372 271 372 325 C372 390 318 416 256 416 C194 416 140 390 140 325 C140 271 200 246 206 204 C211 161 216 120 256 120 Z" fill="url(#flesh)" stroke="#65A30D" stroke-width="10"/>
+  <ellipse cx="256" cy="317" rx="60" ry="65" fill="url(#pit)" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="2.5"/>
+  <ellipse cx="234" cy="288" rx="13" ry="20" transform="rotate(-28 234 288)" fill="#FFFAE8" opacity="0.72"/>
+  <circle cx="242" cy="310" r="4.5" fill="#FFFAE8" opacity="0.55"/>
+</svg>

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 222,
-  "versionName": "2.2.2",
+  "versionCode": 232,
+  "versionName": "2.3.2",
   "apk": "app/HudBridge.apk",
-  "size": 218782,
-  "sha256": "0978add230bc73449da5e65b08f0a001f72a257633f151bf298508b00a7a47a5",
-  "notes": "v2.2.2: Hoi SEN xem ap suat lop tu dong bung popup xe 3D + 4 the lop to ro tren HUD 5 giay roi ve lai nhu cu; nhan biet giong Anh / Chi / Tre nho (F0 + xung ho) kem Khoa An Toan Tre Em khi xe dang chay; goi SEN phan hoi thanh tieng ngay ('Da em nghe!' / 'Chi SEN nghe ne be oi!'), khong bao gio im lang; bo du lieu SEN Offline day du (Nghi dinh 168/2024, may tinh nham, doi PSI-bar, cuu ho 113/114/115/19001838, so tay EV, ke chuyen/do vui offline); tai truc tiep Google Speech TTS tu Google Drive.",
-  "updatedAt": "2026-12-06 15:15:12"
+  "size": 10135481,
+  "sha256": "67051ac832255dd77c2e637fb4fd8f0b4b7318afd2b0b1ebe22bddd9c657ad88",
+  "notes": "v2.3.2: Sua doc toc do that ODO/CAN xe BYD (FID am 0xB9E00010 + ssrc=1 uu tien tren GPS WazeMod), an icon SEN khi cho chi hien khi goi va cho lenh tiep 3 giay, tu dong bat co Android 10 Multi-Window/PiP cho DUDU Launcher.",
+  "updatedAt": "2026-12-06 18:32:41"
 }

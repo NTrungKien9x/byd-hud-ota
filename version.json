@@ -1,6 +1,6 @@
 {
-  "version": "1.058",
-  "notes": "v1.058: Ho tro lenh SEN AI bung Popup Xe 3D + 4 o Ap suat lop TPMS co lon trong 5 giay roi tu thu ve man xADAS/toc do; tach rieng slot nav HudBridge (gNavComp.bridge) bo tro mui ten chi duong; bieu tuong Cruise Control & LIM chuan OEM; popup canh bao TPMS & mo cua 5s; nhan dien ap binh 12V.",
+  "version": "1.059",
+  "notes": "v1.059: Ho tro lenh SEN AI bung Popup Xe 3D + 4 o Ap suat lop TPMS co lon trong 5 giay roi tu thu ve man xADAS/toc do; tach rieng slot nav HudBridge (gNavComp.bridge) bo tro mui ten chi duong; bieu tuong Cruise Control & LIM chuan OEM; popup canh bao TPMS & mo cua 5s; nhan dien ap binh 12V.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

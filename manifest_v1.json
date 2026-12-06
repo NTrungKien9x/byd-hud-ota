@@ -1,6 +1,6 @@
 {
   "name": "BYD HUD - Màn V1 (SKU 10120005 / 2509)",
-  "version": "1.056",
+  "version": "1.057",
   "new_install_prompt_erase": false,
   "builds": [
     {

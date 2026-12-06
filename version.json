@@ -1,11 +1,11 @@
 {
-  "version": "1.056",
-  "notes": "v1.056: Tach rieng slot nav HudBridge (gNavComp.bridge) bo tro mui ten chi duong va tu an tam khi map chinh co lan/huong di; khoa cung uu tien toc do tu OBD vat ly; bieu tuong Cruise Control (ISO) & LIM chuan OEM kem toc do SET; popup TPMS & mo cua khi dang chay tu quay ve man toc do sau 5s kem icon TPMS vang / cua mo do nhap nhay goc duoi; ho tro nhan dien ap binh 12V (v12) tu HudBridge & giu co dinh o 12V tren Sport.",
+  "version": "1.057",
+  "notes": "v1.057: Ho tro lenh SEN AI bung Popup Xe 3D + 4 o Ap suat lop TPMS co lon trong 5 giay roi tu thu ve man xADAS/toc do; tach rieng slot nav HudBridge (gNavComp.bridge) bo tro mui ten chi duong; bieu tuong Cruise Control & LIM chuan OEM; popup canh bao TPMS & mo cua 5s; nhan dien ap binh 12V.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.2.1",
-  "hudbridge_code": 221
+  "hudbridge_version": "2.2.2",
+  "hudbridge_code": 222
 }

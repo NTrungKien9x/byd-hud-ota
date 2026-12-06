@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 221,
-  "versionName": "2.2.1",
+  "versionCode": 222,
+  "versionName": "2.2.2",
   "apk": "app/HudBridge.apk",
-  "size": 210590,
-  "sha256": "b6f15e0a6effb52dfc8219b43464f24f80415de3fb55ff7b0ae73dc28f19adb2",
-  "notes": "v2.2.1: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
-  "updatedAt": "2026-12-06 13:58:10"
+  "size": 218782,
+  "sha256": "0978add230bc73449da5e65b08f0a001f72a257633f151bf298508b00a7a47a5",
+  "notes": "v2.2.2: Hoi SEN xem ap suat lop tu dong bung popup xe 3D + 4 the lop to ro tren HUD 5 giay roi ve lai nhu cu; nhan biet giong Anh / Chi / Tre nho (F0 + xung ho) kem Khoa An Toan Tre Em khi xe dang chay; goi SEN phan hoi thanh tieng ngay ('Da em nghe!' / 'Chi SEN nghe ne be oi!'), khong bao gio im lang; bo du lieu SEN Offline day du (Nghi dinh 168/2024, may tinh nham, doi PSI-bar, cuu ho 113/114/115/19001838, so tay EV, ke chuyen/do vui offline); tai truc tiep Google Speech TTS tu Google Drive.",
+  "updatedAt": "2026-12-06 15:15:12"
 }

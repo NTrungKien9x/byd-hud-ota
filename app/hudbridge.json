@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 217,
-  "versionName": "2.1.7",
+  "versionCode": 221,
+  "versionName": "2.2.1",
   "apk": "app/HudBridge.apk",
-  "size": 206494,
-  "sha256": "70128f4a9b09b4a03f56e53e337db992a46b384510ba25e3194e65577725b5ff",
-  "notes": "Sua loi speechConfig.voiceConfig Gemini 3.8 Live, nhung san Firebase RTDB cho Hey SEN, tu dong tai cau hinh khi bam icon SEN, bo sung dien ap binh 12V (v12).",
-  "updatedAt": "2026-12-06 12:02:57"
+  "size": 210590,
+  "sha256": "b6f15e0a6effb52dfc8219b43464f24f80415de3fb55ff7b0ae73dc28f19adb2",
+  "notes": "v2.2.1: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
+  "updatedAt": "2026-12-06 13:58:10"
 }

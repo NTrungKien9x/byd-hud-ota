@@ -202,7 +202,7 @@
       <p class="desc" id="appNotes">Ứng dụng cầu nối đa dòng xe (BYD DiLink HAL, CANbus, GPS, Google Maps, VietMap, Waze, GOFA, Navitel) gửi trực tiếp lên HUD qua BLE 8A7E0006. Hỗ trợ tự động kiểm tra và cài đè OTA Online không mất quyền ADB.</p>
       <div class="btn-row">
         <a id="btnDlApp" class="btn-flash update-mode" href="app/HudBridge.apk" download="HudBridge.apk" style="text-decoration:none; display:inline-block;">⬇ TẢI HUDBRIDGE.APK</a>
-        <a class="btn-dl" href="app/google_tts.apk" download="google_tts.apk">⬇ Google Speech TTS (Tiếng Việt)</a>
+        <a id="btnDlTts" class="btn-dl" href="https://drive.usercontent.google.com/download?id=1pT3C2n9jgWeaCHS9kpF5NzxlPrY6JeEk&amp;export=download&amp;confirm=t" target="_blank" rel="noopener">⬇ Google Speech TTS (Tiếng Việt · 69MB)</a>
         <a class="btn-dl" href="app/hudbridge.json" target="_blank">Xem manifest OTA (hudbridge.json)</a>
       </div>
     </div>
@@ -294,6 +294,42 @@
           const btn = document.getElementById("btnDlApp");
           btn.href = a.apk || "app/HudBridge.apk";
           btn.textContent = `⬇ TẢI HUDBRIDGE v${a.versionName} (.APK)`;
+        }
+      })
+      .catch(() => {});
+
+    function extractDriveId(raw) {
+      const s = String(raw || "").trim();
+      const m1 = s.match(/\/file\/d\/([A-Za-z0-9_-]{15,})/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([A-Za-z0-9_-]{15,})/);
+      if (m2) return m2[1];
+      if (/^[A-Za-z0-9_-]{24,}$/.test(s)) return s;
+      return "";
+    }
+
+    function toDriveDirectUrl(raw) {
+      const s = String(raw || "").trim();
+      const id = extractDriveId(s);
+      return id ? `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t` : s;
+    }
+
+    fetch("app/google_tts.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(t => {
+        const u = t && (t.directUrl || t.driveUrl);
+        if (u && String(u).trim()) {
+          document.getElementById("btnDlTts").href = toDriveDirectUrl(u);
+        }
+      })
+      .catch(() => {});
+
+    fetch("https://byd-app-1aebd-default-rtdb.asia-southeast1.firebasedatabase.app/hudbridge/sen_config.json")
+      .then(r => r.json())
+      .then(c => {
+        const u = c && (c.google_tts_url || c.tts_drive_url || c.ttsUrl);
+        if (u && String(u).trim()) {
+          document.getElementById("btnDlTts").href = toDriveDirectUrl(u);
         }
       })
       .catch(() => {});

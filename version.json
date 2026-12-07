@@ -1,13 +1,13 @@
 {
-  "version": "1.060",
-  "notes": "v1.060: Uu tien hien thi xADAS tren ca 3 che do Sport Chrono; an/hien 5 giay thong minh cho Den/AutoHold/EPB (khong che xADAS khi BLE ket noi lai hay nha phanh AutoHold); so PRND giao dien Sport chi hien 5s khi doi so roi an han (khong luon phien voi P.127); Cruise duoi trai & LIM duoi phai can xung kich thuoc lon khong chen de moi che do Sport Chrono; mau vach do Sport Chrono #D70509; dong bo HudBridge v2.3.7.",
+  "version": "1.061",
+  "notes": "v1.061: Sua triet de OBD Tu dong cho VinFast Fadil / GM E84 (nhan dien VIN RLLJA/RLNJA & chan nham 220005/22000F sang BYD/VF-EV); doc chinh xac toc do dat LIM (7E0 22205A: 40/70 km/h) tach rieng Cruise (221123); doc ap suat + nhiet do 4 lop OEM TPMS BCM 241 (225005..5008 & 22500A..500D) kem popup 3D 5s khi khoi dong; dong cua tuc thi 0ms & dong bo 2 chieu OBD BLE voi HudBridge v2.3.9 tren man DUDU7/FYT.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.3.8",
-  "hudbridge_code": 238,
+  "hudbridge_version": "2.3.9",
+  "hudbridge_code": 239,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

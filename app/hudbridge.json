@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 238,
-  "versionName": "2.3.8",
+  "versionCode": 239,
+  "versionName": "2.3.9",
   "apk": "app/HudBridge.apk",
-  "size": 10160057,
-  "sha256": "378bf5a0230ee593b85329912d133cec46791dac17af60c448e28b9c2c476475",
-  "notes": "v2.3.8: Tu dong chuyen Google Maps sang che do Driving Mode (3D nhu Android Auto/CarPlay) khi ket noi HUD (ca khi mo Maps sau khi ket noi HUD va khi Maps da mo san luc HUD ket noi), chong lap Back & nut Mo Driving trong Cai dat.",
-  "updatedAt": "2026-12-07 11:25:50"
+  "size": 10164153,
+  "sha256": "0bcbba7c324a17971b7708aa59adb76ed2e3186aacae466ea86ee746154b4847",
+  "notes": "v2.3.9: Ho tro day du CANbus man DUDU7 / FYT (Raise/Hiworld GM GL8, Fadil...): DuduOsRservice (X7/A7 xi nhan, den cos/pha, toc do, xang, dien ap; AA TPMS; AB cua; AC; X9 raw CANbox), ModuleDrivingService (203/204 TPMS/213), SYU-IPC Module 0/7/8, dong/mo cua 0ms khong tre & dong bo 2 chieu OBD BLE tu HUD.",
+  "updatedAt": "2026-12-07 14:28:04"
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 239,
-  "versionName": "2.3.9",
+  "versionCode": 240,
+  "versionName": "2.4.0",
   "apk": "app/HudBridge.apk",
-  "size": 10164153,
-  "sha256": "0bcbba7c324a17971b7708aa59adb76ed2e3186aacae466ea86ee746154b4847",
-  "notes": "v2.3.9: Ho tro day du CANbus man DUDU7 / FYT (Raise/Hiworld GM GL8, Fadil...): DuduOsRservice (X7/A7 xi nhan, den cos/pha, toc do, xang, dien ap; AA TPMS; AB cua; AC; X9 raw CANbox), ModuleDrivingService (203/204 TPMS/213), SYU-IPC Module 0/7/8, dong/mo cua 0ms khong tre & dong bo 2 chieu OBD BLE tu HUD.",
-  "updatedAt": "2026-12-07 14:28:04"
+  "size": 10172345,
+  "sha256": "283a3bf11f4a37a9071a45cf46b5cf8e4df8a2229724ef61663ce11cf3845c98",
+  "notes": "v2.4.0: Toi uu toan dien cho man FYT / DUDUOS (7870 / 7862 / 8581): ngat do BYD HAL/logcat tren man FYT, ket noi OsService + SYU-IPC Module 0/7/8 (code 1019 stream CANbox 0ms, 1031/1032/1049 & Raise GM GL8 2020 [263/61] xi nhan, TPMS, toc do, RPM, dien ap, quang duong, tieu hao xang), tu kich hoat Accessibility tren FYT va sua triet de Google Maps Driving Mode.",
+  "updatedAt": "2026-12-07 16:51:48"
 }

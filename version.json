@@ -6,6 +6,6 @@
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.3.4",
-  "hudbridge_code": 234
+  "hudbridge_version": "2.3.6",
+  "hudbridge_code": 236
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 234,
-  "versionName": "2.3.4",
+  "versionCode": 236,
+  "versionName": "2.3.6",
   "apk": "app/HudBridge.apk",
-  "size": 10147769,
-  "sha256": "d6917ac90d689eb928a4d7c3ce44bc0987abc7a530cdbfca43725fb5a074493f",
-  "notes": "v2.3.4: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
-  "updatedAt": "2026-12-07 08:32:27"
+  "size": 10151865,
+  "sha256": "30ea484f204dd10264ed5f9ee7526ef68a764ad595f6f1b806587f0b15a95719",
+  "notes": "v2.3.6: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
+  "updatedAt": "2026-12-07 10:02:57"
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 232,
-  "versionName": "2.3.2",
+  "versionCode": 234,
+  "versionName": "2.3.4",
   "apk": "app/HudBridge.apk",
-  "size": 10135481,
-  "sha256": "67051ac832255dd77c2e637fb4fd8f0b4b7318afd2b0b1ebe22bddd9c657ad88",
-  "notes": "v2.3.2: Sua doc toc do that ODO/CAN xe BYD (FID am 0xB9E00010 + ssrc=1 uu tien tren GPS WazeMod), an icon SEN khi cho chi hien khi goi va cho lenh tiep 3 giay, tu dong bat co Android 10 Multi-Window/PiP cho DUDU Launcher.",
-  "updatedAt": "2026-12-06 18:32:41"
+  "size": 10147769,
+  "sha256": "d6917ac90d689eb928a4d7c3ce44bc0987abc7a530cdbfca43725fb5a074493f",
+  "notes": "v2.3.4: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
+  "updatedAt": "2026-12-07 08:32:27"
 }

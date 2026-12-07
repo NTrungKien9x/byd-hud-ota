@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 242,
-  "versionName": "2.4.2",
+  "versionCode": 243,
+  "versionName": "2.4.3",
   "apk": "app/HudBridge.apk",
   "size": 10176441,
-  "sha256": "65625e5a146cde78099a5e0815f3d18d77e1393b355b1ed45d47ea116ef97d6d",
-  "notes": "v2.4.2: Ra soat & toi uu toan bo HudBridge v2.4.2: bo sung doc den suong mu sau BYD (LIGHT_REAR_FOG_LIGHT) qua polling & su kien IBYDAutoListener, don sach bien/ham du thua giam dung luong DEX; duy tri day du SYU 1049 CarUI 450+ giao thuc xe (FYT/DUDUOS/Bravigo), Topway CommandService va ICAR Ellisafe TPMS.",
-  "updatedAt": "2026-12-07 18:11:40"
+  "sha256": "270485d3859703275adb3ee3e8903b8b21d6dc16b8fd9675d0bd86b296a66f9b",
+  "notes": "v2.4.3: Sua triet de nhan dien EV/ICE/PHEV tren BYD Dolphin & da dong xe (khoa chuan BYD DiLink HAL khong bi DUDU S2CCarInfo day nham sang xe xang/RPM, ho tro 3 che do EV/ICE/PHEV, bo loc waterTemp=0/temp), on dinh ket noi BLE chong ngat-noi lai lien tuc & tu dong ket noi lai 100% qua Watchdog 10s + MTU fallback + dual-challenge HMAC.",
+  "updatedAt": "2026-12-07 19:57:25"
 }

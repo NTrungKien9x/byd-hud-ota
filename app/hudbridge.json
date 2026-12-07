@@ -4,7 +4,7 @@
   "versionName": "2.4.3",
   "apk": "app/HudBridge.apk",
   "size": 10176441,
-  "sha256": "270485d3859703275adb3ee3e8903b8b21d6dc16b8fd9675d0bd86b296a66f9b",
+  "sha256": "7df8c952afa33876452a3690ee48e501d54c0187d6b08f24ffce91cb0add1ed6",
   "notes": "v2.4.3: Sua triet de nhan dien EV/ICE/PHEV tren BYD Dolphin & da dong xe (khoa chuan BYD DiLink HAL khong bi DUDU S2CCarInfo day nham sang xe xang/RPM, ho tro 3 che do EV/ICE/PHEV, bo loc waterTemp=0/temp), on dinh ket noi BLE chong ngat-noi lai lien tuc & tu dong ket noi lai 100% qua Watchdog 10s + MTU fallback + dual-challenge HMAC.",
-  "updatedAt": "2026-12-07 19:57:25"
+  "updatedAt": "2026-12-07 20:20:24"
 }

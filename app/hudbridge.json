@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 237,
-  "versionName": "2.3.7",
+  "versionCode": 238,
+  "versionName": "2.3.8",
   "apk": "app/HudBridge.apk",
-  "size": 10155961,
-  "sha256": "43896358deb2ded2f627eb8a732d91adf60a17214038a470d05afd3e49c0abb8",
-  "notes": "v2.3.7: Them giao thuc Geely EX5 / EX2 / Lynk & Co (ECARX AdaptAPI + GlyCar HAL, tu dong nhan dien dong xe, doc toc do, PRND, pin EV, quang duong, cua, den, TPMS); cap nhat Online OTA truc tiep trong app (SHA-256 + cai de 1 cham); sua phanh tay (P) BYD, kenh BLE 8A7E0006 doc lap, tu khoi dong he thong.",
-  "updatedAt": "2026-12-07 10:11:36"
+  "size": 10160057,
+  "sha256": "378bf5a0230ee593b85329912d133cec46791dac17af60c448e28b9c2c476475",
+  "notes": "v2.3.8: Tu dong chuyen Google Maps sang che do Driving Mode (3D nhu Android Auto/CarPlay) khi ket noi HUD (ca khi mo Maps sau khi ket noi HUD va khi Maps da mo san luc HUD ket noi), chong lap Back & nut Mo Driving trong Cai dat.",
+  "updatedAt": "2026-12-07 11:25:50"
 }

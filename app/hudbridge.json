@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 240,
-  "versionName": "2.4.0",
+  "versionCode": 242,
+  "versionName": "2.4.2",
   "apk": "app/HudBridge.apk",
-  "size": 10172345,
-  "sha256": "283a3bf11f4a37a9071a45cf46b5cf8e4df8a2229724ef61663ce11cf3845c98",
-  "notes": "v2.4.0: Toi uu toan dien cho man FYT / DUDUOS (7870 / 7862 / 8581): ngat do BYD HAL/logcat tren man FYT, ket noi OsService + SYU-IPC Module 0/7/8 (code 1019 stream CANbox 0ms, 1031/1032/1049 & Raise GM GL8 2020 [263/61] xi nhan, TPMS, toc do, RPM, dien ap, quang duong, tieu hao xang), tu kich hoat Accessibility tren FYT va sua triet de Google Maps Driving Mode.",
-  "updatedAt": "2026-12-07 16:51:48"
+  "size": 10176441,
+  "sha256": "65625e5a146cde78099a5e0815f3d18d77e1393b355b1ed45d47ea116ef97d6d",
+  "notes": "v2.4.2: Ra soat & toi uu toan bo HudBridge v2.4.2: bo sung doc den suong mu sau BYD (LIGHT_REAR_FOG_LIGHT) qua polling & su kien IBYDAutoListener, don sach bien/ham du thua giam dung luong DEX; duy tri day du SYU 1049 CarUI 450+ giao thuc xe (FYT/DUDUOS/Bravigo), Topway CommandService va ICAR Ellisafe TPMS.",
+  "updatedAt": "2026-12-07 18:11:40"
 }

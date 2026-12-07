@@ -1,13 +1,13 @@
 {
-  "version": "1.062",
-  "notes": "v1.062: Sua nhan dien OBD Auto tren VinFast Fadil / GM E84 (khong nham PID 015B=0% thanh PHEV, doc UDS 7E0:22002F/220010 muc xang & tieu hao nhien lieu, giu on dinh nhiet do nuoc mat, hien thi toc do Set LIM/Cruise 7E0:22205A/221123, tach dung Cua lai 241:228085 & Cop 2290CD khoi Hazard 2280B6); can chinh icon LIM/Cruise 0px khong de giao dien; dong bo day du du lieu xe xang/dien voi HudBridge v2.4.0 tren man FYT DUDUOS 7870/7862/8581.",
+  "version": "1.064",
+  "notes": "v1.064: Ra soat toan bo ma nguon, don sach ~110KB ma/tai nguyen du thua (sprite/header/bien tinh khong dung), giam dung luong RAM/Flash & tranh ve lai khung hinh thua; va loi tran moc thoi gian millis() 90 giay dau khoi dong (hudStampFresh); cap nhat icon Cruise/LIM chuan vo lang, chuan hoa OBD VinFast Fadil & dong bo HudBridge v2.4.2 (bo sung den suong mu sau BYD, don sach ma thua).",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.4.0",
-  "hudbridge_code": 240,
+  "hudbridge_version": "2.4.2",
+  "hudbridge_code": 242,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

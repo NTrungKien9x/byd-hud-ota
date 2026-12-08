@@ -1,13 +1,13 @@
 {
-  "version": "1.065",
-  "notes": "v1.065: Sua triet de loi nhay xe dien/xe xang tren BYD Dolphin (ton trong tuyet doi che do EV/ICE/PHEV, ho tro chuan EV=0/ICE=1/PHEV=2 tu dong); chong nhay popup ap suat lop TPMS lap lai lien tuc (hysteresis 205..305kPa, loc 8s & khoa nhac 90s); on dinh ket noi BLE voi HudBridge v2.4.3 (chuan tham so BLE 5.0 timeout=5000ms lat=0 cho chip BT BYD DiLink & FYT, tu dong noi lai 100%).",
+  "version": "1.066",
+  "notes": "v1.066 + HudBridge v2.4.4: Tang grace-window BLE Bridge (18s/22s) chong nhap nhay thong so xe; sua route mang 4G T-Box/Cellular vuot WiFi cam hanh trinh & tang toc doc song song SEN AI; sua nut/tu bat Google Maps Driving Mode; bo sung Tien ich xe BYD DiLink 3.0 (tu gap guong, tu len kinh khi khoa/mua, canh bao toc do BYD).",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.4.3",
-  "hudbridge_code": 243,
+  "hudbridge_version": "2.4.4",
+  "hudbridge_code": 244,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

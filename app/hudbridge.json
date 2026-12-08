@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 243,
-  "versionName": "2.4.3",
+  "versionCode": 244,
+  "versionName": "2.4.4",
   "apk": "app/HudBridge.apk",
-  "size": 10176441,
-  "sha256": "7df8c952afa33876452a3690ee48e501d54c0187d6b08f24ffce91cb0add1ed6",
-  "notes": "v2.4.3: Sua triet de nhan dien EV/ICE/PHEV tren BYD Dolphin & da dong xe (khoa chuan BYD DiLink HAL khong bi DUDU S2CCarInfo day nham sang xe xang/RPM, ho tro 3 che do EV/ICE/PHEV, bo loc waterTemp=0/temp), on dinh ket noi BLE chong ngat-noi lai lien tuc & tu dong ket noi lai 100% qua Watchdog 10s + MTU fallback + dual-challenge HMAC.",
-  "updatedAt": "2026-12-07 20:20:24"
+  "size": 10180537,
+  "sha256": "49d51291ef4010e19e533c0c5ebeb9253778c2eb9a29824c4267eeaa14709a33",
+  "notes": "v2.4.4: Toi uu SEN AI sieu muot & route 4G T-Box/Cellular vuot qua WiFi cam hanh trinh (het bao ngoai tuyen gia, doc song song TTS nhanh hon), triet tieu nhap nhay HUD (chong ngat gia BLE watchdog 35s, sua BYD FID am bit-31, khoa factory getEnergyType & loc sentinel nhien lieu, tach doc lap BYD HAL), sua nut & tu bat Google Maps Driving Mode (Android 10+ Activity context), va bo sung Tien ich xe BYD DiLink 3.0 (tu gap guong, tu len kinh khi khoa/mua, canh bao toc do BYD/ISLC).",
+  "updatedAt": "2026-12-08 08:23:25"
 }

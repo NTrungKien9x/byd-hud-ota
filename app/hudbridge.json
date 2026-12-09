@@ -4,7 +4,7 @@
   "versionName": "2.4.9",
   "apk": "app/HudBridge.apk",
   "size": 10229689,
-  "sha256": "384e86654fc57f881ab85fb836a579bfa438fa5946ec8dcc7328195075ae62d0",
+  "sha256": "2ff307903d65c76ae9676ceca648215ed8b6906c65247ba8997e3c12232e38c6",
   "notes": "v2.4.9: Toi uu SEN AI sieu muot & route 4G T-Box/Cellular vuot qua WiFi cam hanh trinh (het bao ngoai tuyen gia, doc song song TTS nhanh hon), triet tieu nhap nhay HUD (chong ngat gia BLE watchdog 35s, sua BYD FID am bit-31, khoa factory getEnergyType & loc sentinel nhien lieu, tach doc lap BYD HAL), sua nut & tu bat Google Maps Driving Mode (Android 10+ Activity context), va bo sung Tien ich xe BYD DiLink 3.0 (tu gap guong, tu len kinh khi khoa/mua, canh bao toc do BYD/ISLC).",
-  "updatedAt": "2026-12-09 14:43:54"
+  "updatedAt": "2026-12-09 20:16:43"
 }

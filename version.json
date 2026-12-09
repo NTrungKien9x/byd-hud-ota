@@ -1,13 +1,13 @@
 {
-  "version": "1.068",
-  "notes": "v1.068: Them cap nhat Firmware HUD truc tiep qua BLE tu HudBridge (kenh 8A7E0007 ma hoa AES-256-CTR + HMAC-SHA256); sua triet de nhay thong tin khi cam dong thoi OBD + HudBridge tren BYD Dolphin (gop EV SOC/kW/Range/Cruise/Toc do muot khong tut --- va gian t:obd 12s); mo rong quet OBD Cruise cho BYD Dolphin (7E0/782/7E2/7C6).",
+  "version": "1.070",
+  "notes": "v1.070: Sua loi chan quet OBD BLE khi HudBridge dang ket noi (bo !hasBridgePeerConnected trong obdBleTask & giu khe BLE cho OBD); cap nhat Firmware HUD qua BLE tu HudBridge (8A7E0007 AES-256-CTR + HMAC-SHA256); chong nhay thong tin OBD + HudBridge (gop EV SOC/kW/Range/Cruise/Toc do muot & gian t:obd 12s) va mo rong quet OBD Cruise cho BYD Dolphin.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.4.7",
-  "hudbridge_code": 247,
+  "hudbridge_version": "2.4.9",
+  "hudbridge_code": 249,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

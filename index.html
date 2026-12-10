@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BYD HUD - Nạp Firmware Full &amp; Cập Nhật Online</title>
+  <title>BYD HUD — Nạp &amp; Cập Nhật Firmware</title>
   <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <style>
     :root {
@@ -13,6 +13,7 @@
       --accent: #00dcff;
       --good: #28e66e;
       --warn: #ffb000;
+      --danger: #ff5c5c;
       --text: #f1f5f9;
       --dim: #94a3b8;
     }
@@ -23,10 +24,10 @@
       background: radial-gradient(circle at top, #132238 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 40px;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
     .badge {
       display: inline-block;
       background: rgba(0, 220, 255, 0.14);
@@ -35,63 +36,113 @@
       padding: 4px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.3px; }
-    .sub { color: var(--dim); font-size: 14px; margin: 0; }
-    .check-bar {
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.3px; }
+
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 18px;
-      margin: 16px 0 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+    .check-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .check-status { font-size: 13px; color: var(--dim); flex: 1; min-width: 240px; line-height: 1.5; }
+    .check-status { font-size: 13.5px; color: var(--dim); flex: 1; min-width: 240px; line-height: 1.5; }
     .btn-check {
       background: #1a2a40;
       color: var(--accent);
-      border: 1px solid rgba(0, 220, 255, 0.45);
+      border: 1px solid rgba(0, 220, 255, 0.48);
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13px;
+      padding: 11px 16px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-check:hover { background: #213652; }
+    .btn-check:hover { background: #223856; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mode-tab {
+      background: #0f1722;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      color: var(--dim);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .mode-tab strong { display: block; font-size: 14.5px; color: var(--text); margin-bottom: 3px; }
+    .mode-tab span { font-size: 12px; line-height: 1.4; display: block; }
+    .mode-tab.active-update {
+      border-color: var(--good);
+      background: rgba(40, 230, 110, 0.10);
+    }
+    .mode-tab.active-update strong { color: var(--good); }
+    .mode-tab.active-full {
+      border-color: var(--warn);
+      background: rgba(255, 176, 0, 0.10);
+    }
+    .mode-tab.active-full strong { color: var(--warn); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin: 16px 0 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #0f1722;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+      position: relative;
     }
     .card.detected {
       border-color: var(--good);
-      box-shadow: 0 0 0 1px rgba(40, 230, 110, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 1px rgba(40, 230, 110, 0.35);
     }
-    .card h2 { margin: 0 0 6px; font-size: 19px; color: var(--accent); }
-    .sku { font-size: 13px; color: var(--warn); font-weight: 600; margin-bottom: 12px; }
-    .desc { font-size: 14px; color: var(--dim); line-height: 1.5; margin: 0 0 16px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .card.mismatch {
+      opacity: 0.48;
+      border-color: #2b3545;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0; font-size: 18px; color: var(--accent); }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+    .tag.ok { display: inline-block; background: rgba(40, 230, 110, 0.18); color: var(--good); border: 1px solid rgba(40, 230, 110, 0.45); }
+    .tag.no { display: inline-block; background: rgba(255, 92, 92, 0.15); color: var(--danger); border: 1px solid rgba(255, 92, 92, 0.35); }
+    .sku { font-size: 12.5px; color: var(--dim); margin-bottom: 14px; }
+
     .btn-flash {
-      background: linear-gradient(135deg, #00dcff, #0095ff);
-      color: #031018;
+      width: 100%;
       border: none;
       border-radius: 10px;
-      padding: 12px 18px;
+      padding: 12px 16px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -100,14 +151,17 @@
       background: linear-gradient(135deg, #28e66e, #00b876);
       color: #021a0c;
     }
-    .btn-flash.reflash-mode {
+    .btn-flash.full-mode {
       background: linear-gradient(135deg, #ffc247, #ff9800);
       color: #1f1100;
     }
-    .btn-flash:hover { filter: brightness(1.08); }
-    .btn-dl {
+    .btn-flash:hover { filter: brightness(1.07); }
+
+    .apps-title { margin: 0 0 10px; font-size: 15px; color: var(--text); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-app {
       display: inline-block;
-      background: #1d293b;
+      background: #1a2636;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -115,150 +169,92 @@
       font-size: 13px;
       text-decoration: none;
       font-weight: 600;
-      cursor: pointer;
     }
-    .btn-dl:hover { border-color: var(--accent); color: var(--accent); }
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-top: 16px;
-    }
-    .info-box h3 { margin: 0 0 10px; font-size: 16px; color: var(--good); }
-    .info-box ol, .info-box ul { margin: 0; padding-left: 20px; color: var(--dim); line-height: 1.65; font-size: 14px; }
-    code {
-      background: #0c131d;
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 13px;
-    }
-    .ota-url {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .ota-url input {
-      flex: 1;
-      min-width: 220px;
-      background: #0c131d;
+    .btn-app.primary {
+      background: rgba(40, 230, 110, 0.14);
+      border-color: rgba(40, 230, 110, 0.45);
       color: var(--good);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-family: monospace;
-      font-size: 13px;
     }
-    footer { text-align: center; margin-top: 28px; color: var(--dim); font-size: 12px; }
+    .btn-app:hover { border-color: var(--accent); color: var(--accent); }
+    .hint { font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="badge" id="verBadge">BYD HUD ESP32-S3 • v1.070</div>
-      <h1>Nạp Firmware Full &amp; Cập Nhật Online</h1>
-      <p class="sub" id="verNotes">Hỗ trợ màn tròn 1.8" JC3636W518C (360×360) • BYD EV &amp; Xe Xăng • Gofa, Waze, VietMap, xADAS</p>
+      <div class="badge" id="verBadge">BYD HUD • v1.070</div>
+      <h1>Nạp &amp; Cập Nhật Firmware HUD</h1>
     </header>
 
-    <div class="check-bar">
+    <!-- 1. KIỂM TRA & TỰ NHẬN DIỆN MẠCH V1 / V2 -->
+    <div class="panel check-bar">
       <div class="check-status" id="usbCheckMsg">
-        Cắm cáp USB-C rồi bấm <b>Kiểm tra phiên bản trên mạch</b> để hệ thống tự chọn chế độ <b>Cập nhật Firmware</b> (nếu bản cũ) hoặc <b>Nạp lại Firmware</b> (nếu trùng phiên bản).
+        Cắm cáp USB-C rồi bấm <b>Kiểm tra mạch</b> để tự nhận diện đúng bản <b>V1</b> hoặc <b>V2</b> và phiên bản hiện tại.
       </div>
-      <button type="button" class="btn-check" id="btnCheckUsb" onclick="checkUsbVersion()">🔍 KIỂM TRA PHIÊN BẢN MẠCH</button>
+      <button type="button" class="btn-check" id="btnCheckUsb" onclick="checkUsbVersion()">🔍 KIỂM TRA MẠCH (V1 / V2)</button>
     </div>
 
-    <div class="grid">
-      <div class="card" id="cardV1">
-        <h2>Bản V1 — Màn hình đời 2509</h2>
-        <div class="sku">SKU: 10120005 (2509) • Driver V1 • Nạp Full (giữ nguyên khóa &amp; cài đặt)</div>
-        <p class="desc">Dành cho mạch GUITION JC3636W518C có tem hộp <b>SKU 10120005 (2509)</b>. Nạp trực tiếp qua cáp USB-C trên Chrome hoặc Edge.</p>
-        <div class="btn-row">
-          <esp-web-install-button manifest="manifest_v1.json">
-            <button slot="activate" id="btnFlashV1" class="btn-flash">⚡ NẠP FULL BẢN V1 QUA USB</button>
-            <span slot="unsupported" style="color:#ff5252;font-size:13px">Hãy mở trang này bằng Chrome hoặc Edge trên máy tính.</span>
+    <!-- 2. CHỌN CHẾ ĐỘ FLASH: CẬP NHẬT HOẶC FLASH FULL -->
+    <div class="panel">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active-update" id="tabUpdate" onclick="setFlashMode('update')">
+          <strong>⚡ 1. Cập nhật Firmware</strong>
+          <span>Chỉ nạp ứng dụng — giữ nguyên khóa bản quyền, WiFi và toàn bộ cài đặt.</span>
+        </button>
+        <button type="button" class="mode-tab" id="tabFull" onclick="setFlashMode('full')">
+          <strong>🔥 2. Flash Full (Nạp mới toàn bộ)</strong>
+          <span>Nạp đầy đủ 4 phân vùng — dùng cho mạch trắng hoặc cài lại từ đầu.</span>
+        </button>
+      </div>
+
+      <div class="grid">
+        <div class="card" id="cardV1">
+          <div class="card-head">
+            <h2>Bản V1 — Đời 2509</h2>
+            <span class="tag" id="tagV1"></span>
+          </div>
+          <div class="sku">Mã mạch: SKU 10120005 (2509) • Driver LCD V1</div>
+          <esp-web-install-button id="ewiV1" manifest="manifest_v1_update.json">
+            <button slot="activate" id="btnFlashV1" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V1 (v1.070)</button>
+            <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="card" id="cardV2">
+          <div class="card-head">
+            <h2>Bản V2 — Đời 2636</h2>
+            <span class="tag" id="tagV2"></span>
+          </div>
+          <div class="sku">Mã mạch: SKU 10120003 (2636) • Driver LCD V2</div>
+          <esp-web-install-button id="ewiV2" manifest="manifest_v2_update.json">
+            <button slot="activate" id="btnFlashV2" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V2 (v1.070)</button>
+            <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
           </esp-web-install-button>
         </div>
       </div>
 
-      <div class="card" id="cardV2">
-        <h2>Bản V2 — Màn hình đời 2636</h2>
-        <div class="sku">SKU: 10120003 (2636) • Driver V2 • Nạp Full (giữ nguyên khóa &amp; cài đặt)</div>
-        <p class="desc">Dành cho mạch GUITION JC3636W518C có tem hộp <b>SKU 10120003 (2636)</b>. Nạp trực tiếp qua cáp USB-C trên Chrome hoặc Edge.</p>
-        <div class="btn-row">
-          <esp-web-install-button manifest="manifest_v2.json">
-            <button slot="activate" id="btnFlashV2" class="btn-flash">⚡ NẠP FULL BẢN V2 QUA USB</button>
-            <span slot="unsupported" style="color:#ff5252;font-size:13px">Hãy mở trang này bằng Chrome hoặc Edge trên máy tính.</span>
-          </esp-web-install-button>
-        </div>
+      <div class="hint" id="modeHint">
+        Chế độ hiện tại: <b style="color:#28e66e">Cập nhật Firmware</b> (nạp phân vùng ứng dụng, giữ nguyên cài đặt). Dùng Chrome / Edge trên máy tính.
       </div>
     </div>
 
-    <div class="card" id="cardApp" style="margin-bottom: 16px; border-color: rgba(40, 230, 110, 0.35);">
-      <h2 style="color: var(--good);" id="appTitle">App Android — HudBridge (Universal BLE HUD)</h2>
-      <div class="sku" id="appMeta">Gói: com.ntk.hudbridge • Tự động kiểm tra &amp; cập nhật OTA Online trong app</div>
-      <p class="desc" id="appNotes">Ứng dụng cầu nối đa dòng xe (BYD DiLink HAL, CANbus, GPS, Google Maps, VietMap, Waze, GOFA, Navitel) gửi trực tiếp lên HUD qua BLE 8A7E0006. Hỗ trợ tự động kiểm tra và cài đè OTA Online không mất quyền ADB.</p>
+    <!-- 3. ỨNG DỤNG ĐI KÈM -->
+    <div class="panel">
+      <h3 class="apps-title">Ứng dụng đi kèm</h3>
       <div class="btn-row">
-        <a id="btnDlApp" class="btn-flash update-mode" href="app/HudBridge.apk" download="HudBridge.apk" style="text-decoration:none; display:inline-block;">⬇ TẢI HUDBRIDGE.APK</a>
-        <a id="btnDlTts" class="btn-dl" href="https://drive.usercontent.google.com/download?id=1pT3C2n9jgWeaCHS9kpF5NzxlPrY6JeEk&amp;export=download&amp;confirm=t" target="_blank" rel="noopener">⬇ Google Speech TTS (Tiếng Việt · 69MB)</a>
-        <a class="btn-dl" href="app/hudbridge.json" target="_blank">Xem manifest OTA (hudbridge.json)</a>
+        <a id="btnDlApp" class="btn-app primary" href="app/HudBridge.apk" download="HudBridge.apk">⬇ HudBridge (.APK)</a>
+        <a id="btnDlTts" class="btn-app" href="https://drive.usercontent.google.com/download?id=1pT3C2n9jgWeaCHS9kpF5NzxlPrY6JeEk&amp;export=download&amp;confirm=t" target="_blank" rel="noopener">⬇ Google TTS Tiếng Việt</a>
+        <a class="btn-app" href="byd_ev/BYD_EV.apk" download="BYD_EV.apk">⬇ BYD EV (Màn xe)</a>
+        <a class="btn-app" href="byd_ev/BYD_EV_Phone.apk" download="BYD_EV_Phone.apk">⬇ BYD EV (Điện thoại)</a>
+        <a class="btn-app" href="byd_ev/" target="_blank">📱 BYD EV Web (iOS)</a>
       </div>
     </div>
-
-    <div class="card" id="cardBydEv" style="margin-bottom: 16px; border-color: rgba(0, 220, 255, 0.38);">
-      <h2 style="color: var(--accent);">App BYD EV v1.2.2 — Điều khiển xe từ xa 4G &amp; Camera 360°</h2>
-      <div class="sku">Giao diện chuẩn My BYD • Đồng bộ 4G Cloud 24/7 &amp; WiFi trực tiếp (:8787) • iOS &amp; Android</div>
-      <p class="desc">Quản lý quãng đường, % pin SOC, nhiệt độ trong/ngoài xe, áp suất lốp TPMS, khóa/mở cửa, bật điều hòa làm mát trước, đóng/hé kính thông gió, xem Camera 360° và Giám sát an ninh 24/7.</p>
-      <div class="btn-row">
-        <a class="btn-flash" href="byd_ev/BYD_EV.apk" download="BYD_EV.apk" style="text-decoration:none; display:inline-block;">⬇ TẢI BYD EV (MÀN XE .APK)</a>
-        <a class="btn-dl" href="byd_ev/BYD_EV_Phone.apk" download="BYD_EV_Phone.apk">⬇ Tải BYD EV (Điện thoại Android)</a>
-        <a class="btn-dl" href="byd_ev/" target="_blank">📱 Mở Web App BYD EV (iPhone / iOS)</a>
-      </div>
-    </div>
-
-    <div class="info-box">
-      <h3>1. Hướng dẫn nạp Firmware Full qua USB (Web Flasher)</h3>
-      <ol>
-        <li>Mở trang web này trên máy tính bằng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b>.</li>
-        <li>Cắm cáp <b>USB-C truyền dữ liệu</b> từ máy tính vào màn hình HUD (nếu máy chưa nhận cổng COM, giữ nút BOOT rồi cắm cáp).</li>
-        <li>(Khuyến nghị) Bấm <b>KIỂM TRA PHIÊN BẢN MẠCH</b> để tự nhận diện đúng bản <b>V1/V2</b> và chế độ <b>Cập nhật Firmware</b> (nếu bản cũ) hoặc <b>Nạp lại Firmware</b> (nếu trùng phiên bản).</li>
-        <li>Bấm nút nạp tương ứng → chọn cổng COM ESP32-S3 → <b>Install</b>. Quá trình nạp Full tự động giữ nguyên khóa bản quyền, biển số xe và WiFi đã lưu.</li>
-      </ol>
-    </div>
-
-    <div class="info-box">
-      <h3>2. Hướng dẫn cập nhật Online không cần cáp (WiFi OTA mã hóa .ebin)</h3>
-      <ol>
-        <li>Vuốt từ mép trên màn HUD xuống → bật <b>WiFi</b> và kết nối HUD với WiFi 2.4GHz có Internet (qua cổng <code>http://192.168.4.1</code>).</li>
-        <li>Mở trang quản trị HUD trên điện thoại theo địa chỉ IP hiện trên ô WiFi của HUD.</li>
-        <li>Tại mục <b>Cập nhật Firmware trực tuyến (OTA)</b>, kiểm tra đường dẫn OTA trùng với link dưới đây:</li>
-      </ol>
-      <div class="ota-url">
-        <input id="otaUrlBox" type="text" readonly>
-        <button class="btn-dl" type="button" onclick="copyOtaUrl()">Sao chép Link OTA</button>
-      </div>
-      <ol start="4" style="margin-top:10px">
-        <li>Bấm <b>KIỂM TRA PHIÊN BẢN</b> → hệ thống tự phân biệt <b>CẬP NHẬT FIRMWARE</b> (nếu bản cũ) hoặc <b>NẠP LẠI FIRMWARE</b> (nếu trùng phiên bản), hoặc thao tác trực tiếp trên <b>Menu nhanh → CẬP NHẬT OTA</b>.</li>
-      </ol>
-    </div>
-
-    <footer>
-      BYD HUD Firmware Portal • ESP32-S3 16MB OPI PSRAM • Encrypted OTA &amp; Hardware License Protected
-    </footer>
   </div>
 
   <script>
-    const baseUrl = window.location.origin + window.location.pathname.replace(/\/index\.html$/i, "").replace(/\/+$/, "");
-    document.getElementById("otaUrlBox").value = baseUrl;
     let serverVer = "1.070";
-
-    function copyOtaUrl() {
-      const inp = document.getElementById("otaUrlBox");
-      inp.select();
-      navigator.clipboard?.writeText(inp.value);
-    }
+    let flashMode = "update"; // "update" | "full"
+    let detectedVar = null;   // "V1" | "V2" | null
 
     function cmpVer(a, b) {
       const pa = String(a || "0").split(".").map(n => parseInt(n, 10) || 0);
@@ -271,12 +267,68 @@
       return 0;
     }
 
+    function setFlashMode(mode) {
+      flashMode = (mode === "full") ? "full" : "update";
+      const isFull = (flashMode === "full");
+
+      const tabU = document.getElementById("tabUpdate");
+      const tabF = document.getElementById("tabFull");
+      tabU.className = "mode-tab" + (!isFull ? " active-update" : "");
+      tabF.className = "mode-tab" + (isFull ? " active-full" : "");
+
+      const ewiV1 = document.getElementById("ewiV1");
+      const ewiV2 = document.getElementById("ewiV2");
+      ewiV1.setAttribute("manifest", isFull ? "manifest_v1.json" : "manifest_v1_update.json");
+      ewiV2.setAttribute("manifest", isFull ? "manifest_v2.json" : "manifest_v2_update.json");
+
+      const btnV1 = document.getElementById("btnFlashV1");
+      const btnV2 = document.getElementById("btnFlashV2");
+      btnV1.className = "btn-flash " + (isFull ? "full-mode" : "update-mode");
+      btnV2.className = "btn-flash " + (isFull ? "full-mode" : "update-mode");
+      btnV1.textContent = isFull
+        ? `🔥 FLASH FULL BẢN V1 (v${serverVer})`
+        : `⚡ CẬP NHẬT BẢN V1 (v${serverVer})`;
+      btnV2.textContent = isFull
+        ? `🔥 FLASH FULL BẢN V2 (v${serverVer})`
+        : `⚡ CẬP NHẬT BẢN V2 (v${serverVer})`;
+
+      document.getElementById("modeHint").innerHTML = isFull
+        ? 'Chế độ hiện tại: <b style="color:#ffb000">Flash Full</b> (nạp đủ 4 phân vùng cho mạch trắng hoặc cài mới hoàn toàn).'
+        : 'Chế độ hiện tại: <b style="color:#28e66e">Cập nhật Firmware</b> (chỉ nạp ứng dụng, giữ nguyên khóa bản quyền &amp; cài đặt).';
+    }
+
+    function applyDetectedVariant(variant) {
+      detectedVar = variant;
+      const cardV1 = document.getElementById("cardV1");
+      const cardV2 = document.getElementById("cardV2");
+      const tagV1 = document.getElementById("tagV1");
+      const tagV2 = document.getElementById("tagV2");
+
+      cardV1.classList.remove("detected", "mismatch");
+      cardV2.classList.remove("detected", "mismatch");
+      tagV1.className = "tag"; tagV1.textContent = "";
+      tagV2.className = "tag"; tagV2.textContent = "";
+
+      if (variant === "V1") {
+        cardV1.classList.add("detected");
+        cardV2.classList.add("mismatch");
+        tagV1.className = "tag ok"; tagV1.textContent = "✓ ĐÚNG MẠCH NÀY";
+        tagV2.className = "tag no"; tagV2.textContent = "Sai đời mạch";
+      } else if (variant === "V2") {
+        cardV2.classList.add("detected");
+        cardV1.classList.add("mismatch");
+        tagV2.className = "tag ok"; tagV2.textContent = "✓ ĐÚNG MẠCH NÀY";
+        tagV1.className = "tag no"; tagV1.textContent = "Sai đời mạch";
+      }
+    }
+
     fetch("version.json?t=" + Date.now())
       .then(r => r.json())
       .then(d => {
         if (d.version) {
           serverVer = d.version;
-          document.getElementById("verBadge").textContent = "BYD HUD ESP32-S3 • v" + d.version;
+          document.getElementById("verBadge").textContent = "BYD HUD • v" + d.version;
+          setFlashMode(flashMode);
         }
       })
       .catch(() => {});
@@ -285,15 +337,9 @@
       .then(r => r.json())
       .then(a => {
         if (a && a.versionName) {
-          const kb = a.size ? (a.size / 1024).toFixed(1) + " KB" : "";
-          const sha = a.sha256 ? a.sha256.slice(0, 12) + "..." : "";
-          document.getElementById("appTitle").textContent = "App Android — HudBridge v" + a.versionName;
-          document.getElementById("appMeta").textContent =
-            `Gói: ${a.package || "com.ntk.hudbridge"} • Build ${a.versionCode || ""} • ${kb} • SHA-256: ${sha}`;
-          if (a.notes) document.getElementById("appNotes").textContent = a.notes;
           const btn = document.getElementById("btnDlApp");
           btn.href = a.apk || "app/HudBridge.apk";
-          btn.textContent = `⬇ TẢI HUDBRIDGE v${a.versionName} (.APK)`;
+          btn.textContent = `⬇ HudBridge v${a.versionName} (.APK)`;
         }
       })
       .catch(() => {});
@@ -308,33 +354,25 @@
       return "";
     }
 
-    function toDriveDirectUrl(raw) {
-      const s = String(raw || "").trim();
-      const id = extractDriveId(s);
-      return id ? `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t` : s;
-    }
-
     fetch("app/google_tts.json?t=" + Date.now())
       .then(r => r.json())
       .then(t => {
         const u = t && (t.directUrl || t.driveUrl);
         if (u && String(u).trim()) {
-          document.getElementById("btnDlTts").href = toDriveDirectUrl(u);
+          const id = extractDriveId(u);
+          document.getElementById("btnDlTts").href = id
+            ? `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`
+            : String(u).trim();
         }
       })
       .catch(() => {});
 
     async function checkUsbVersion() {
       const msg = document.getElementById("usbCheckMsg");
-      const btnV1 = document.getElementById("btnFlashV1");
-      const btnV2 = document.getElementById("btnFlashV2");
-      const cardV1 = document.getElementById("cardV1");
-      const cardV2 = document.getElementById("cardV2");
-      cardV1.classList.remove("detected");
-      cardV2.classList.remove("detected");
+      applyDetectedVariant(null);
 
       if (!("serial" in navigator)) {
-        msg.innerHTML = "<span style='color:#ff5252'>Trình duyệt chưa hỗ trợ Web Serial. Vui lòng dùng Google Chrome hoặc Microsoft Edge trên máy tính.</span>";
+        msg.innerHTML = "<span style='color:#ff5c5c'>Trình duyệt chưa hỗ trợ Web Serial. Mở bằng Chrome hoặc Edge trên máy tính.</span>";
         return;
       }
 
@@ -342,25 +380,34 @@
       let writer = null;
       let reader = null;
       try {
-        msg.innerHTML = "Đang chọn cổng COM ESP32-S3 để đọc phiên bản...";
+        msg.innerHTML = "Chọn cổng COM của mạch HUD đang cắm...";
         port = await navigator.serial.requestPort();
         await port.open({ baudRate: 115200 });
 
-        writer = port.writable.getWriter();
         const enc = new TextEncoder();
-        await writer.write(enc.encode("ver\n"));
-        writer.releaseLock();
-        writer = null;
+        const sendVer = async () => {
+          writer = port.writable.getWriter();
+          await writer.write(enc.encode("ver\n"));
+          writer.releaseLock();
+          writer = null;
+        };
+        await sendVer();
 
         const dec = new TextDecoder();
         reader = port.readable.getReader();
         let buf = "";
-        const deadline = Date.now() + 1800;
+        let retried = false;
+        const startAt = Date.now();
+        const deadline = startAt + 2400;
         while (Date.now() < deadline) {
-          const timer = new Promise(res => setTimeout(() => res({ timeout: true }), Math.max(50, deadline - Date.now())));
+          if (!retried && Date.now() - startAt > 650) {
+            retried = true;
+            try { await sendVer(); } catch (_) {}
+          }
+          const timer = new Promise(res => setTimeout(() => res({ timeout: true }), Math.min(200, Math.max(50, deadline - Date.now()))));
           const res = await Promise.race([reader.read(), timer]);
-          if (res.timeout || res.done) break;
-          if (res.value) {
+          if (res.done) break;
+          if (!res.timeout && res.value) {
             buf += dec.decode(res.value, { stream: true });
             if (/HUD_VER:[0-9.]+\|VAR:(?:V1|V2)\|LIC:[01]/.test(buf)) break;
           }
@@ -373,11 +420,23 @@
 
         const m = buf.match(/HUD_VER:([0-9.]+)\|VAR:(V1|V2)\|LIC:([01])/);
         if (!m) {
-          btnV1.className = "btn-flash update-mode";
-          btnV2.className = "btn-flash update-mode";
-          btnV1.textContent = `⚡ CẬP NHẬT FIRMWARE BẢN V1 (v${serverVer})`;
-          btnV2.textContent = `⚡ CẬP NHẬT FIRMWARE BẢN V2 (v${serverVer})`;
-          msg.innerHTML = `<b style="color:#ffb000">Mạch đang chạy bản cũ (hoặc mạch trắng)</b> → Chọn đúng bản V1/V2 để <b>CẬP NHẬT FIRMWARE v${serverVer}</b> (nạp Full).`;
+          // Fallback nhan dien tu log khoi dong neu mach dang chay ban cu khong co lenh ver
+          const v1Hint = /(?:SKU\s*10120005|LCD[_\s]*V1|prof\s*=\s*0|\b2509\b)/i.test(buf);
+          const v2Hint = /(?:SKU\s*10120003|LCD[_\s]*V2|prof\s*=\s*1|\b2636\b)/i.test(buf);
+          if (v1Hint && !v2Hint) {
+            applyDetectedVariant("V1");
+            setFlashMode("full");
+            msg.innerHTML = `Nhận diện: <b style="color:#28e66e">MẠCH V1 (2509)</b> (firmware đời cũ). Đã tự chọn <b>Flash Full</b> → bấm nạp trên thẻ <b>Bản V1</b>.`;
+            return;
+          }
+          if (v2Hint && !v1Hint) {
+            applyDetectedVariant("V2");
+            setFlashMode("full");
+            msg.innerHTML = `Nhận diện: <b style="color:#28e66e">MẠCH V2 (2636)</b> (firmware đời cũ). Đã tự chọn <b>Flash Full</b> → bấm nạp trên thẻ <b>Bản V2</b>.`;
+            return;
+          }
+          setFlashMode("full");
+          msg.innerHTML = `<b style="color:#ffb000">Chưa phát hiện firmware trên mạch (mạch mới/trắng hoặc đang ở chế độ BOOT)</b>.<br>Đã tự chọn <b>Flash Full</b> — hãy xem tem hộp (2509 = V1, 2636 = V2) rồi bấm nạp đúng bản.`;
           return;
         }
 
@@ -385,31 +444,22 @@
         const variant = m[2];
         const licOk = (m[3] === "1");
         const cmp = cmpVer(curVer, serverVer);
+        const skuLabel = (variant === "V1") ? "V1 (2509)" : "V2 (2636)";
         const licTxt = licOk ? "<span style='color:#28e66e'>Đã kích hoạt</span>" : "<span style='color:#ffb000'>Chưa kích hoạt</span>";
 
-        if (variant === "V1") cardV1.classList.add("detected");
-        else cardV2.classList.add("detected");
+        applyDetectedVariant(variant);
+        setFlashMode("update");
 
         if (cmp < 0) {
-          const lbl = `⚡ CẬP NHẬT FIRMWARE BẢN ${variant} (v${curVer} → v${serverVer})`;
-          btnV1.className = "btn-flash update-mode";
-          btnV2.className = "btn-flash update-mode";
-          btnV1.textContent = (variant === "V1") ? lbl : `⚡ CẬP NHẬT FIRMWARE BẢN V1 (v${serverVer})`;
-          btnV2.textContent = (variant === "V2") ? lbl : `⚡ CẬP NHẬT FIRMWARE BẢN V2 (v${serverVer})`;
-          msg.innerHTML = `Nhận diện mạch: <b style="color:#00dcff">${variant}</b> (${licTxt}) • Đang dùng bản cũ <b>v${curVer}</b> → Máy chủ <b style="color:#28e66e">v${serverVer}</b>.<br>Chế độ tự chọn: <b style="color:#28e66e">CẬP NHẬT FIRMWARE</b> — bấm nút trên thẻ ${variant} để tiến hành!`;
+          msg.innerHTML = `Nhận diện đúng: <b style="color:#28e66e">MẠCH ${skuLabel}</b> (${licTxt}) • Đang chạy <b>v${curVer}</b> → Có bản mới <b style="color:#28e66e">v${serverVer}</b>.<br>Đã tự chọn <b>Cập nhật Firmware</b> — hãy bấm nút nạp trên thẻ <b>Bản ${variant}</b>!`;
         } else {
-          const lbl = `🔄 NẠP LẠI FIRMWARE BẢN ${variant} (v${serverVer})`;
-          btnV1.className = "btn-flash reflash-mode";
-          btnV2.className = "btn-flash reflash-mode";
-          btnV1.textContent = (variant === "V1") ? lbl : `🔄 NẠP LẠI FIRMWARE BẢN V1 (v${serverVer})`;
-          btnV2.textContent = (variant === "V2") ? lbl : `🔄 NẠP LẠI FIRMWARE BẢN V2 (v${serverVer})`;
-          msg.innerHTML = `Nhận diện mạch: <b style="color:#00dcff">${variant}</b> (${licTxt}) • Đang trùng phiên bản <b style="color:#ffb000">v${curVer}</b>.<br>Chế độ tự chọn: <b style="color:#ffb000">NẠP LẠI FIRMWARE</b> — bấm nút trên thẻ ${variant} nếu muốn nạp lại sạch!`;
+          msg.innerHTML = `Nhận diện đúng: <b style="color:#28e66e">MẠCH ${skuLabel}</b> (${licTxt}) • Đang chạy <b>v${curVer}</b> (mới nhất).<br>Chọn <b>Cập nhật</b> để nạp lại nhanh hoặc chuyển sang <b>Flash Full</b> nếu muốn nạp mới toàn bộ trên thẻ <b>Bản ${variant}</b>.`;
         }
       } catch (e) {
         if (e && e.name === "NotFoundError") {
-          msg.innerHTML = "Đã hủy chọn cổng COM. Bạn có thể bấm lại hoặc chọn trực tiếp nút nạp V1/V2 bên dưới.";
+          msg.innerHTML = "Đã hủy chọn cổng COM. Bấm <b>Kiểm tra mạch</b> để thử lại.";
         } else {
-          msg.innerHTML = `<span style="color:#ffb000">Không đọc được cổng COM (${e.message || e}).</span> Hãy đóng Arduino Serial Monitor rồi thử lại, hoặc bấm trực tiếp nút nạp V1/V2.`;
+          msg.innerHTML = `<span style="color:#ffb000">Không mở được cổng COM (${e.message || e}).</span> Đóng các phần mềm đang chiếm cổng COM rồi thử lại.`;
         }
       } finally {
         try { if (writer) writer.releaseLock(); } catch (_) {}

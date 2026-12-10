@@ -1,7 +1,7 @@
 {
-  "name": "BYD HUD - Màn V2 (SKU 10120003 / 2636)",
+  "name": "BYD HUD - Flash Full Bản V2 (2636)",
   "version": "1.070",
-  "new_install_prompt_erase": false,
+  "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",

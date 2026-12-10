@@ -1,0 +1,16 @@
+{
+  "name": "BYD HUD - Cập nhật Bản V1 (2509)",
+  "version": "1.070",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/byd_hud_v1_ota.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "version": "1.071",
-  "notes": "v1.071: Sua Giao dien Dem het de ten duong len bien toc do; mo khoa quang ba VietMap H50 (VIETMAP_HUD_H50); mo bo loc/dai DID Do Cho Cruise BYD (7E0+725+782+7C6+7B3); chong jitter ADV va giu muot tieu thu EV/PRND.",
+  "version": "1.072",
+  "notes": "v1.072: Mo khoa song BLE VIETMAP_HUD_H50 khi mach co ket noi bo roi UART (chan 0xFFFE khoa/an H50 va xoa trang thai H1V cu khi chuyen VML H50).",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

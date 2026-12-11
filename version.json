@@ -1,6 +1,6 @@
 {
-  "version": "1.076",
-  "notes": "Khoi phuc cau truc phat song BLE chuan v1.050: stop ADV truoc khi cap nhat H50 (0xFFFF+0xFFF0 primary ADV) & H1V/BYD HUD, ho tro song song bo phu va bo don",
+  "version": "1.077",
+  "notes": "Fix VietMap H50 full protocol (0x22/0x23/0x27/0xA1/0xA2/0xF9/0xFA/0x02-0x09), exact 0x4200FFE0/0x4200F92C/0x42198C14 sign-lane-turn tables, backward CRLF framing & H50-RX diagnostics",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

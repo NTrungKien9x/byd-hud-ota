@@ -1,6 +1,6 @@
 {
-  "version": "1.073",
-  "notes": "Fix dual-wave H1V/H50/Auto BLE companion & standalone, chong nhap nhay/da ket noi OBD+HudBridge, Menu nhanh cuon doc, tat ca icon xe 3D mac dinh mau Trang + chon Hang/Dong xe dong bo OBD.",
+  "version": "1.074",
+  "notes": "Thiet ke lai Menu Cai dat toan man hinh tron den 60 FPS (cuon quan tinh muot, lam mo mep tren/duoi, nut gat OBD/WiFi, cham nhanh chuan xac, sua thieu menuScrollY redraw).",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

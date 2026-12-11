@@ -4,7 +4,7 @@
   "versionName": "2.5.0",
   "apk": "app/HudBridge.apk",
   "size": 10250169,
-  "sha256": "7f05e45b215a85faca464db86d3c9c09171a04fc5350a99fd61adc1f64b14cb5",
+  "sha256": "2975b7ebb746b1509f695928031ba5596dbd59fe25acd13cbb7d466681319da0",
   "notes": "v2.5.0: Form Do CANbus cho 8 dong xe man Android (BYD, GM Fadil, Toyota, Honda, Hyundai/Kia, Ford/Mazda/Mitsu, Geely ECARX, Tong hop) + thu gon goi BLE chong nhay HUD.",
-  "updatedAt": "2026-12-10 19:02:13"
+  "updatedAt": "2026-12-11 08:37:05"
 }

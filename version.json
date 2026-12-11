@@ -1,6 +1,6 @@
 {
-  "version": "1.074",
-  "notes": "Thiet ke lai Menu Cai dat toan man hinh tron den 60 FPS (cuon quan tinh muot, lam mo mep tren/duoi, nut gat OBD/WiFi, cham nhanh chuan xac, sua thieu menuScrollY redraw).",
+  "version": "1.076",
+  "notes": "Khoi phuc cau truc phat song BLE chuan v1.050: stop ADV truoc khi cap nhat H50 (0xFFFF+0xFFF0 primary ADV) & H1V/BYD HUD, ho tro song song bo phu va bo don",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

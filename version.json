@@ -1,13 +1,13 @@
 {
-  "version": "1.079",
-  "notes": "Fix VietMap H50 full protocol (0x22/0x23/0x27/0xA1/0xA2/0xF9/0xFA/0x02-0x09), exact 0x4200FFE0/0x4200F92C/0x42198C14 sign-lane-turn tables, backward CRLF framing & H50-RX diagnostics",
+  "version": "1.080",
+  "notes": "v1.080: Chong nhay man hinh BYD HAL (khong xoa grace timer som truoc auth_ack, hoan quet OBD khi Bridge stream, gop grace timer vao StandbyClock), mo khoa SEN AI & dong bo HudBridge v2.5.3.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.5.2",
-  "hudbridge_code": 252,
+  "hudbridge_version": "2.5.3",
+  "hudbridge_code": 253,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

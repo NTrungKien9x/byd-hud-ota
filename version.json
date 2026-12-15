@@ -1,5 +1,5 @@
 {
-  "version": "1.081",
+  "version": "1.082",
   "notes": "v1.080: Chong nhay man hinh BYD HAL (khong xoa grace timer som truoc auth_ack, hoan quet OBD khi Bridge stream, gop grace timer vao StandbyClock), mo khoa SEN AI & dong bo HudBridge v2.5.3.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",

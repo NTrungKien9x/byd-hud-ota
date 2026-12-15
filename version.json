@@ -1,13 +1,13 @@
 {
-  "version": "1.080",
+  "version": "1.081",
   "notes": "v1.080: Chong nhay man hinh BYD HAL (khong xoa grace timer som truoc auth_ack, hoan quet OBD khi Bridge stream, gop grace timer vao StandbyClock), mo khoa SEN AI & dong bo HudBridge v2.5.3.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.5.3",
-  "hudbridge_code": 253,
+  "hudbridge_version": "2.5.4",
+  "hudbridge_code": 254,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

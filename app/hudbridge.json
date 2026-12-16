@@ -3,8 +3,8 @@
   "versionCode": 257,
   "versionName": "2.5.7",
   "apk": "app/HudBridge.apk",
-  "size": 10278911,
-  "sha256": "ef05c2553b0cc54ac095fb0f6b42248388f5a6a846e956099921491e5b0e9673",
+  "size": 10283007,
+  "sha256": "1bde8cd96abcdaa3dd04d31fab40ccb90161edf0452dda0de9a9fd1ced858b4c",
   "notes": "v2.5.7: Tich hop 5 tinh nang Launcher MOD/Kachi 3.0 (VietMap Live AppWidget Bridge, BYD Context Bypass + Hidden API, ArrowClassifier + ManeuverHold, NavArrivalGuard, A11y auto-heal qua BydShellBridge V4) + ra soat sua toan bo bug BYD Cruise/Turn/TPMS, CANbox DUDU/SYU 1049/Raise GM, BLE GATT ACK, SenStubRecognitionService va don sach 100% code du thua.",
-  "updatedAt": "2026-12-16 12:28:53"
+  "updatedAt": "2026-12-16 13:34:37"
 }

@@ -4,7 +4,7 @@
   "versionName": "2.6.0",
   "apk": "app/FsdReality360.apk",
   "size": 1873263,
-  "sha256": "90089c9cfc778fcbbec3a12c5e3f77dc15cf01ff58f39a7e7fc4705f30ede32a",
+  "sha256": "bad9a8b76d47b6219f71e87ee4a728e07d6bf8a5c59acf0b21f45ef151497799",
   "notes": "v2.6.0: Ho tro doc Camera 360/540 tren moi man Android (BYD AVM, Camera2, HAL1 openLegacy UIS7862/TS10/FYT/QCM6125, Legacy, UVC); them che do 540 Xuyen Gam va ghep 4x1 / 1x4 / 2x2 / 2D truc tiep; nang cap 6 mau xe 3D CAD muot VBO + PBR clearcoat + 4x MSAA; tich hop cap nhat Online OTA dong bo cong BYD HUD.",
-  "updatedAt": "2026-12-07 10:59:23"
+  "updatedAt": "2026-12-16 12:00:07"
 }

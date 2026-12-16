@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 255,
-  "versionName": "2.5.5",
+  "versionCode": 257,
+  "versionName": "2.5.7",
   "apk": "app/HudBridge.apk",
-  "size": 10270719,
-  "sha256": "dbc7c2c48835885f3f66d942ce6b55c228a7d463c8021fd95783a0b17fddb819",
-  "notes": "v2.5.5: Triet tieu hoan toan nhap nhay thong so xe tren BYD HAL & dau Android CANbox Raise/SimpleSoft (gop hang doi BLE TX, sua retry chunk ATT khong dut JSON, khoa powertrain & uu tien IPC chuan), sua hien thi BYD Cruise cho & Set Cruise (doc du DiLink 3.0 logcat + dynamic ADAS/Setting FID), sua dieu khien xe BYD qua BydShellBridge V3 (uu tien UID 2000 shell + mo khoa Android 10 hidden API + chunk ADB <1500B), va dong bo che do 2 song BLE sach (BYD HUD & VietMap H50, loai bo H1V tren bo chinh).",
-  "updatedAt": "2026-12-16 08:26:28"
+  "size": 10278911,
+  "sha256": "e1e731600d5318728022e936f0f51a0378afbed70e0a5bafabfedd00b2144c48",
+  "notes": "v2.5.7: Tich hop 5 tinh nang Launcher MOD/Kachi 3.0 (VietMap Live AppWidget Bridge, BYD Context Bypass + Hidden API, ArrowClassifier + ManeuverHold, NavArrivalGuard, A11y auto-heal qua BydShellBridge V4) + ra soat sua toan bo bug BYD Cruise/Turn/TPMS, CANbox DUDU/SYU 1049/Raise GM, BLE GATT ACK, SenStubRecognitionService va don sach 100% code du thua.",
+  "updatedAt": "2026-12-16 12:02:27"
 }

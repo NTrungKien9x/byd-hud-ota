@@ -1,13 +1,13 @@
 {
-  "version": "1.084",
-  "notes": "v1.080: Chong nhay man hinh BYD HAL (khong xoa grace timer som truoc auth_ack, hoan quet OBD khi Bridge stream, gop grace timer vao StandbyClock), mo khoa SEN AI & dong bo HudBridge v2.5.3.",
+  "version": "1.085",
+  "notes": "v1.085 + HudBridge v2.5.7: Ra soat toan bo ma nguon Firmware V1/V2 & Launcher MOD (HudBridge v2.5.7 + BYD_EV v1.2.2 + FsdReality360 v2.6.0), loai bo 100% code du thua, sua gop tin hieu OBD + HudBridge dong thoi, muot RPM xe xang, VinFast/BYD OBD, luu LCD V1/V2, chong ket Web OTA, chuan hoa H50/3D Junction View va tich hop build_release tu dong dong bo Launcher MOD.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.5.5",
-  "hudbridge_code": 255,
+  "hudbridge_version": "2.5.7",
+  "hudbridge_code": 257,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

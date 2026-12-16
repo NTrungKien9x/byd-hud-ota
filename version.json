@@ -1,13 +1,13 @@
 {
-  "version": "1.087",
-  "notes": "v1.087 + HudBridge v2.5.9: Them giao dien 6 'Toc do lon' (THEME_SPEED_ONLY) chi hien thi so toc do sieu to (~174px, SDF sac net 1px) tren nen den tuyet doi 0x0000 (ho tro cham 2 lan doi 4 mau Trang / Xanh Cyan / Xanh La / Vang Amber, vuot ngang/Web UI/giong noi SEN); ket hop che do Hat kinh lai Max Sang 100% DC.",
+  "version": "1.088",
+  "notes": "v1.088 + HudBridge v2.6.0: Sua OBD BYD Dolphin multi-frame (Speed/Cruise/AutoHold/EPB/Xi-nhan/kW), menu chon xe OBD phan nhanh 3 cap (Dong co -> Hang -> Dong xe) tren HUD & Web, luu MAC & quet OBD BLE sieu nhanh, toi uu VietMap H50 BLE, triet nhap nhay HudBridge, lat doc hat kinh lai theo goc xoay, sua crash Google Maps Automotive MOD.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.5.9",
-  "hudbridge_code": 259,
+  "hudbridge_version": "2.6.0",
+  "hudbridge_code": 260,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

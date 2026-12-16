@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 260,
-  "versionName": "2.6.0",
+  "versionCode": 261,
+  "versionName": "2.6.1",
   "apk": "app/HudBridge.apk",
   "size": 10283007,
-  "sha256": "254ec15131e6fd45e2bd21312109f19ad18d4944be23c84d7ce83e578338976e",
-  "notes": "v2.6.0: v2.6.0: Triet tieu nhap nhay thong so xe BYD DiLink (thong nhat WRITE_TYPE_DEFAULT tren 8A7E0006 chong nghen Bluedroid, tach poll BYD HAL nhanh 200ms / cham 1.5s giam 8x tai Binder, chong nhay Cruise 2 nhip 0, tang watchdog 45s & tu bat tay lai khi HUD gui reauth), dong bo tron bo FW HUD v1.088 & Google Maps Automotive BYD-HUD.",
-  "updatedAt": "2026-12-16 20:06:00"
+  "sha256": "a5aebf57ee362a6d32415eeccf67bb9ba0dc2bd22755e6173299738b23edf845",
+  "notes": "v2.6.1: Triet tieu 100% loi nhap nhay thong so xe BYD DiLink qua HudBridge (loai bo bao TCP socket BydShellBridge tren luong scheduler bang getFast + backoff 30s, chong stale async BYD event de len direct poll, handshakeGen chong GATT READ tre, tang hysteresis txWatchdog 2.2s x5), dong bo tron bo FW HUD v1.089 (tam an PHEV tren giao dien, auth_ack idempotent).",
+  "updatedAt": "2026-12-16 20:46:54"
 }

@@ -1,13 +1,13 @@
 {
-  "version": "1.088",
-  "notes": "v1.088 + HudBridge v2.6.0: Sua OBD BYD Dolphin multi-frame (Speed/Cruise/AutoHold/EPB/Xi-nhan/kW), menu chon xe OBD phan nhanh 3 cap (Dong co -> Hang -> Dong xe) tren HUD & Web, luu MAC & quet OBD BLE sieu nhanh, toi uu VietMap H50 BLE, triet nhap nhay HudBridge, lat doc hat kinh lai theo goc xoay, sua crash Google Maps Automotive MOD.",
+  "version": "1.089",
+  "notes": "v1.089 + HudBridge v2.6.1: Tam an cau hinh PHEV tren giao dien HUD/Web (chi hien Tu dong / Xe dien / Xe xang), triet de 100% loi nhap nhay HudBridge (loai bo bao TCP socket BydShellBridge bang getFast + backoff 30s, chong stale async BYD event de len direct poll, auth_ack idempotent & xoa cache auth sau xac thuc, handshakeGen, tang hysteresis txWatchdog 2.2s x5).",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.0",
-  "hudbridge_code": 260,
+  "hudbridge_version": "2.6.1",
+  "hudbridge_code": 261,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

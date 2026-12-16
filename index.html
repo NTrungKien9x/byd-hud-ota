@@ -182,7 +182,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge" id="verBadge">BYD HUD • v1.086</div>
+      <div class="badge" id="verBadge">BYD HUD • v1.087</div>
       <h1>Nạp &amp; Cập Nhật Firmware HUD</h1>
     </header>
 
@@ -216,13 +216,13 @@
           <div class="sku">Mã mạch: SKU 10120005 (2509) • Driver LCD V1</div>
           <div id="wrapV1Update">
             <esp-web-install-button manifest="manifest_v1_update.json">
-              <button slot="activate" id="btnFlashV1Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V1 (v1.086)</button>
+              <button slot="activate" id="btnFlashV1Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V1 (v1.087)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
           <div id="wrapV1Full" style="display:none">
             <esp-web-install-button manifest="manifest_v1.json">
-              <button slot="activate" id="btnFlashV1Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V1 (v1.086)</button>
+              <button slot="activate" id="btnFlashV1Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V1 (v1.087)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
@@ -236,13 +236,13 @@
           <div class="sku">Mã mạch: SKU 10120003 (2636) • Driver LCD V2</div>
           <div id="wrapV2Update">
             <esp-web-install-button manifest="manifest_v2_update.json">
-              <button slot="activate" id="btnFlashV2Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V2 (v1.086)</button>
+              <button slot="activate" id="btnFlashV2Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V2 (v1.087)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
           <div id="wrapV2Full" style="display:none">
             <esp-web-install-button manifest="manifest_v2.json">
-              <button slot="activate" id="btnFlashV2Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V2 (v1.086)</button>
+              <button slot="activate" id="btnFlashV2Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V2 (v1.087)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
@@ -269,7 +269,7 @@
   </div>
 
   <script>
-    let serverVer = "1.086";
+    let serverVer = "1.087";
     let flashMode = "update"; // "update" | "full"
     let detectedVar = null;   // "V1" | "V2" | null
 
@@ -298,10 +298,10 @@
       document.getElementById("wrapV2Update").style.display = isFull ? "none" : "block";
       document.getElementById("wrapV2Full").style.display   = isFull ? "block" : "none";
 
-      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v1.086)`;
-      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v1.086)`;
-      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v1.086)`;
-      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v1.086)`;
+      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v1.087)`;
+      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v1.087)`;
+      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v1.087)`;
+      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v1.087)`;
 
       document.getElementById("modeHint").innerHTML = isFull
         ? 'Chế độ hiện tại: <b style="color:#ffb000">Flash Full</b> (nạp đủ 4 phân vùng cho mạch trắng hoặc cài mới hoàn toàn).'

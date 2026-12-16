@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 254,
-  "versionName": "2.5.4",
+  "versionCode": 255,
+  "versionName": "2.5.5",
   "apk": "app/HudBridge.apk",
-  "size": 10721279,
-  "sha256": "266150b8f51aab75a73a33d881c0fd9e6f651f51aa796a286f5636f6ed21fd84",
-  "notes": "v2.5.4: Triet tieu hoan toan nhap nhay thong so xe tren BYD HAL & dau Android CANbox Raise/SimpleSoft (gop hang doi BLE TX, sua retry chunk ATT khong dut JSON, khoa powertrain & uu tien IPC chuan), sua hien thi BYD Cruise cho & Set Cruise (doc du DiLink 3.0 logcat + dynamic ADAS/Setting FID), sua dieu khien xe BYD qua BydShellBridge V3 (uu tien UID 2000 shell + mo khoa Android 10 hidden API + chunk ADB <1500B), va dong bo che do 2 song BLE sach (BYD HUD & VietMap H50, loai bo H1V tren bo chinh).",
-  "updatedAt": "2026-12-15 09:44:30"
+  "size": 10270719,
+  "sha256": "dbc7c2c48835885f3f66d942ce6b55c228a7d463c8021fd95783a0b17fddb819",
+  "notes": "v2.5.5: Triet tieu hoan toan nhap nhay thong so xe tren BYD HAL & dau Android CANbox Raise/SimpleSoft (gop hang doi BLE TX, sua retry chunk ATT khong dut JSON, khoa powertrain & uu tien IPC chuan), sua hien thi BYD Cruise cho & Set Cruise (doc du DiLink 3.0 logcat + dynamic ADAS/Setting FID), sua dieu khien xe BYD qua BydShellBridge V3 (uu tien UID 2000 shell + mo khoa Android 10 hidden API + chunk ADB <1500B), va dong bo che do 2 song BLE sach (BYD HUD & VietMap H50, loai bo H1V tren bo chinh).",
+  "updatedAt": "2026-12-16 08:26:28"
 }

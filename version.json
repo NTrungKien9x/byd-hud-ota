@@ -1,6 +1,6 @@
 {
-  "version": "1.089",
-  "notes": "v1.089 + HudBridge v2.6.1: Tam an cau hinh PHEV tren giao dien HUD/Web (chi hien Tu dong / Xe dien / Xe xang), triet de 100% loi nhap nhay HudBridge (loai bo bao TCP socket BydShellBridge bang getFast + backoff 30s, chong stale async BYD event de len direct poll, auth_ack idempotent & xoa cache auth sau xac thuc, handshakeGen, tang hysteresis txWatchdog 2.2s x5).",
+  "version": "1.090",
+  "notes": "v1.090: Sua triet de loi crash/tu khoi dong lai HUD ESP32-S3 (nimble_host stack, race H50 memmove/DIS/Scan, OBD guard, NVS/Serial lock) + chan doan reset RTC tren /rx",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

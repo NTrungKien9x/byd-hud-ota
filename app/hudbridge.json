@@ -4,7 +4,7 @@
   "versionName": "2.6.1",
   "apk": "app/HudBridge.apk",
   "size": 10283007,
-  "sha256": "a5aebf57ee362a6d32415eeccf67bb9ba0dc2bd22755e6173299738b23edf845",
+  "sha256": "2a59e8d5ac5fcbbdd493d31b47359e1e511a1eb611d19595f534a9cca3417080",
   "notes": "v2.6.1: Triet tieu 100% loi nhap nhay thong so xe BYD DiLink qua HudBridge (loai bo bao TCP socket BydShellBridge tren luong scheduler bang getFast + backoff 30s, chong stale async BYD event de len direct poll, handshakeGen chong GATT READ tre, tang hysteresis txWatchdog 2.2s x5), dong bo tron bo FW HUD v1.089 (tam an PHEV tren giao dien, auth_ack idempotent).",
-  "updatedAt": "2026-12-16 20:46:54"
+  "updatedAt": "2026-12-17 09:04:57"
 }

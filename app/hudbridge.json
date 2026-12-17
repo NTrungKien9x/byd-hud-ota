@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 262,
-  "versionName": "2.6.2",
+  "versionCode": 264,
+  "versionName": "2.6.4",
   "apk": "app/HudBridge.apk",
-  "size": 10283007,
-  "sha256": "2099c81530065ddb574a7e49cd4ddf2354a67d9c2e4f19a401861644339673d3",
-  "notes": "v2.6.2: Khoa cung 1 FID toc do ODO duy nhat (SPEED_AUTO_SPEED 0xB9E00010, bo SPEED_AUTO_SPEED_121 va getSpeedFromGateway), chan tron ENGINE_POWER voi regen 0, sua logcat -T 1 & parse hex FID, chong ghi de Cruise P1 va moc pollDoneMs rieng tung truong de triet tieu 100% nhap nhay HUD.",
-  "updatedAt": "2026-12-17 19:22:24"
+  "size": 10303487,
+  "sha256": "9fde5c801951242c3c267c5eb3023dc405c6220e3ed35d2c8eddf1506a001ff8",
+  "notes": "v2.6.4: Nang cap cong cu Do CANbus & OBD-II trong HudBridge: quet FULL toan bo ~3,000+ BYD HAL FID (ca lop con $Adas/$Instrument/$Setting va nhom SET_* nut Cruise vo-lang), giu nguyen su kien IBYDAutoListener/Logcat postEvent (-v tag)/KeyEvent trong khung Diff vang khong bi xoa khi lam moi, chay nen chong do giao dien, va bo sung quet OBD-II ELM327 (BLE & Bluetooth SPP) truc tiep cho xe xang (Mode 01 23 PID, VIN 0902, ma loi DTC 03, quet ECU 7E0..7E7/720/725/726/782/241, do UDS 22xxxx co Diff & lenh tay).",
+  "updatedAt": "2026-12-17 21:46:08"
 }

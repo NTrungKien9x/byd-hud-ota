@@ -1,13 +1,13 @@
 {
-  "version": "1.091",
-  "notes": "v1.091 + HudBridge 2.6.2: Sua triet de nhap nhay HUD & nhay toc do (khoa cung 1 FID SPEED_AUTO_SPEED 0xB9E00010, bo SPEED_AUTO_SPEED_121, khong tron ENGINE_POWER/regen, sua logcat -T 1 & parse hex FID, uu tien OBD #1 + chong roi 0), sua H50 JCV 3D hien thi lien tuc nhieu giao lo (chuan ACK END/CLEAR giu w/h + uptime ts4 + retry notify) va xoa icon BT/WiFi/OBD thua tren popup JCV 3D.",
+  "version": "1.092",
+  "notes": "v1.092: Triet tieu tan goc loi nhay thong so xe (pin, cong suat, so, vol binh) khi di chuyen do tran nguoc moc thoi gian uint32_t (now < stampMs) trong loop()/buildState()/hud_speed/hud_nav_sources, dong thoi chong mat popup 3D giao lo, ngat nham BLE peer moi va huy nham BLE OTA; dong bo HudBridge v2.6.4.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.2",
-  "hudbridge_code": 262,
+  "hudbridge_version": "2.6.4",
+  "hudbridge_code": 264,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

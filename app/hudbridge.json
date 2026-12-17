@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 261,
-  "versionName": "2.6.1",
+  "versionCode": 262,
+  "versionName": "2.6.2",
   "apk": "app/HudBridge.apk",
   "size": 10283007,
-  "sha256": "ee3b7fd5f3713b1d15a19feccf98949855c2eb0535bdfe7219badab829677be3",
-  "notes": "v2.6.1: Triet tieu 100% loi nhap nhay thong so xe BYD DiLink qua HudBridge (loai bo bao TCP socket BydShellBridge tren luong scheduler bang getFast + backoff 30s, chong stale async BYD event de len direct poll, handshakeGen chong GATT READ tre, tang hysteresis txWatchdog 2.2s x5), dong bo tron bo FW HUD v1.089 (tam an PHEV tren giao dien, auth_ack idempotent).",
-  "updatedAt": "2026-12-17 14:33:59"
+  "sha256": "2099c81530065ddb574a7e49cd4ddf2354a67d9c2e4f19a401861644339673d3",
+  "notes": "v2.6.2: Khoa cung 1 FID toc do ODO duy nhat (SPEED_AUTO_SPEED 0xB9E00010, bo SPEED_AUTO_SPEED_121 va getSpeedFromGateway), chan tron ENGINE_POWER voi regen 0, sua logcat -T 1 & parse hex FID, chong ghi de Cruise P1 va moc pollDoneMs rieng tung truong de triet tieu 100% nhap nhay HUD.",
+  "updatedAt": "2026-12-17 19:22:24"
 }

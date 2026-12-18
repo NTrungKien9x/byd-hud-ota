@@ -1,13 +1,13 @@
 {
   "version": "1.092",
-  "notes": "v1.092: Triet tieu tan goc loi nhay thong so xe (pin, cong suat, so, vol binh) khi di chuyen do tran nguoc moc thoi gian uint32_t (now < stampMs) trong loop()/buildState()/hud_speed/hud_nav_sources, dong thoi chong mat popup 3D giao lo, ngat nham BLE peer moi va huy nham BLE OTA; dong bo HudBridge v2.6.4.",
+  "notes": "v1.092: Triet tieu tan goc loi nhay thong so xe (pin, cong suat, so, vol binh) khi di chuyen do tran nguoc moc thoi gian uint32_t (now < stampMs) trong loop()/buildState()/hud_speed/hud_nav_sources, dong thoi chong mat popup 3D giao lo, ngat nham BLE peer moi va huy nham BLE OTA; dong bo HudBridge v2.6.5.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.4",
-  "hudbridge_code": 264,
+  "hudbridge_version": "2.6.5",
+  "hudbridge_code": 265,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

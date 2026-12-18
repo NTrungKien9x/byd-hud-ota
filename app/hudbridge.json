@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 264,
-  "versionName": "2.6.4",
+  "versionCode": 265,
+  "versionName": "2.6.5",
   "apk": "app/HudBridge.apk",
   "size": 10303487,
-  "sha256": "9fde5c801951242c3c267c5eb3023dc405c6220e3ed35d2c8eddf1506a001ff8",
-  "notes": "v2.6.4: Nang cap cong cu Do CANbus & OBD-II trong HudBridge: quet FULL toan bo ~3,000+ BYD HAL FID (ca lop con $Adas/$Instrument/$Setting va nhom SET_* nut Cruise vo-lang), giu nguyen su kien IBYDAutoListener/Logcat postEvent (-v tag)/KeyEvent trong khung Diff vang khong bi xoa khi lam moi, chay nen chong do giao dien, va bo sung quet OBD-II ELM327 (BLE & Bluetooth SPP) truc tiep cho xe xang (Mode 01 23 PID, VIN 0902, ma loi DTC 03, quet ECU 7E0..7E7/720/725/726/782/241, do UDS 22xxxx co Diff & lenh tay).",
-  "updatedAt": "2026-12-17 21:46:08"
+  "sha256": "d69169513eb5b9a07e80c2302e067a326031c64f009bae685a9b6567e8134e90",
+  "notes": "v2.6.5: Sua triet de loi hien nham icon Cruise Control cho (mau trang) tren BYD Dolphin khi chua bat Cruise: loai bo nhom FID cai dat/nut bam SET_* va SETTING_* (nhu SET_LEARNER_DRIVER_ACC_LIMIT_STATE tra ve 1=INACTIVATED) khoi nguon telemetry Cruise, giu nguyen cong cu do FULL ~3,000+ BYD HAL FID va quet OBD-II ELM327 xe xang.",
+  "updatedAt": "2026-12-18 08:40:58"
 }

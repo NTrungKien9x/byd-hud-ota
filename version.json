@@ -1,6 +1,6 @@
 {
   "version": "1.093",
-  "notes": "v1.093: Bo chu SET duoi icon Cruise/LIM (chi hien so toc do dat), dam mau vong tua RPM & vong toc do tang giam, nang cap quang hoc + 100% DC hat kinh lai, kem Web Test BLE/USB va HudBridge v2.6.6 loc triet de LIM gia.",
+  "notes": "v1.093: Sua triet de loi treo khoi dong man soc nhieu khi cam USB (HWCDC setTxTimeoutMs underflow), bo chu SET duoi icon Cruise/LIM, dam mau vong tua RPM & vong toc do, nang cap quang hoc + 100% DC hat kinh lai, kem Web Test BLE/USB va HudBridge v2.6.6.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",

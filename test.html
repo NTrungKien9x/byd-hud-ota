@@ -1581,7 +1581,7 @@
 
       const stUsb = document.getElementById("stUsb");
       stUsb.innerHTML = usbOn
-        ? `<span class="dot on"></span>COM 115200${state.usbAdminUnlocked ? " (Admin OK)" : ""}`
+        ? `<span class="dot on"></span>COM 115200${state.usbAdminUnlocked ? " (Admin OK)" : " (Chưa mở PIN)"}`
         : `<span class="dot"></span>Chưa kết nối`;
 
       document.getElementById("stFw").textContent = state.fwInfo || "—";
@@ -1899,15 +1899,19 @@
         usb.port = port;
         usb.reading = true;
         usb.rxBuf = "";
+        usb.gotVer = false;
         state.usbAdminUnlocked = false;
         port.addEventListener("disconnect", () => { disconnectUsb(); });
 
         startUsbReadLoop();
         updateStatusUi();
-        logMsg("rx", "USB-C Serial 115200 đã kết nối!");
+        logMsg("rx", "USB-C Serial 115200 đã kết nối! Đang bắt tay nhận diện FW...");
 
-        setTimeout(() => { sendSerialLine("ver"); }, 160);
-        setTimeout(() => { sendSerialLine("ble:stat"); }, 420);
+        // Gửi ver lặp lại ở 250ms / 1100ms / 2400ms phòng ESP32-S3 vừa USB_RESET lúc mở cổng COM
+        setTimeout(() => { if (isUsbConnected() && !usb.gotVer) sendSerialLine("ver"); }, 250);
+        setTimeout(() => { if (isUsbConnected() && !usb.gotVer) sendSerialLine("ver"); }, 1100);
+        setTimeout(() => { if (isUsbConnected() && !usb.gotVer) sendSerialLine("ver"); }, 2400);
+        setTimeout(() => { if (isUsbConnected()) sendSerialLine("diag"); }, 2800);
       } catch (e) {
         if (e && e.name === "NotFoundError") {
           logMsg("sys", "Đã hủy chọn cổng COM.");
@@ -1949,14 +1953,17 @@
 
       const mVer = line.match(/HUD_VER:([0-9.]+)\|VAR:(V1|V2)\|LIC:([01])/);
       if (mVer) {
+        usb.gotVer = true;
         state.fwInfo = `FW v${mVer[1]} • ${mVer[2]} • ${mVer[3] === "1" ? "LIC OK" : "CHƯA LIC"}`;
       }
       if (/Admin Serial:\s*UNLOCKED/i.test(line)) {
         state.usbAdminUnlocked = true;
+        logMsg("rx", "✅ Đã mở khóa PIN Admin USB — mở toàn quyền ble:{car}, xadas:, ble:stat!");
       } else if (/Admin Serial:\s*LOCKED/i.test(line)) {
         state.usbAdminUnlocked = false;
       } else if (/Locked:\s*goi\s*'adm:/i.test(line)) {
         state.usbAdminUnlocked = false;
+        logMsg("err", "🔐 Lệnh bị khóa PIN Admin! Chuyển sang Tab 2 (Thông số Xe) nhập mã PIN rồi bấm 'Mở khóa USB'.");
         const bar = document.getElementById("pinBar");
         bar.classList.remove("pulse");
         void bar.offsetWidth;
@@ -2172,7 +2179,18 @@
           await writeBleXadasBytes(buildXadasBinary10(), quiet);
         }
       } else if (isUsbConnected()) {
-        await sendSerialLine("ble:" + JSON.stringify(payload), quiet);
+        if (state.usbAdminUnlocked) {
+          await sendSerialLine("ble:" + JSON.stringify(payload), quiet);
+        } else {
+          // Chưa mở PIN Admin USB -> đẩy trực tiếp qua bộ lệnh mở (không cần PIN) để HUD phản hồi ngay!
+          await sendSerialLine("gps:" + state.navSpd, quiet);
+          await sendSerialLine("lim:" + state.navLim, quiet);
+          if (state.navStreet.trim()) await sendSerialLine("st:" + state.navStreet.trim(), quiet);
+          const camMap = { 2: 1, 100: 1, 3: 2, 23: 3, 24: 4, 9: 5, 12: 6, 31: 31, 39: 39 };
+          if (state.alr1.k > 0 && camMap[state.alr1.k]) {
+            await sendSerialLine(`cam:${camMap[state.alr1.k]},${state.alr1.d}`, quiet);
+          }
+        }
       }
     }
 
@@ -2246,8 +2264,16 @@
           await sendSerialLine("theme:" + val);
         } else if (cmd === "map_ble" && typeof val === "number") {
           await sendSerialLine("mapble:" + val);
-        } else {
+        } else if (cmd === "windshield") {
+          await sendSerialLine("ws:" + (val ? "1" : "0"));
+        } else if (cmd === "mute") {
+          await sendSerialLine("m");
+        } else if (cmd === "obd") {
+          await sendSerialLine("o");
+        } else if (state.usbAdminUnlocked) {
           await sendSerialLine("ble:" + JSON.stringify(obj));
+        } else {
+          logMsg("err", `Lệnh "${cmd}" qua USB cần nhập PIN Admin (hoặc kết nối BLE không dây sẽ chạy ngay không cần PIN).`);
         }
       } else {
         logMsg("sys", `Mô phỏng lệnh hud_cmd "${cmd}"=${val} (kết nối BLE hoặc USB để điều khiển HUD thật).`);
@@ -3221,6 +3247,11 @@
         banner.classList.add("show");
       }
     }
+
+    window.addEventListener("beforeunload", () => {
+      try { if (isUsbConnected()) disconnectUsb(); } catch (_) {}
+      try { if (isBleConnected()) disconnectBle(); } catch (_) {}
+    });
 
     initAlertDropdowns();
     checkSecureOrigin();

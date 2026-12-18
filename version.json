@@ -1,13 +1,13 @@
 {
-  "version": "1.092",
-  "notes": "v1.092: Triet tieu tan goc loi nhay thong so xe (pin, cong suat, so, vol binh) khi di chuyen do tran nguoc moc thoi gian uint32_t (now < stampMs) trong loop()/buildState()/hud_speed/hud_nav_sources, dong thoi chong mat popup 3D giao lo, ngat nham BLE peer moi va huy nham BLE OTA; dong bo HudBridge v2.6.5.",
+  "version": "1.093",
+  "notes": "v1.093: Bo chu SET duoi icon Cruise/LIM (chi hien so toc do dat), dam mau vong tua RPM & vong toc do tang giam, nang cap quang hoc + 100% DC hat kinh lai, kem Web Test BLE/USB va HudBridge v2.6.6 loc triet de LIM gia.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.5",
-  "hudbridge_code": 265,
+  "hudbridge_version": "2.6.6",
+  "hudbridge_code": 266,
   "fsd360": "app/fsd360.json",
   "fsd360_version": "2.6.0",
   "fsd360_code": 260

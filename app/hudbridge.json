@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 265,
-  "versionName": "2.6.5",
+  "versionCode": 266,
+  "versionName": "2.6.6",
   "apk": "app/HudBridge.apk",
   "size": 10303487,
-  "sha256": "d69169513eb5b9a07e80c2302e067a326031c64f009bae685a9b6567e8134e90",
-  "notes": "v2.6.5: Sua triet de loi hien nham icon Cruise Control cho (mau trang) tren BYD Dolphin khi chua bat Cruise: loai bo nhom FID cai dat/nut bam SET_* va SETTING_* (nhu SET_LEARNER_DRIVER_ACC_LIMIT_STATE tra ve 1=INACTIVATED) khoi nguon telemetry Cruise, giu nguyen cong cu do FULL ~3,000+ BYD HAL FID va quet OBD-II ELM327 xe xang.",
-  "updatedAt": "2026-12-18 08:40:58"
+  "sha256": "7d4803108f1fa33272b719180c1eed2846fc2db01413f1bbce2a1b441b6d50c0",
+  "notes": "v2.6.6: Loc triet de loi hien nham icon LIM cho (mau trang) tren BYD Dolphin do cac FID TSR / nhan dien bien bao SPEED_LIMIT (chi nhan dung Speed Limiter thuc su nhu SPEED_LIMITER / ASLD / _LIM_STATE), giu nguyen cong cu do FULL ~3,000+ BYD HAL FID va quet OBD-II ELM327 xe xang.",
+  "updatedAt": "2026-12-18 09:34:08"
 }

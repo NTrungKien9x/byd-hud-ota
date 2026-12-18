@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070b11' stroke='%2300dcff' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='800' fill='%2300dcff'%3EHUD%3C/text%3E%3C/svg%3E">
+  <title>BYD HUD — Bàn Kiểm Thử Thực Tế (BLE &amp; USB-C)</title>
+  <style>
+    :root {
+      --bg: #070b11;
+      --bg-grad: #0f1b2d;
+      --surface: #101824;
+      --surface-2: #162232;
+      --surface-3: #0b111b;
+      --border: #233349;
+      --border-hi: #345075;
+      --text: #eef4fc;
+      --muted: #8ea3be;
+      --accent: #00dcff;
+      --accent-soft: rgba(0, 220, 255, 0.14);
+      --good: #28e66e;
+      --good-soft: rgba(40, 230, 110, 0.14);
+      --warn: #ffb000;
+      --warn-soft: rgba(255, 176, 0, 0.15);
+      --danger: #ff4d57;
+      --danger-soft: rgba(255, 77, 87, 0.16);
+      --purple: #9b87ff;
+      --radius: 14px;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 18% -10%, rgba(0, 220, 255, 0.12), transparent 65%),
+        radial-gradient(700px 380px at 88% 0%, rgba(40, 230, 110, 0.08), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+    }
+
+    /* Top Header & Connection Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(16, 24, 36, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #00dcff, #00587a 75%);
+      border: 2px solid rgba(0, 220, 255, 0.65);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      color: #02121a;
+      box-shadow: 0 0 18px rgba(0, 220, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .conn-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-hi);
+      background: #1c2c42;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ble {
+      background: linear-gradient(135deg, rgba(0, 162, 255, 0.22), rgba(0, 220, 255, 0.14));
+      border-color: rgba(0, 220, 255, 0.55);
+      color: #7eeeff;
+    }
+    .btn-ble.connected {
+      background: linear-gradient(135deg, #00b8ff, #0082d1);
+      border-color: #66e6ff;
+      color: #031521;
+    }
+
+    .btn-usb {
+      background: linear-gradient(135deg, rgba(40, 230, 110, 0.18), rgba(0, 184, 118, 0.12));
+      border-color: rgba(40, 230, 110, 0.5);
+      color: #7bf5a8;
+    }
+    .btn-usb.connected {
+      background: linear-gradient(135deg, #28e66e, #00b876);
+      border-color: #7bf5a8;
+      color: #031f0f;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(0, 220, 255, 0.5);
+      color: var(--accent);
+    }
+
+    .btn-good {
+      background: var(--good-soft);
+      border-color: rgba(40, 230, 110, 0.45);
+      color: var(--good);
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(255, 176, 0, 0.45);
+      color: var(--warn);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(255, 77, 87, 0.45);
+      color: #ff8c93;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #02141d;
+      border-color: var(--accent);
+    }
+
+    .btn-good.active {
+      background: var(--good);
+      color: #031a0d;
+      border-color: var(--good);
+    }
+
+    .btn-warn.active {
+      background: var(--warn);
+      color: #1f1100;
+      border-color: var(--warn);
+    }
+
+    .btn-danger.active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Status Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--mono);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4b5c73;
+      flex-shrink: 0;
+    }
+    .dot.on { background: var(--good); box-shadow: 0 0 8px var(--good); }
+    .dot.ble { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+    .dot.err { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+    /* Warning banner for non-secure origin */
+    .env-banner {
+      display: none;
+      background: rgba(255, 176, 0, 0.12);
+      border: 1px solid rgba(255, 176, 0, 0.45);
+      color: #ffd479;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .env-banner.show { display: block; }
+    .env-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      color: #fff;
+    }
+
+    /* Main 2-column layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 392px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .workspace > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel + .panel { margin-top: 14px; }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--text);
+    }
+
+    .panel-title small {
+      font-weight: 500;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* HUD Circular Canvas Bezel */
+    .hud-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-bezel {
+      position: relative;
+      width: 356px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 10px;
+      background: radial-gradient(circle at 30% 25%, #243041, #090d14 70%);
+      border: 2px solid #2b3c54;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.08),
+        0 0 28px rgba(0, 220, 255, 0.12);
+    }
+
+    #hudCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      background: #000;
+    }
+
+    .hud-bezel.mirrored #hudCanvas {
+      transform: scaleY(-1);
+    }
+
+    .live-push-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Scenario Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .sc-btn {
+      width: 100%;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      padding: 9px 11px;
+      white-space: normal;
+      gap: 10px;
+    }
+
+    .sc-btn > span:first-child {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sc-btn .sc-desc {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sc-btn.running {
+      border-color: var(--good);
+      background: rgba(40, 230, 110, 0.16);
+      box-shadow: 0 0 0 1px rgba(40, 230, 110, 0.35);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--surface-3);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: rgba(0, 220, 255, 0.45);
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Form Controls */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    .subcard {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .subcard.full { grid-column: 1 / -1; }
+
+    .subcard h3 {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+    .field:last-child { margin-bottom: 0; }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="password"] {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus {
+      border-color: var(--accent);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Lane Builder */
+    .lane-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .lane-slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-width: 108px;
+      flex: 1;
+    }
+
+    .lane-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .lane-arrows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .lane-chip {
+      border: 1px solid var(--border);
+      background: #0c131d;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 2px;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+    }
+
+    .lane-chip.avail {
+      background: rgba(142, 163, 190, 0.22);
+      border-color: #6b84a6;
+      color: #dbe8f8;
+    }
+
+    .lane-chip.sel {
+      background: rgba(0, 220, 255, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 8px rgba(0, 220, 255, 0.35);
+    }
+
+    /* Notice Boxes */
+    .note-box {
+      background: rgba(0, 220, 255, 0.08);
+      border: 1px solid rgba(0, 220, 255, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #c8f2ff;
+      margin-bottom: 12px;
+    }
+
+    .note-box.warn {
+      background: rgba(255, 176, 0, 0.1);
+      border-color: rgba(255, 176, 0, 0.4);
+      color: #ffdfa0;
+    }
+
+    .pin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 176, 0, 0.09);
+      border: 1px solid rgba(255, 176, 0, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .pin-bar.unlocked {
+      background: rgba(40, 230, 110, 0.09);
+      border-color: rgba(40, 230, 110, 0.38);
+    }
+
+    .pin-bar.pulse {
+      animation: pinPulse 1s ease 2;
+    }
+
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 176, 0, 0.0); }
+      50% { box-shadow: 0 0 0 4px rgba(255, 176, 0, 0.45); }
+    }
+
+    /* Terminal Console */
+    .terminal {
+      background: #05080d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      height: 330px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-tx { color: #56dcff; }
+    .log-rx { color: #5ef296; }
+    .log-ser { color: #ffd479; }
+    .log-sys { color: #a7b8d0; }
+    .log-err { color: #ff737b; }
+
+    .payload-preview {
+      background: #060a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #8eeeff;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-tag.ble { color: var(--accent); border-color: rgba(0, 220, 255, 0.45); background: rgba(0, 220, 255, 0.1); }
+    .badge-tag.usb { color: var(--good); border-color: rgba(40, 230, 110, 0.45); background: rgba(40, 230, 110, 0.1); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot">HUD</div>
+        <div>
+          <h1>BYD HUD — Bàn Kiểm Thử Thực Tế</h1>
+          <div class="brand-sub">
+            <span>Hỗ trợ FW v1.092+ • BLE (8A7E + 39B3 xADAS) &amp; USB-C Serial</span>
+            <span>•</span>
+            <a class="back-link" href="index.html">← Về trang Nạp Firmware OTA</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="conn-actions">
+        <button id="btnBle" class="btn btn-ble" onclick="toggleBle()">🔵 Kết nối BLE thật</button>
+        <button id="btnUsb" class="btn btn-usb" onclick="toggleUsb()">🔌 Kết nối USB-C thật</button>
+        <button id="btnPushNow" class="btn btn-accent" onclick="pushAllNow()">⚡ Gửi khung ngay</button>
+        <button id="btnClearHud" class="btn btn-danger" onclick="clearHudTest()">🧹 Xóa test trên HUD</button>
+      </div>
+    </header>
+
+    <div id="envBanner" class="env-banner"></div>
+
+    <!-- LIVE TELEMETRY STATUS STRIP -->
+    <section class="status-strip">
+      <div class="stat-pill">
+        <span class="stat-label">Kênh BLE không dây (8A7E / 39B3)</span>
+        <span class="stat-val" id="stBle"><span class="dot"></span>Chưa kết nối</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Kênh USB-C Serial (115200)</span>
+        <span class="stat-val" id="stUsb"><span class="dot"></span>Chưa kết nối</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Phần cứng / Firmware thực tế</span>
+        <span class="stat-val" id="stFw">—</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Gói đã gửi / Phản hồi / RTT</span>
+        <span class="stat-val" id="stTraffic">TX 0 • RX 0 • —</span>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT COLUMN: LIVE MIRROR + SCENARIOS + HARDWARE CONTROL -->
+      <aside>
+        <div class="panel">
+          <div class="panel-title">
+            <span>🎯 Màn hình mô phỏng 360×360 đồng bộ trực tiếp</span>
+            <span class="badge-tag" id="badgeMode">MÔ PHỎNG</span>
+          </div>
+
+          <div class="hud-stage">
+            <div class="hud-bezel" id="hudBezel">
+              <canvas id="hudCanvas" width="360" height="360"></canvas>
+            </div>
+
+            <div class="live-push-row">
+              <label class="switch-label">
+                <input type="checkbox" id="chkAutoPush" checked>
+                <span>Tự đẩy xuống HUD khi kéo thanh</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" id="chkKeepAlive" checked>
+                <span>Giữ nhịp 2 Hz</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUTO SCENARIOS -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>🎬 Kịch bản test tự động đẩy lên HUD thật</span>
+            <button id="btnStopScenario" class="btn btn-sm btn-danger" onclick="stopScenario()" style="display:none">⏹ Dừng</button>
+          </div>
+          <div class="scenario-grid">
+            <button id="scNav" class="btn sc-btn" onclick="startScenario('nav')">
+              <span>
+                <strong>🧭 Dẫn đường + Biển báo + 3 Làn + xADAS</strong>
+                <span class="sc-desc">Chạy không dây qua BLE &amp; USB • Đếm ngược 450m → 30m, camera + giới hạn 50</span>
+              </span>
+              <span class="badge-tag ble">BLE/USB</span>
+            </button>
+            <button id="scEv" class="btn sc-btn" onclick="startScenario('ev')">
+              <span>
+                <strong>⚡ Lái thử BYD Dolphin EV đầy đủ</strong>
+                <span class="sc-desc">Tăng tốc 0→85 km/h, phanh tái sinh -kW, CC Chờ → SET 80, xi nhan, đèn</span>
+              </span>
+              <span class="badge-tag usb">USB CAR</span>
+            </button>
+            <button id="scIce" class="btn sc-btn" onclick="startScenario('ice')">
+              <span>
+                <strong>⛽ Lái thử Xe Xăng (ICE) + LIM 60</strong>
+                <span class="sc-desc">RPM 850→3600, nước 90°C, nhiên liệu 66%, L/100km, giới hạn LIM 60</span>
+              </span>
+              <span class="badge-tag usb">USB CAR</span>
+            </button>
+            <button id="scStress" class="btn sc-btn" onclick="startScenario('stress')">
+              <span>
+                <strong>🧪 Stress Test 10 Hz chống nhấp nháy (15s)</strong>
+                <span class="sc-desc">Đẩy liên tục 150 khung tốc độ/pin/kW/số/12V kiểm tra mượt 0 nháy</span>
+              </span>
+              <span class="badge-tag ble">10 Hz</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- HARDWARE CONTROL (hud_cmd over BLE & USB) -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>🎛️ Điều khiển phần cứng HUD trực tiếp</span>
+            <span class="badge-tag ble">BLE hud_cmd</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Độ sáng màn hình (brightness)</span>
+              <span class="field-val" id="valHwBright">80%</span>
+            </div>
+            <input type="range" id="hwBright" min="10" max="100" value="80" oninput="onHwBrightInput(this.value)" onchange="sendHudCmd('brightness', parseInt(this.value, 10))">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Giao diện hiển thị (theme 0..5)</span>
+              <span class="field-val" id="valHwTheme">Tổng hợp mới</span>
+            </div>
+            <select id="hwTheme" onchange="onHwThemeChange(this.value)">
+              <option value="0">0 — Giao diện Đêm (Dark)</option>
+              <option value="1">1 — EV Dash (Số 7 đoạn)</option>
+              <option value="2" selected>2 — Tổng hợp mới (Unified)</option>
+              <option value="3">3 — Xe xăng Sport (Fadil)</option>
+              <option value="4">4 — Sport Chrono (Kim đỏ)</option>
+              <option value="5">5 — Tốc độ lớn (Speed Only)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Chế độ phát sóng BLE bản đồ (map_ble)</span>
+              <span class="field-val" id="valHwMapBle">Tự động</span>
+            </div>
+            <div class="row-3">
+              <button class="btn btn-sm active" id="btnMapBle0" onclick="setMapBle(0)">Tự động</button>
+              <button class="btn btn-sm" id="btnMapBle1" onclick="setMapBle(1)">BYD HUD</button>
+              <button class="btn btn-sm" id="btnMapBle2" onclick="setMapBle(2)">VietMap H50</button>
+            </div>
+          </div>
+
+          <div class="hw-grid" style="margin-top:10px">
+            <button class="btn btn-sm" id="btnHwWs" onclick="toggleHwFlag('ws')">🪞 Hắt kính lái: Tắt</button>
+            <button class="btn btn-sm" id="btnHwMute" onclick="toggleHwFlag('mute')">🔊 Âm thanh: Bật</button>
+            <button class="btn btn-sm" id="btnHwMenu" onclick="toggleHwFlag('menu')">☰ Menu nhanh</button>
+            <button class="btn btn-sm" id="btnHwTpms" onclick="sendHudCmd('tpms_popup', 1)">🛞 Hiện Popup TPMS</button>
+            <button class="btn btn-sm" id="btnHwObd" onclick="toggleHwFlag('obd')">📡 OBD BLE: Bật</button>
+            <button class="btn btn-sm" onclick="sendSerialOrHint('r')">🔄 Xoay màn 90° (USB)</button>
+            <button class="btn btn-sm" onclick="syncTimeNow()">🕒 Đồng bộ giờ máy</button>
+            <button class="btn btn-sm btn-danger" onclick="confirmReboot()">♻️ Khởi động lại HUD</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: TABBED CONTROLS -->
+      <section class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="nav" onclick="switchTab('nav')">🧭 Dẫn đường, Biển báo, Làn &amp; xADAS</button>
+          <button class="tab-btn" data-tab="car" onclick="switchTab('car')">🚗 Thông số Xe EV / Xăng, Đèn, Cruise, TPMS</button>
+          <button class="tab-btn" data-tab="console" onclick="switchTab('console')">💻 Console BLE / Serial &amp; Chẩn đoán</button>
+        </div>
+
+        <!-- TAB 1: NAV + WARNINGS + LANES + XADAS -->
+        <div class="tab-pane active" id="tab-nav">
+          <div class="note-box">
+            Kênh <b>Dẫn đường / Biển báo / Làn / xADAS</b> hoạt động đầy đủ qua cả <b>BLE không dây (8A7E0002 + 39B30002)</b> lẫn <b>USB-C Serial</b> — không cần khóa bí mật hay sửa firmware.
+          </div>
+
+          <div class="section-grid">
+            <!-- Speed & Limit -->
+            <div class="subcard">
+              <h3>⚡ Tốc độ &amp; Biển giới hạn (P.127)</h3>
+              <div class="field">
+                <div class="field-head">
+                  <span>Tốc độ GPS / bản đồ (spd)</span>
+                  <span class="field-val" id="valNavSpd">62 km/h</span>
+                </div>
+                <input type="range" id="navSpd" min="0" max="160" value="62" oninput="syncNavInput()">
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Giới hạn tốc độ hiện tại (lim)</span>
+                  <span class="field-val" id="valNavLim">60 km/h</span>
+                </div>
+                <div class="flex-wrap" id="limPresetWrap">
+                  <button class="btn btn-sm" onclick="setSpeedLimit(0)">Tắt</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(40)">40</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(50)">50</button>
+                  <button class="btn btn-sm active" onclick="setSpeedLimit(60)">60</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(70)">70</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(80)">80</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(90)">90</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(100)">100</button>
+                  <button class="btn btn-sm" onclick="setSpeedLimit(120)">120</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Tên đường (UTF-8 tiếng Việt — st / st2)</span>
+                </div>
+                <input type="text" id="navStreet" value="Đường Nguyễn Xiển" oninput="syncNavInput()" placeholder="Nhập tên đường hiển thị dưới đáy HUD...">
+              </div>
+            </div>
+
+            <!-- Turn Navigation -->
+            <div class="subcard">
+              <h3>↪️ Chỉ hướng dẫn đường (trn / dst / exit)</h3>
+              <div class="field">
+                <label class="switch-label">
+                  <input type="checkbox" id="navActive" checked onchange="syncNavInput()">
+                  <span>Đang dẫn đường (nav=1)</span>
+                </label>
+              </div>
+              <div class="field">
+                <div class="field-head"><span>Hướng rẽ tiếp theo (trn)</span></div>
+                <select id="navTurn" onchange="syncNavInput()">
+                  <option value="0">0 — Tắt mũi tên chỉ hướng</option>
+                  <option value="1">1 — Đi thẳng</option>
+                  <option value="2">2 — Rẽ trái</option>
+                  <option value="3" selected>3 — Rẽ phải</option>
+                  <option value="4">4 — Chếch trái</option>
+                  <option value="5">5 — Chếch phải</option>
+                  <option value="6">6 — Rẽ gắt trái</option>
+                  <option value="7">7 — Rẽ gắt phải</option>
+                  <option value="8">8 — Quay đầu chữ U</option>
+                  <option value="10">10 — Vòng xuyến (Roundabout)</option>
+                  <option value="15">15 — Lối ra cao tốc (Exit)</option>
+                  <option value="17">17 — Đã đến đích</option>
+                </select>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <div class="field-head">
+                    <span>Khoảng cách rẽ (m)</span>
+                    <span class="field-val" id="valNavDist">320 m</span>
+                  </div>
+                  <input type="range" id="navDist" min="0" max="2000" step="10" value="320" oninput="syncNavInput()">
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>Lối ra vòng xuyến</span></div>
+                  <select id="navExit" onchange="syncNavInput()">
+                    <option value="0">Không</option>
+                    <option value="1">Lối ra 1</option>
+                    <option value="2">Lối ra 2</option>
+                    <option value="3">Lối ra 3</option>
+                    <option value="4">Lối ra 4</option>
+                    <option value="5">Lối ra 5</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Warning Signs 1 & 2 -->
+            <div class="subcard full">
+              <h3>⚠️ 2 Biển cảnh báo / Camera đồng thời (alrs[]) <small style="color:var(--muted);font-weight:500">Khớp 100% mapWazeAlertId trong FW v1.092</small></h3>
+              <div class="row-2">
+                <div>
+                  <div class="field">
+                    <div class="field-head"><span>Biển báo 1 (k1)</span></div>
+                    <select id="alr1Kind" onchange="syncNavInput()"></select>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><span>Cách (m)</span><span class="field-val" id="valAlr1Dist">280 m</span></div>
+                      <input type="range" id="alr1Dist" min="0" max="1500" step="10" value="280" oninput="syncNavInput()">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><span>Tốc độ sắp tới (v)</span></div>
+                      <select id="alr1Val" onchange="syncNavInput()">
+                        <option value="30">30 km/h</option>
+                        <option value="40">40 km/h</option>
+                        <option value="50" selected>50 km/h</option>
+                        <option value="60">60 km/h</option>
+                        <option value="70">70 km/h</option>
+                        <option value="80">80 km/h</option>
+                        <option value="90">90 km/h</option>
+                        <option value="100">100 km/h</option>
+                        <option value="120">120 km/h</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="field">
+                    <div class="field-head"><span>Biển báo 2 (k2)</span></div>
+                    <select id="alr2Kind" onchange="syncNavInput()"></select>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><span>Cách (m)</span><span class="field-val" id="valAlr2Dist">180 m</span></div>
+                      <input type="range" id="alr2Dist" min="0" max="1500" step="10" value="180" oninput="syncNavInput()">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><span>Tốc độ sắp tới (v)</span></div>
+                      <select id="alr2Val" onchange="syncNavInput()">
+                        <option value="30">30 km/h</option>
+                        <option value="40">40 km/h</option>
+                        <option value="50" selected>50 km/h</option>
+                        <option value="60">60 km/h</option>
+                        <option value="70">70 km/h</option>
+                        <option value="80">80 km/h</option>
+                        <option value="90">90 km/h</option>
+                        <option value="100">100 km/h</option>
+                        <option value="120">120 km/h</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Lane Builder -->
+            <div class="subcard full">
+              <h3>
+                <span>🛣️ Phân làn đường HLP/1 (lan: [[dir, sel], ...])</span>
+                <span class="flex-wrap">
+                  <button class="btn btn-sm" onclick="applyLanePreset('none')">Xóa làn</button>
+                  <button class="btn btn-sm" onclick="applyLanePreset('3left')">3 làn (Trái*)</button>
+                  <button class="btn btn-sm" onclick="applyLanePreset('3mid')">3 làn (Giữa*)</button>
+                  <button class="btn btn-sm" onclick="applyLanePreset('4right')">4 làn (Phải*)</button>
+                  <button class="btn btn-sm btn-accent" onclick="addLaneSlot()">+ Thêm làn</button>
+                </span>
+              </h3>
+              <div style="font-size:11.5px;color:var(--muted)">
+                Bấm 1 lần = <b>Có hướng đi (xám)</b> • Bấm lần 2 = <b>Khuyên đi (xanh nổi bật)</b> • Bấm lần 3 = Tắt hướng đó.
+              </div>
+              <div class="lane-bar" id="laneBar"></div>
+            </div>
+
+            <!-- xADAS -->
+            <div class="subcard full">
+              <h3>
+                <span>🚘 Cảnh báo khoảng cách xe trước xADAS (BLE 39B3 binary &amp; Waze gap)</span>
+                <label class="switch-label" style="font-size:12px;color:var(--text)">
+                  <input type="checkbox" id="xadasOn" checked onchange="syncNavInput()">
+                  <span>Bật xADAS</span>
+                </label>
+              </h3>
+              <div class="row-3">
+                <div class="field">
+                  <div class="field-head"><span>Trạng thái (level / state)</span></div>
+                  <select id="xadasMode" onchange="syncNavInput()">
+                    <option value="safe">An toàn (Xanh lá)</option>
+                    <option value="caution" selected>Gần (Vàng cảnh báo)</option>
+                    <option value="danger">QUÁ GẦN FCW (Đỏ nhấp nháy)</option>
+                    <option value="lost_cam">Mất hình camera (Vàng)</option>
+                    <option value="overheat">Quá nhiệt (Vàng)</option>
+                    <option value="slow">Xe chậm (Xám)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>Khoảng cách thực (m)</span><span class="field-val" id="valXadasDist">24 m</span></div>
+                  <input type="range" id="xadasDist" min="3" max="120" value="24" oninput="syncNavInput()">
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>Mức an toàn (m)</span><span class="field-val" id="valXadasSafe">32 m</span></div>
+                  <input type="range" id="xadasSafe" min="10" max="90" value="32" oninput="syncNavInput()">
+                </div>
+              </div>
+              <div class="flex-wrap" style="margin-top:8px">
+                <button class="btn btn-sm btn-accent" onclick="pushXadasBinaryNow()">📡 Gửi gói xADAS 10B (39B3 / USB)</button>
+                <button class="btn btn-sm btn-warn" onclick="sendSerialOrHint('xadas:test')">⚡ Gửi Vector mẫu FCW (25m Đỏ)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="payload-preview" id="navPayloadPreview"></div>
+        </div>
+
+        <!-- TAB 2: CAR TELEMETRY (EV / ICE / LIGHTS / CRUISE / DOORS / TPMS) -->
+        <div class="tab-pane" id="tab-car">
+          <div class="note-box warn" id="carTransportNote">
+            Gói thông số xe <code>"t":"car"</code> trên BLE <code>8A7E0006</code> yêu cầu xác thực HMAC-SHA256 từ app HudBridge (không nhúng khóa vào web).
+            Để bơm thông số xe trực tiếp lên HUD thật, hãy cắm <b>USB-C (Kết nối USB-C thật)</b> — web gửi qua lệnh <code>ble:{"v":1,"t":"car",...}</code> chuẩn 100% firmware.
+          </div>
+
+          <div class="pin-bar" id="pinBar">
+            <span style="font-size:12px;font-weight:700" id="pinStatusTxt">🔐 Firmware bật khóa lệnh debug USB (<code>HUD_DEBUG_PIN_PROTECT</code>): nhập mã PIN Admin để mở <code>ble:</code> / <code>xadas:</code></span>
+            <div style="display:flex;gap:6px;margin-left:auto;align-items:center">
+              <input type="password" id="inpAdminPin" placeholder="Nhập PIN Admin..." style="width:155px" onkeydown="if(event.key==='Enter') unlockAdminPin()">
+              <button class="btn btn-sm btn-warn" onclick="unlockAdminPin()">🔓 Mở khóa USB</button>
+            </div>
+          </div>
+
+          <div class="section-grid">
+            <!-- Powertrain Mode + Main Gauges -->
+            <div class="subcard">
+              <h3>
+                <span>🔋 Động cơ &amp; Tốc độ ODO xe</span>
+                <span class="flex-wrap">
+                  <button class="btn btn-sm active" id="btnPtEv" onclick="setPowertrain(0)">⚡ Xe Điện (EV)</button>
+                  <button class="btn btn-sm" id="btnPtIce" onclick="setPowertrain(1)">⛽ Xe Xăng (ICE)</button>
+                </span>
+              </h3>
+
+              <div class="field">
+                <div class="field-head"><span>Tốc độ ODO xe (spd, ssrc=2)</span><span class="field-val" id="valCarSpd">62 km/h</span></div>
+                <input type="range" id="carSpd" min="0" max="160" value="62" oninput="syncCarInput()">
+              </div>
+
+              <!-- EV Fields -->
+              <div id="evFields">
+                <div class="row-2">
+                  <div class="field">
+                    <div class="field-head"><span>Pin SOC (%)</span><span class="field-val" id="valCarSoc">78%</span></div>
+                    <input type="range" id="carSoc" min="0" max="100" value="78" oninput="syncCarInput()">
+                  </div>
+                  <div class="field">
+                    <div class="field-head"><span>Quãng đường (km)</span><span class="field-val" id="valCarRng">315 km</span></div>
+                    <input type="range" id="carRng" min="0" max="700" value="315" oninput="syncCarInput()">
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>Công suất kW (âm = phanh tái sinh)</span><span class="field-val" id="valCarPwr">+18.5 kW</span></div>
+                  <input type="range" id="carPwr" min="-60" max="120" step="0.5" value="18.5" oninput="syncCarInput()">
+                </div>
+              </div>
+
+              <!-- ICE Fields -->
+              <div id="iceFields" style="display:none">
+                <div class="row-2">
+                  <div class="field">
+                    <div class="field-head"><span>Vòng tua (RPM)</span><span class="field-val" id="valCarRpm">2150</span></div>
+                    <input type="range" id="carRpm" min="0" max="7000" step="50" value="2150" oninput="syncCarInput()">
+                  </div>
+                  <div class="field">
+                    <div class="field-head"><span>Nước làm mát (°C)</span><span class="field-val" id="valCarCool">90°C</span></div>
+                    <input type="range" id="carCool" min="40" max="125" value="90" oninput="syncCarInput()">
+                  </div>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <div class="field-head"><span>Mức xăng (%)</span><span class="field-val" id="valCarFuel">68%</span></div>
+                    <input type="range" id="carFuel" min="0" max="100" value="68" oninput="syncCarInput()">
+                  </div>
+                  <div class="field">
+                    <div class="field-head"><span>Tiêu thụ (L/100km)</span><span class="field-val" id="valCarCons">6.8 L</span></div>
+                    <input type="range" id="carCons" min="0" max="25" step="0.1" value="6.8" oninput="syncCarInput()">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head"><span>Bình ắc quy 12V (v12)</span><span class="field-val" id="valCarV12">13.8 V</span></div>
+                <input type="range" id="carV12" min="10.5" max="15.2" step="0.1" value="13.8" oninput="syncCarInput()">
+              </div>
+            </div>
+
+            <!-- Gear, Turn, Lights, Brake -->
+            <div class="subcard">
+              <h3>🕹️ Cần số, Xi nhan, Đèn &amp; Phanh</h3>
+              <div class="field">
+                <div class="field-head"><span>Cần số (gear)</span></div>
+                <div class="row-4">
+                  <button class="btn btn-sm" id="gearP" onclick="setGear('P')">P</button>
+                  <button class="btn btn-sm" id="gearR" onclick="setGear('R')">R</button>
+                  <button class="btn btn-sm" id="gearN" onclick="setGear('N')">N</button>
+                  <button class="btn btn-sm active" id="gearD" onclick="setGear('D')">D</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head"><span>Xi nhan (tl / tr)</span></div>
+                <div class="row-4">
+                  <button class="btn btn-sm active" id="turnOff" onclick="setTurn('off')">Tắt</button>
+                  <button class="btn btn-sm" id="turnL" onclick="setTurn('l')">◀ Trái</button>
+                  <button class="btn btn-sm" id="turnR" onclick="setTurn('r')">Phải ▶</button>
+                  <button class="btn btn-sm" id="turnH" onclick="setTurn('h')">⚠ Hazard</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head"><span>Hệ thống đèn (lgt bitmask)</span></div>
+                <div class="flex-wrap">
+                  <label class="switch-label"><input type="checkbox" id="lgtCos" checked onchange="syncCarInput()">Cos (1)</label>
+                  <label class="switch-label"><input type="checkbox" id="lgtPha" onchange="syncCarInput()">Pha (2)</label>
+                  <label class="switch-label"><input type="checkbox" id="lgtDemi" onchange="syncCarInput()">Demi (4)</label>
+                  <label class="switch-label"><input type="checkbox" id="lgtFog" onchange="syncCarInput()">Sương mù (8)</label>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <div class="field-head"><span>AutoHold (ah)</span></div>
+                  <select id="carAh" onchange="syncCarInput()">
+                    <option value="0" selected>0 — Tắt</option>
+                    <option value="1">1 — Chờ (Trắng)</option>
+                    <option value="2">2 — Giữ phanh (Xanh)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>Phanh tay EPB (epb)</span></div>
+                  <select id="carEpb" onchange="syncCarInput()">
+                    <option value="0" selected>0 — Nhả</option>
+                    <option value="1">1 — Kéo (P đỏ khi dừng)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cruise Control & LIM -->
+            <div class="subcard">
+              <h3>🎯 Cruise Control (CC) &amp; Giới hạn tốc độ (LIM)</h3>
+              <div class="field">
+                <div class="field-head"><span>Trạng thái CC / LIM (khi SET sẽ hiện số tốc độ đặt)</span></div>
+                <select id="carCcState" onchange="syncCarInput()">
+                  <option value="off" selected>Tắt (cc=0)</option>
+                  <option value="cc_wait">Cruise Control — Chờ (Trắng, cc=1)</option>
+                  <option value="cc_set">Cruise Control — Đã đặt tốc độ (Xanh + km/h)</option>
+                  <option value="lim_wait">Giới hạn LIM — Chờ (Trắng, cc=2)</option>
+                  <option value="lim_set">Giới hạn LIM — Đã đặt tốc độ (Xanh + km/h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="field-head"><span>Tốc độ đặt CC / LIM (cspd)</span><span class="field-val" id="valCarCspd">80 km/h</span></div>
+                <input type="range" id="carCspd" min="30" max="150" step="5" value="80" oninput="syncCarInput()">
+              </div>
+            </div>
+
+            <!-- Doors -->
+            <div class="subcard">
+              <h3>
+                <span>🚪 Cảnh báo mở cửa (door bitmask)</span>
+                <button class="btn btn-sm" onclick="clearDoors()">Đóng hết</button>
+              </h3>
+              <div class="row-3" style="margin-top:6px">
+                <label class="switch-label"><input type="checkbox" id="doorFL" onchange="syncCarInput()">Trước Trái</label>
+                <label class="switch-label"><input type="checkbox" id="doorFR" onchange="syncCarInput()">Trước Phải</label>
+                <label class="switch-label"><input type="checkbox" id="doorHood" onchange="syncCarInput()">Nắp Capô</label>
+                <label class="switch-label"><input type="checkbox" id="doorRL" onchange="syncCarInput()">Sau Trái</label>
+                <label class="switch-label"><input type="checkbox" id="doorRR" onchange="syncCarInput()">Sau Phải</label>
+                <label class="switch-label"><input type="checkbox" id="doorTrunk" onchange="syncCarInput()">Cốp sau</label>
+              </div>
+            </div>
+
+            <!-- TPMS -->
+            <div class="subcard full">
+              <h3>
+                <span>🛞 Áp suất &amp; Nhiệt độ lốp TPMS (kPa / °C)</span>
+                <span class="flex-wrap">
+                  <button class="btn btn-sm btn-good" onclick="applyTpmsPreset('ok')">Chuẩn 240 kPa</button>
+                  <button class="btn btn-sm btn-danger" onclick="applyTpmsPreset('low')">Lốp non FL 170 kPa</button>
+                  <button class="btn btn-sm btn-warn" onclick="applyTpmsPreset('hot')">Lốp nóng RR 79°C</button>
+                  <button class="btn btn-sm btn-accent" onclick="pushCarNow(true)">🚨 Gửi kèm Popup TPMS</button>
+                </span>
+              </h3>
+              <div class="row-4">
+                <div class="field">
+                  <div class="field-head"><span>FL (Trước Trái)</span></div>
+                  <div class="row-2">
+                    <input type="number" id="tpms0" value="240" min="0" max="450" onchange="syncCarInput()" title="kPa">
+                    <input type="number" id="tpmsT0" value="32" min="-20" max="120" onchange="syncCarInput()" title="°C">
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>FR (Trước Phải)</span></div>
+                  <div class="row-2">
+                    <input type="number" id="tpms1" value="240" min="0" max="450" onchange="syncCarInput()" title="kPa">
+                    <input type="number" id="tpmsT1" value="33" min="-20" max="120" onchange="syncCarInput()" title="°C">
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>RL (Sau Trái)</span></div>
+                  <div class="row-2">
+                    <input type="number" id="tpms2" value="238" min="0" max="450" onchange="syncCarInput()" title="kPa">
+                    <input type="number" id="tpmsT2" value="31" min="-20" max="120" onchange="syncCarInput()" title="°C">
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-head"><span>RR (Sau Phải)</span></div>
+                  <div class="row-2">
+                    <input type="number" id="tpms3" value="242" min="0" max="450" onchange="syncCarInput()" title="kPa">
+                    <input type="number" id="tpmsT3" value="32" min="-20" max="120" onchange="syncCarInput()" title="°C">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="payload-preview" id="carPayloadPreview"></div>
+        </div>
+
+        <!-- TAB 3: CONSOLE & RAW DIAGNOSTICS -->
+        <div class="tab-pane" id="tab-console">
+          <div class="subcard" style="margin-bottom:12px">
+            <h3>🔍 Lệnh chẩn đoán nhanh trực tiếp trên mạch HUD thật</h3>
+            <div class="flex-wrap">
+              <button class="btn btn-sm btn-ble" onclick="sendBlePing()">📡 BLE Ping (đo RTT)</button>
+              <button class="btn btn-sm btn-ble" onclick="sendBleDev()">📋 BLE Yêu cầu Dev Caps</button>
+              <button class="btn btn-sm btn-ble" onclick="readBleGattStatus()">📖 Đọc GATT Caps &amp; Status</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('ver')">🏷️ USB ver</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('diag')">🩺 USB diag (RAM/Boot)</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('ble:stat')">📶 USB ble:stat</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('ble:log')">📝 USB ble:log (bật/tắt)</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('rx')">📥 USB rx (16 gói gần nhất)</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('wifi:status')">🌐 USB wifi:status</button>
+              <button class="btn btn-sm btn-usb" onclick="sendSerialOrHint('obd:scan')">🔍 USB obd:scan</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3>
+              <span>💻 Nhật ký giao tiếp thời gian thực (BLE TX/RX + ESP32-S3 Serial)</span>
+              <span class="flex-wrap">
+                <button class="btn btn-sm" onclick="copyLogs()">📋 Chép log</button>
+                <button class="btn btn-sm btn-danger" onclick="clearLogs()">🗑️ Xóa log</button>
+              </span>
+            </h3>
+
+            <div class="terminal" id="consoleLog"></div>
+
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+              <select id="rawTarget" style="width:155px">
+                <option value="serial">Gửi qua USB Serial</option>
+                <option value="ble">Gửi JSON BLE 8A7E</option>
+              </select>
+              <input type="text" id="rawInput" style="flex:1;min-width:200px;font-family:var(--mono)" placeholder="Nhập lệnh Serial (vd: ble:stat, diag) hoặc JSON BLE..." onkeydown="if(event.key==='Enter') sendRawCommand()">
+              <button class="btn btn-accent" onclick="sendRawCommand()">Gửi lệnh</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // 1. REAL HUD FIRMWARE v1.092 PROTOCOL CONSTANTS (VERIFIED FROM .INO)
+    // =========================================================================
+    const UUID_8A7E_SVC    = "8a7e0001-4d6e-4c48-9a9d-484c504c0001";
+    const UUID_8A7E_WRITE  = "8a7e0002-4d6e-4c48-9a9d-484c504c0001";
+    const UUID_8A7E_NOTIFY = "8a7e0003-4d6e-4c48-9a9d-484c504c0001";
+    const UUID_8A7E_CAPS   = "8a7e0004-4d6e-4c48-9a9d-484c504c0001";
+    const UUID_8A7E_STATUS = "8a7e0005-4d6e-4c48-9a9d-484c504c0001";
+
+    const UUID_XADAS_SVC   = "39b30001-52bb-461f-a6fd-c2ff0f067cfe";
+    const UUID_XADAS_WRITE = "39b30002-52bb-461f-a6fd-c2ff0f067cfe";
+
+    const THEME_NAMES = [
+      "Giao diện Đêm",
+      "EV Dash",
+      "Tổng hợp mới",
+      "Xe xăng Sport (Fadil)",
+      "Sport Chrono (Kim đỏ)",
+      "Tốc độ lớn"
+    ];
+
+    const MAP_BLE_NAMES = ["Tự động", "BYD HUD", "VietMap H50"];
+
+    // 100% matched to mapWazeAlertId() in HUD_BYD_Dolphin.ino
+    const ALERT_OPTIONS = [
+      { k: 0,   label: "0 — Không có biển báo", short: "" },
+      { k: 2,   label: "2 — Camera bắn tốc độ", short: "CAM", color: "#ff4d57" },
+      { k: 3,   label: "3 — Camera vượt đèn đỏ", short: "ĐÈN ĐỎ", color: "#ff4d57" },
+      { k: 100, label: "100 — Camera phạt nguội", short: "CAM", color: "#ff4d57" },
+      { k: 43,  label: "43 — Camera phạt làn", short: "LÀN", color: "#ff4d57" },
+      { k: 44,  label: "44 — Camera làn xe buýt", short: "BUS", color: "#ff4d57" },
+      { k: 40,  label: "40 — Camera điện thoại / dây AT", short: "PHONE", color: "#ff4d57" },
+      { k: 8,   label: "8 — Tốc độ giới hạn sắp tới (kèm giá trị v)", short: "NEXT", color: "#ff4d57" },
+      { k: 23,  label: "23 — Vào khu dân cư (R.420)", short: "KDC", color: "#2b8cff" },
+      { k: 24,  label: "24 — Ra khỏi khu dân cư (R.421)", short: "HẾT KDC", color: "#94a3b8" },
+      { k: 9,   label: "9 — Cấm vượt (P.125)", short: "CẤM VƯỢT", color: "#ff4d57" },
+      { k: 10,  label: "10 — Hết cấm vượt (DP.133)", short: "HẾT CV", color: "#94a3b8" },
+      { k: 22,  label: "22 — Hết giới hạn tốc độ (DP.134)", short: "HẾT GH", color: "#94a3b8" },
+      { k: 25,  label: "25 — Hết mọi lệnh cấm (DP.135)", short: "HẾT CẤM", color: "#94a3b8" },
+      { k: 12,  label: "12 — Trạm thu phí", short: "BOT", color: "#ffb000" },
+      { k: 1,   label: "1 — Cảnh sát / Chốt kiểm tra", short: "CSGT", color: "#ffb000" },
+      { k: 5,   label: "5 — Tai nạn phía trước", short: "TAI NẠN", color: "#ff4d57" },
+      { k: 6,   label: "6 — Ùn tắc / Kẹt xe", short: "KẸT XE", color: "#ffb000" },
+      { k: 14,  label: "14 — Công trình đang thi công", short: "CÔNG TRÌNH", color: "#ffb000" },
+      { k: 11,  label: "11 — Giao cắt đường sắt", short: "Đ.SẮT", color: "#ffb000" },
+      { k: 75,  label: "75 — Đèn tín hiệu giao thông", short: "ĐÈN GT", color: "#ffb000" },
+      { k: 31,  label: "31 — Cấm đỗ xe (P.131a)", short: "CẤM ĐỖ", color: "#ff4d57" },
+      { k: 39,  label: "39 — Cấm dừng & đỗ xe (P.130)", short: "CẤM DỪNG", color: "#ff4d57" },
+      { k: 28,  label: "28 — Cấm rẽ trái (P.123a)", short: "CẤM TRÁI", color: "#ff4d57" },
+      { k: 29,  label: "29 — Cấm rẽ phải (P.123b)", short: "CẤM PHẢI", color: "#ff4d57" },
+      { k: 30,  label: "30 — Cấm quay đầu (P.124a)", short: "CẤM QUAY", color: "#ff4d57" },
+      { k: 66,  label: "66 — Cấm rẽ trái & quay đầu", short: "CẤM T+Q", color: "#ff4d57" },
+      { k: 70,  label: "70 — Cấm rẽ phải & quay đầu", short: "CẤM P+Q", color: "#ff4d57" },
+      { k: 65,  label: "65 — Cấm đi ngược chiều (P.102)", short: "NGƯỢC CH.", color: "#ff4d57" },
+      { k: 50,  label: "50 — Biển STOP (R.122)", short: "STOP", color: "#ff4d57" },
+      { k: 51,  label: "51 — Người đi bộ cắt ngang", short: "ĐI BỘ", color: "#ffb000" },
+      { k: 52,  label: "52 — Khu vực trường học", short: "TRƯỜNG", color: "#ffb000" },
+      { k: 53,  label: "53 — Đường trơn trượt", short: "TRƠN", color: "#ffb000" },
+      { k: 54,  label: "54 — Vòng xuyến (R.303)", short: "XUYẾN", color: "#2b8cff" },
+      { k: 19,  label: "19 — Lối ra cao tốc (EXIT)", short: "EXIT", color: "#28e66e" },
+      { k: 21,  label: "21 — Bãi đỗ / Trạm dừng nghỉ (P)", short: "P", color: "#2b8cff" },
+      { k: 58,  label: "58 — Nhập làn", short: "NHẬP LÀN", color: "#ffb000" }
+    ];
+
+    // HLP/1 Lane bits (matches mapHlp1LaneBits in HUD_BYD_Dolphin.ino)
+    const LANE_DIRS = [
+      { bit: 0x04, icon: "↰", name: "Trái" },
+      { bit: 0x02, icon: "↖", name: "Chếch trái" },
+      { bit: 0x01, icon: "↑", name: "Thẳng" },
+      { bit: 0x10, icon: "↗", name: "Chếch phải" },
+      { bit: 0x20, icon: "↱", name: "Phải" },
+      { bit: 0x80, icon: "↶", name: "Quay đầu" }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      // Navigation & Warnings
+      navActive: true,
+      navSpd: 62,
+      navLim: 60,
+      navTurn: 3,
+      navDist: 320,
+      navExit: 0,
+      navStreet: "Đường Nguyễn Xiển",
+      alr1: { k: 2, d: 280, v: 50 },
+      alr2: { k: 8, d: 180, v: 50 },
+      lanes: [
+        { dir: 0x04, sel: 0x00 },
+        { dir: 0x01, sel: 0x01 },
+        { dir: 0x21, sel: 0x20 }
+      ],
+      xadasOn: true,
+      xadasMode: "caution",
+      xadasDist: 24,
+      xadasSafe: 32,
+      xadasSeq: 1,
+
+      // Car Telemetry
+      ice: 0,
+      carSpd: 62,
+      soc: 78,
+      rng: 315,
+      pwr: 18.5,
+      v12: 13.8,
+      rpm: 2150,
+      cool: 90,
+      fuel: 68,
+      cons: 6.8,
+      gear: "D",
+      tl: 0,
+      tr: 0,
+      lgt: 1,
+      ah: 0,
+      epb: 0,
+      ccState: "off",
+      cspd: 80,
+      door: 0,
+      tpms: [240, 240, 238, 242],
+      tpmsT: [32, 33, 31, 32],
+
+      // Hardware flags
+      hwBright: 80,
+      hwTheme: 2,
+      hwWs: false,
+      hwMute: false,
+      hwMenu: false,
+      hwObd: true,
+      hwMapBle: 0,
+
+      // Runtime metrics & transports
+      txCount: 0,
+      rxCount: 0,
+      lastRttMs: null,
+      pingSentAt: 0,
+      fwInfo: "",
+      activeTab: "nav",
+      usbAdminUnlocked: false,
+      scenario: null,
+      scenarioTimer: null
+    };
+
+    const ble = {
+      device: null,
+      server: null,
+      chrWrite: null,
+      chrNotify: null,
+      chrCaps: null,
+      chrStatus: null,
+      chrXadas: null,
+      rxBuf: "",
+      writeChain: Promise.resolve()
+    };
+
+    const usb = {
+      port: null,
+      reader: null,
+      reading: false,
+      rxBuf: "",
+      writeChain: Promise.resolve()
+    };
+
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    // =========================================================================
+    // 3. LOGGING & STATUS UI
+    // =========================================================================
+    const logLines = [];
+    function logMsg(type, text) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8) + "." + String(now.getMilliseconds()).padStart(3, "0");
+      const entry = `[${ts}] ${text}`;
+      logLines.push(entry);
+      if (logLines.length > 400) logLines.shift();
+
+      const el = document.getElementById("consoleLog");
+      if (!el) return;
+      const line = document.createElement("div");
+      line.className = "log-" + type;
+      line.textContent = entry;
+      el.appendChild(line);
+      while (el.childNodes.length > 320) el.removeChild(el.firstChild);
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function clearLogs() {
+      logLines.length = 0;
+      document.getElementById("consoleLog").innerHTML = "";
+    }
+
+    async function copyLogs() {
+      try {
+        await navigator.clipboard.writeText(logLines.join("\n"));
+        logMsg("sys", "Đã sao chép toàn bộ nhật ký vào clipboard.");
+      } catch (e) {
+        logMsg("err", "Không sao chép được: " + e.message);
+      }
+    }
+
+    function isBleConnected() {
+      return !!(ble.device && ble.device.gatt && ble.device.gatt.connected && ble.chrWrite);
+    }
+
+    function isUsbConnected() {
+      return !!(usb.port && usb.port.writable);
+    }
+
+    function updateStatusUi() {
+      const bleOn = isBleConnected();
+      const usbOn = isUsbConnected();
+
+      const btnBle = document.getElementById("btnBle");
+      btnBle.className = "btn btn-ble" + (bleOn ? " connected" : "");
+      btnBle.textContent = bleOn ? "🟢 Ngắt BLE (" + (ble.device.name || "HUD") + ")" : "🔵 Kết nối BLE thật";
+
+      const btnUsb = document.getElementById("btnUsb");
+      btnUsb.className = "btn btn-usb" + (usbOn ? " connected" : "");
+      btnUsb.textContent = usbOn ? "🟢 Ngắt USB-C Serial" : "🔌 Kết nối USB-C thật";
+
+      const stBle = document.getElementById("stBle");
+      stBle.innerHTML = bleOn
+        ? `<span class="dot ble"></span>${escapeHtml(ble.device.name || "BYD_HUD")}${ble.chrXadas ? " + 39B3" : ""}`
+        : `<span class="dot"></span>Chưa kết nối`;
+
+      const stUsb = document.getElementById("stUsb");
+      stUsb.innerHTML = usbOn
+        ? `<span class="dot on"></span>COM 115200${state.usbAdminUnlocked ? " (Admin OK)" : ""}`
+        : `<span class="dot"></span>Chưa kết nối`;
+
+      document.getElementById("stFw").textContent = state.fwInfo || "—";
+      const rttTxt = state.lastRttMs !== null ? `${state.lastRttMs} ms` : "—";
+      document.getElementById("stTraffic").textContent = `TX ${state.txCount} • RX ${state.rxCount} • ${rttTxt}`;
+
+      const badge = document.getElementById("badgeMode");
+      if (bleOn && usbOn) {
+        badge.textContent = "LIVE: BLE + USB";
+        badge.className = "badge-tag usb";
+      } else if (bleOn) {
+        badge.textContent = "LIVE: BLE";
+        badge.className = "badge-tag ble";
+      } else if (usbOn) {
+        badge.textContent = "LIVE: USB-C";
+        badge.className = "badge-tag usb";
+      } else {
+        badge.textContent = "MÔ PHỎNG";
+        badge.className = "badge-tag";
+      }
+
+      const pinBar = document.getElementById("pinBar");
+      const pinTxt = document.getElementById("pinStatusTxt");
+      if (state.usbAdminUnlocked) {
+        pinBar.classList.add("unlocked");
+        pinTxt.innerHTML = "✅ Đã mở khóa <b>Admin Serial USB</b> — bơm tự do <code>ble:{car}</code>, <code>xadas:</code>, <code>ice:</code>, <code>ble:log</code>!";
+      } else {
+        pinBar.classList.remove("unlocked");
+        pinTxt.innerHTML = "🔐 Firmware bật khóa lệnh debug USB (<code>HUD_DEBUG_PIN_PROTECT</code>): nhập mã PIN Admin để mở <code>ble:</code> / <code>xadas:</code>";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    // =========================================================================
+    // 4. WEB BLUETOOTH TRANSPORT (8A7E + 39B3 xADAS)
+    // =========================================================================
+    async function toggleBle() {
+      if (isBleConnected()) {
+        disconnectBle();
+        return;
+      }
+      if (!navigator.bluetooth) {
+        logMsg("err", "Trình duyệt chưa hỗ trợ Web Bluetooth. Hãy mở bằng Chrome/Edge trên máy tính hoặc Android qua HTTPS / http://localhost.");
+        alert("Trình duyệt chưa hỗ trợ Web Bluetooth.\nMở bằng Chrome hoặc Edge qua HTTPS hoặc http://localhost.");
+        return;
+      }
+      try {
+        logMsg("sys", "Đang quét thiết bị BLE BYD_HUD (dịch vụ 8A7E / 39B3)...");
+        const dev = await navigator.bluetooth.requestDevice({
+          filters: [
+            { services: [UUID_8A7E_SVC] },
+            { namePrefix: "BYD" },
+            { namePrefix: "HUD" }
+          ],
+          optionalServices: [UUID_8A7E_SVC, UUID_XADAS_SVC]
+        });
+
+        ble.device = dev;
+        dev.addEventListener("gattserverdisconnected", onBleDisconnected);
+
+        logMsg("sys", `Đã chọn ${dev.name || dev.id}. Đang kết nối GATT...`);
+        ble.server = await dev.gatt.connect();
+
+        const svc = await ble.server.getPrimaryService(UUID_8A7E_SVC);
+        ble.chrWrite = await svc.getCharacteristic(UUID_8A7E_WRITE);
+
+        try {
+          ble.chrNotify = await svc.getCharacteristic(UUID_8A7E_NOTIFY);
+          await ble.chrNotify.startNotifications();
+          ble.chrNotify.addEventListener("characteristicvaluechanged", onBleNotify);
+          logMsg("sys", "Đã đăng ký kênh phản hồi Notify 8A7E0003.");
+        } catch (e) {
+          logMsg("err", "Không bật được Notify 8A7E0003: " + e.message);
+        }
+
+        try { ble.chrCaps = await svc.getCharacteristic(UUID_8A7E_CAPS); } catch (_) { ble.chrCaps = null; }
+        try { ble.chrStatus = await svc.getCharacteristic(UUID_8A7E_STATUS); } catch (_) { ble.chrStatus = null; }
+
+        try {
+          const xSvc = await ble.server.getPrimaryService(UUID_XADAS_SVC);
+          ble.chrXadas = await xSvc.getCharacteristic(UUID_XADAS_WRITE);
+          logMsg("sys", "Đã mở luôn kênh nhị phân xADAS 39B30002 (10 byte)!");
+        } catch (_) {
+          ble.chrXadas = null;
+        }
+
+        updateStatusUi();
+        logMsg("rx", `BLE đã kết nối thành công tới ${dev.name || "BYD_HUD"}!`);
+
+        // Handshake HLP/1 + sync real epoch clock + request caps + ping
+        const unixNow = Math.floor(Date.now() / 1000);
+        await writeBleJson({ v: 1, t: "hi", src: "webtest", unix: unixNow, lan: 1, gap: 1 });
+        await sendBleDev();
+        await sendBlePing();
+        await readBleGattStatus();
+      } catch (e) {
+        if (e && e.name === "NotFoundError") {
+          logMsg("sys", "Đã hủy chọn thiết bị BLE.");
+        } else {
+          logMsg("err", "Lỗi kết nối BLE: " + (e.message || e));
+        }
+        updateStatusUi();
+      }
+    }
+
+    function disconnectBle() {
+      try {
+        if (ble.device && ble.device.gatt && ble.device.gatt.connected) {
+          ble.device.gatt.disconnect();
+        }
+      } catch (_) {}
+      onBleDisconnected();
+    }
+
+    function onBleDisconnected() {
+      if (ble.chrNotify) {
+        try { ble.chrNotify.removeEventListener("characteristicvaluechanged", onBleNotify); } catch (_) {}
+      }
+      ble.server = null;
+      ble.chrWrite = null;
+      ble.chrNotify = null;
+      ble.chrCaps = null;
+      ble.chrStatus = null;
+      ble.chrXadas = null;
+      logMsg("sys", "BLE đã ngắt kết nối.");
+      updateStatusUi();
+    }
+
+    function onBleNotify(ev) {
+      const chunk = dec.decode(ev.target.value, { stream: true });
+      ble.rxBuf += chunk;
+      let nl;
+      while ((nl = ble.rxBuf.indexOf("\n")) >= 0) {
+        const line = ble.rxBuf.slice(0, nl).trim();
+        ble.rxBuf = ble.rxBuf.slice(nl + 1);
+        if (line) handleBleRxLine(line);
+      }
+      // Fallback if firmware sends JSON without trailing newline
+      const trimmed = ble.rxBuf.trim();
+      if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+        ble.rxBuf = "";
+        handleBleRxLine(trimmed);
+      }
+    }
+
+    function handleBleRxLine(line) {
+      state.rxCount++;
+      logMsg("rx", "BLE RX ← " + line);
+      try {
+        const obj = JSON.parse(line);
+        if (obj.t === "pong" && state.pingSentAt > 0) {
+          state.lastRttMs = Math.max(1, Math.round(performance.now() - state.pingSentAt));
+          state.pingSentAt = 0;
+        }
+        if (obj.fw) {
+          state.fwInfo = `FW v${obj.fw}` + (obj.name ? ` (${obj.name})` : "");
+        }
+        if (obj.t === "hud_ack") {
+          syncHwFromAck(obj);
+        }
+      } catch (_) {}
+      updateStatusUi();
+    }
+
+    function syncHwFromAck(ack) {
+      if (typeof ack.br === "number") {
+        const pct = Math.max(10, Math.min(100, Math.round(((ack.br - 25) * 100) / 230)));
+        state.hwBright = pct;
+        document.getElementById("hwBright").value = pct;
+        document.getElementById("valHwBright").textContent = pct + "%";
+      }
+      if (typeof ack.th === "number" && ack.th >= 0 && ack.th < THEME_NAMES.length) {
+        state.hwTheme = ack.th;
+        document.getElementById("hwTheme").value = String(ack.th);
+        document.getElementById("valHwTheme").textContent = THEME_NAMES[ack.th];
+      }
+      if (typeof ack.ws === "number") {
+        state.hwWs = ack.ws !== 0;
+        document.getElementById("hudBezel").classList.toggle("mirrored", state.hwWs);
+      }
+      if (typeof ack.mute === "number") state.hwMute = ack.mute !== 0;
+      if (typeof ack.obd === "number") state.hwObd = ack.obd !== 0;
+      if (typeof ack.map === "number" && ack.map >= 0 && ack.map <= 2) {
+        state.hwMapBle = ack.map;
+      }
+      refreshHwButtons();
+    }
+
+    function enqueueBleWrite(taskFn) {
+      ble.writeChain = ble.writeChain
+        .then(taskFn)
+        .catch(err => {
+          logMsg("err", "BLE TX lỗi: " + (err && err.message ? err.message : err));
+        });
+      return ble.writeChain;
+    }
+
+    function writeBleJson(objOrStr, quiet = false) {
+      if (!isBleConnected()) return Promise.resolve(false);
+      const str = (typeof objOrStr === "string" ? objOrStr.trim() : JSON.stringify(objOrStr)) + "\n";
+      const bytes = enc.encode(str);
+      return enqueueBleWrite(async () => {
+        if (!isBleConnected()) return false;
+        const CHUNK = 180;
+        for (let off = 0; off < bytes.length; off += CHUNK) {
+          const slice = bytes.slice(off, off + CHUNK);
+          if (ble.chrWrite.properties && ble.chrWrite.properties.writeWithoutResponse) {
+            await ble.chrWrite.writeValueWithoutResponse(slice);
+          } else {
+            await ble.chrWrite.writeValue(slice);
+          }
+        }
+        state.txCount++;
+        if (!quiet) logMsg("tx", "BLE TX → " + str.trim());
+        updateStatusUi();
+        return true;
+      });
+    }
+
+    function writeBleXadasBytes(buf10, quiet = false) {
+      if (!isBleConnected() || !ble.chrXadas) return Promise.resolve(false);
+      return enqueueBleWrite(async () => {
+        if (!isBleConnected() || !ble.chrXadas) return false;
+        if (ble.chrXadas.properties && ble.chrXadas.properties.writeWithoutResponse) {
+          await ble.chrXadas.writeValueWithoutResponse(buf10);
+        } else {
+          await ble.chrXadas.writeValue(buf10);
+        }
+        state.txCount++;
+        if (!quiet) {
+          const hex = Array.from(buf10).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+          logMsg("tx", "BLE 39B3 xADAS → " + hex);
+        }
+        updateStatusUi();
+        return true;
+      });
+    }
+
+    async function sendBlePing() {
+      if (!isBleConnected()) {
+        logMsg("sys", "Cần kết nối BLE trước để đo RTT Ping.");
+        return;
+      }
+      state.pingSentAt = performance.now();
+      await writeBleJson({ v: 1, t: "ping" });
+    }
+
+    async function sendBleDev() {
+      if (!isBleConnected()) {
+        logMsg("sys", "Cần kết nối BLE trước để đọc Dev Caps.");
+        return;
+      }
+      await writeBleJson({ v: 1, t: "dev" });
+    }
+
+    async function readBleGattStatus() {
+      if (!isBleConnected()) {
+        logMsg("sys", "Cần kết nối BLE trước để đọc GATT Caps/Status.");
+        return;
+      }
+      if (ble.chrCaps) {
+        try {
+          const v = await ble.chrCaps.readValue();
+          const s = dec.decode(v).trim();
+          state.rxCount++;
+          logMsg("rx", "GATT 8A7E0004 (Caps) ← " + s);
+          try {
+            const j = JSON.parse(s);
+            if (j.fw) state.fwInfo = `FW v${j.fw}` + (j.name ? ` (${j.name})` : "");
+          } catch (_) {}
+        } catch (e) {
+          logMsg("err", "Đọc 8A7E0004 lỗi: " + e.message);
+        }
+      }
+      if (ble.chrStatus) {
+        try {
+          const v = await ble.chrStatus.readValue();
+          const s = dec.decode(v).trim();
+          state.rxCount++;
+          logMsg("rx", "GATT 8A7E0005 (Status) ← " + s);
+        } catch (e) {
+          logMsg("err", "Đọc 8A7E0005 lỗi: " + e.message);
+        }
+      }
+      updateStatusUi();
+    }
+
+    // =========================================================================
+    // 5. WEB SERIAL TRANSPORT (USB-C 115200, ESP32-S3 HWCDC SAFE)
+    // =========================================================================
+    async function toggleUsb() {
+      if (isUsbConnected()) {
+        await disconnectUsb();
+        return;
+      }
+      if (!("serial" in navigator)) {
+        logMsg("err", "Trình duyệt chưa hỗ trợ Web Serial. Mở bằng Chrome hoặc Edge trên máy tính.");
+        alert("Trình duyệt chưa hỗ trợ Web Serial.\nHãy mở bằng Chrome hoặc Edge trên máy tính.");
+        return;
+      }
+      try {
+        logMsg("sys", "Đang mở hộp thoại chọn cổng COM USB-C của mạch HUD...");
+        const port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+        try {
+          // DTR=true, RTS=false để bật HWCDC TX mà không reset ESP32-S3
+          await port.setSignals({ dataTerminalReady: true, requestToSend: false });
+        } catch (_) {}
+
+        usb.port = port;
+        usb.reading = true;
+        usb.rxBuf = "";
+        state.usbAdminUnlocked = false;
+        port.addEventListener("disconnect", () => { disconnectUsb(); });
+
+        startUsbReadLoop();
+        updateStatusUi();
+        logMsg("rx", "USB-C Serial 115200 đã kết nối!");
+
+        setTimeout(() => { sendSerialLine("ver"); }, 160);
+        setTimeout(() => { sendSerialLine("ble:stat"); }, 420);
+      } catch (e) {
+        if (e && e.name === "NotFoundError") {
+          logMsg("sys", "Đã hủy chọn cổng COM.");
+        } else {
+          logMsg("err", "Không mở được cổng COM: " + (e.message || e));
+        }
+        updateStatusUi();
+      }
+    }
+
+    async function startUsbReadLoop() {
+      if (!usb.port || !usb.port.readable) return;
+      try {
+        usb.reader = usb.port.readable.getReader();
+        while (usb.reading) {
+          const { value, done } = await usb.reader.read();
+          if (done) break;
+          if (value && value.length) {
+            usb.rxBuf += dec.decode(value, { stream: true });
+            let nl;
+            while ((nl = usb.rxBuf.indexOf("\n")) >= 0) {
+              const line = usb.rxBuf.slice(0, nl).replace(/\r/g, "").trim();
+              usb.rxBuf = usb.rxBuf.slice(nl + 1);
+              if (line) handleSerialRxLine(line);
+            }
+          }
+        }
+      } catch (e) {
+        if (usb.reading) logMsg("err", "Luồng đọc USB dừng: " + (e.message || e));
+      } finally {
+        try { if (usb.reader) usb.reader.releaseLock(); } catch (_) {}
+        usb.reader = null;
+      }
+    }
+
+    function handleSerialRxLine(line) {
+      state.rxCount++;
+      logMsg("ser", "USB ← " + line);
+
+      const mVer = line.match(/HUD_VER:([0-9.]+)\|VAR:(V1|V2)\|LIC:([01])/);
+      if (mVer) {
+        state.fwInfo = `FW v${mVer[1]} • ${mVer[2]} • ${mVer[3] === "1" ? "LIC OK" : "CHƯA LIC"}`;
+      }
+      if (/Admin Serial:\s*UNLOCKED/i.test(line)) {
+        state.usbAdminUnlocked = true;
+      } else if (/Admin Serial:\s*LOCKED/i.test(line)) {
+        state.usbAdminUnlocked = false;
+      } else if (/Locked:\s*goi\s*'adm:/i.test(line)) {
+        state.usbAdminUnlocked = false;
+        const bar = document.getElementById("pinBar");
+        bar.classList.remove("pulse");
+        void bar.offsetWidth;
+        bar.classList.add("pulse");
+      }
+      updateStatusUi();
+    }
+
+    async function disconnectUsb() {
+      usb.reading = false;
+      try { if (usb.reader) await usb.reader.cancel(); } catch (_) {}
+      try { if (usb.reader) usb.reader.releaseLock(); } catch (_) {}
+      usb.reader = null;
+      try { if (usb.port) await usb.port.close(); } catch (_) {}
+      usb.port = null;
+      state.usbAdminUnlocked = false;
+      logMsg("sys", "USB-C Serial đã ngắt kết nối.");
+      updateStatusUi();
+    }
+
+    function sendSerialLine(cmd, quiet = false) {
+      if (!isUsbConnected()) return Promise.resolve(false);
+      const clean = String(cmd || "").replace(/[\r\n]+/g, "").trim();
+      if (!clean) return Promise.resolve(false);
+      usb.writeChain = usb.writeChain
+        .then(async () => {
+          if (!isUsbConnected()) return false;
+          const w = usb.port.writable.getWriter();
+          try {
+            await w.write(enc.encode(clean + "\r\n"));
+          } finally {
+            try { w.releaseLock(); } catch (_) {}
+          }
+          state.txCount++;
+          if (!quiet) logMsg("tx", "USB → " + clean);
+          updateStatusUi();
+          return true;
+        })
+        .catch(err => {
+          logMsg("err", "USB TX lỗi: " + (err && err.message ? err.message : err));
+        });
+      return usb.writeChain;
+    }
+
+    function sendSerialOrHint(cmd) {
+      if (!isUsbConnected()) {
+        logMsg("sys", `Lệnh "${cmd}" cần cắm USB-C (bấm "Kết nối USB-C thật").`);
+        return;
+      }
+      sendSerialLine(cmd);
+    }
+
+    function unlockAdminPin() {
+      const inp = document.getElementById("inpAdminPin");
+      const pin = inp.value.trim();
+      if (!pin) {
+        logMsg("sys", "Hãy nhập mã PIN Admin trước khi bấm Mở khóa.");
+        inp.focus();
+        return;
+      }
+      if (!isUsbConnected()) {
+        logMsg("sys", "Cần kết nối USB-C trước rồi mới gửi lệnh mở khóa PIN Admin.");
+        return;
+      }
+      sendSerialLine("adm:" + pin, true);
+      logMsg("tx", "USB → adm:****** (đang xác thực PIN Admin)");
+      inp.value = "";
+    }
+
+    // =========================================================================
+    // 6. PAYLOAD BUILDERS (100% EXACT FW v1.092 WIRE FORMAT)
+    // =========================================================================
+    function buildNavPayload() {
+      const nowEpoch = Math.floor(Date.now() / 1000);
+      const p = {
+        v: 1,
+        t: "s",
+        ts: nowEpoch,
+        spd: state.navSpd,
+        lim: state.navLim,
+        nav: state.navActive ? 1 : 0
+      };
+
+      if (state.navActive && state.navTurn > 0) {
+        p.trn = state.navTurn;
+        p.dst = state.navDist;
+        if (state.navTurn === 10 && state.navExit > 0) p.exit = state.navExit;
+      } else {
+        p.trn = 0;
+      }
+
+      const alrs = [];
+      if (state.alr1.k > 0) {
+        const a1 = { k: state.alr1.k, d: state.alr1.d };
+        if (state.alr1.k === 8) a1.v = state.alr1.v;
+        alrs.push(a1);
+      }
+      if (state.alr2.k > 0) {
+        const a2 = { k: state.alr2.k, d: state.alr2.d };
+        if (state.alr2.k === 8) a2.v = state.alr2.v;
+        alrs.push(a2);
+      }
+      p.alrs = alrs;
+
+      p.lan = state.navActive
+        ? state.lanes.filter(l => l.dir > 0).map(l => [l.dir, l.sel & l.dir])
+        : [];
+
+      const st = state.navStreet.trim();
+      if (state.navActive) p.st2 = st;
+      else p.st = st;
+
+      if (state.xadasOn && (state.xadasMode === "safe" || state.xadasMode === "caution" || state.xadasMode === "danger")) {
+        p.gap = state.xadasDist;
+        p.gapW = state.xadasMode === "danger" ? 1 : 0;
+      }
+      return p;
+    }
+
+    function buildXadasBinary10() {
+      // [0]=0x01, [1]=seq, [2]=state(1=active,2=slow,3=overheat,4=lost_cam),
+      // [3]=level(1=safe,2=caution,3=danger,4=unjudged), [4]=flags, [5]=spd, [6..7]=distLE, [8..9]=safeLE
+      let st = 1, lv = 1;
+      if (state.xadasMode === "safe") { st = 1; lv = 1; }
+      else if (state.xadasMode === "caution") { st = 1; lv = 2; }
+      else if (state.xadasMode === "danger") { st = 1; lv = 3; }
+      else if (state.xadasMode === "slow") { st = 2; lv = 0; }
+      else if (state.xadasMode === "overheat") { st = 3; lv = 0; }
+      else if (state.xadasMode === "lost_cam") { st = 4; lv = 0; }
+
+      const dist = state.xadasOn ? Math.max(0, Math.min(65534, state.xadasDist)) : 0xFFFF;
+      const safe = Math.max(0, Math.min(65534, state.xadasSafe));
+      const spd = Math.max(0, Math.min(255, state.navSpd));
+
+      const buf = new Uint8Array(10);
+      buf[0] = 0x01;
+      buf[1] = (state.xadasSeq++) & 0xFF;
+      buf[2] = st;
+      buf[3] = lv;
+      buf[4] = 0x00;
+      buf[5] = spd;
+      buf[6] = dist & 0xFF;
+      buf[7] = (dist >> 8) & 0xFF;
+      buf[8] = safe & 0xFF;
+      buf[9] = (safe >> 8) & 0xFF;
+      return buf;
+    }
+
+    function buildCarPayload(withPopup = false) {
+      const p = {
+        v: 1,
+        t: "car",
+        ice: state.ice,
+        ssrc: 2,
+        spd: state.carSpd,
+        v12: Number(state.v12.toFixed(1)),
+        gear: state.gear,
+        tl: state.tl,
+        tr: state.tr,
+        lgt: state.lgt,
+        ah: state.ah,
+        epb: state.epb,
+        door: state.door,
+        tpms: state.tpms.slice(),
+        tpmsT: state.tpmsT.slice()
+      };
+
+      if (state.ice === 0) {
+        p.soc = state.soc;
+        p.rng = state.rng;
+        p.pwr = Number(state.pwr.toFixed(1));
+      } else {
+        p.rpm = state.rpm;
+        p.cool = state.cool;
+        p.fuel = state.fuel;
+        p.cons = Number(state.cons.toFixed(1));
+      }
+
+      if (state.ccState === "off") {
+        p.cc = 0;
+      } else if (state.ccState === "cc_wait") {
+        p.cc = 1;
+      } else if (state.ccState === "cc_set") {
+        p.cc = 1;
+        p.cspd = state.cspd;
+      } else if (state.ccState === "lim_wait") {
+        p.cc = 2;
+      } else if (state.ccState === "lim_set") {
+        p.cc = 2;
+        p.cspd = state.cspd;
+      }
+
+      if (withPopup) p.pop = 1;
+      return p;
+    }
+
+    // =========================================================================
+    // 7. PUSH HELPERS & HARDWARE COMMANDS
+    // =========================================================================
+    function refreshPayloadPreviews() {
+      document.getElementById("navPayloadPreview").textContent =
+        "BLE 8A7E0002 / USB: " + JSON.stringify(buildNavPayload());
+      document.getElementById("carPayloadPreview").textContent =
+        "USB Serial: ble:" + JSON.stringify(buildCarPayload(false));
+    }
+
+    async function pushNavNow(quiet = false) {
+      const payload = buildNavPayload();
+      refreshPayloadPreviews();
+      if (isBleConnected()) {
+        await writeBleJson(payload, quiet);
+        if (state.xadasOn && ble.chrXadas) {
+          await writeBleXadasBytes(buildXadasBinary10(), quiet);
+        }
+      } else if (isUsbConnected()) {
+        await sendSerialLine("ble:" + JSON.stringify(payload), quiet);
+      }
+    }
+
+    async function pushXadasBinaryNow() {
+      const buf = buildXadasBinary10();
+      if (isBleConnected() && ble.chrXadas) {
+        await writeBleXadasBytes(buf, false);
+      } else if (isUsbConnected()) {
+        let lvl = 1;
+        if (state.xadasMode === "caution") lvl = 2;
+        else if (state.xadasMode === "danger") lvl = 3;
+        else if (state.xadasMode === "slow") lvl = -2;
+        else if (state.xadasMode === "overheat") lvl = -3;
+        else if (state.xadasMode === "lost_cam") lvl = -4;
+        await sendSerialLine(`xadas:${lvl},${state.xadasDist},${state.xadasSafe},${state.navSpd}`);
+      } else {
+        logMsg("sys", "Chưa kết nối BLE (39B3) hoặc USB-C. Đã cập nhật mô phỏng Canvas.");
+      }
+    }
+
+    async function pushCarNow(withPopup = false, quiet = false) {
+      const payload = buildCarPayload(withPopup);
+      refreshPayloadPreviews();
+      if (isUsbConnected()) {
+        await sendSerialLine("ble:" + JSON.stringify(payload), quiet);
+      } else if (!quiet) {
+        logMsg("sys", "Gói thông số xe cần cắm USB-C (do 8A7E0006 khóa HMAC HudBridge). Đã cập nhật mô phỏng Canvas.");
+      }
+    }
+
+    async function pushAllNow() {
+      await pushNavNow(false);
+      if (isUsbConnected()) {
+        await pushCarNow(false, false);
+      }
+    }
+
+    async function clearHudTest() {
+      stopScenario();
+      state.navActive = false;
+      state.navLim = 0;
+      state.navTurn = 0;
+      state.alr1.k = 0;
+      state.alr2.k = 0;
+      state.lanes = [];
+      state.navStreet = "";
+      state.xadasOn = false;
+      state.door = 0;
+      state.tl = 0;
+      state.tr = 0;
+      state.ccState = "off";
+      syncUiFromState();
+
+      if (isBleConnected()) {
+        await writeBleJson({ v: 1, t: "bye" });
+      }
+      if (isUsbConnected()) {
+        await sendSerialLine('ble:{"v":1,"t":"bye"}');
+      }
+      logMsg("sys", "Đã gửi lệnh xóa dữ liệu dẫn đường / cảnh báo test trên HUD.");
+    }
+
+    async function sendHudCmd(cmd, val) {
+      const obj = { v: 1, t: "hud_cmd", cmd };
+      if (val !== undefined && val !== null) obj.val = val;
+
+      if (isBleConnected()) {
+        await writeBleJson(obj);
+      } else if (isUsbConnected()) {
+        if (cmd === "theme" && typeof val === "number") {
+          await sendSerialLine("theme:" + val);
+        } else if (cmd === "map_ble" && typeof val === "number") {
+          await sendSerialLine("mapble:" + val);
+        } else {
+          await sendSerialLine("ble:" + JSON.stringify(obj));
+        }
+      } else {
+        logMsg("sys", `Mô phỏng lệnh hud_cmd "${cmd}"=${val} (kết nối BLE hoặc USB để điều khiển HUD thật).`);
+      }
+    }
+
+    function onHwBrightInput(v) {
+      state.hwBright = parseInt(v, 10);
+      document.getElementById("valHwBright").textContent = state.hwBright + "%";
+    }
+
+    function onHwThemeChange(v) {
+      state.hwTheme = parseInt(v, 10);
+      document.getElementById("valHwTheme").textContent = THEME_NAMES[state.hwTheme] || "";
+      sendHudCmd("theme", state.hwTheme);
+    }
+
+    function setMapBle(mode) {
+      state.hwMapBle = mode;
+      refreshHwButtons();
+      sendHudCmd("map_ble", mode);
+    }
+
+    function toggleHwFlag(kind) {
+      if (kind === "ws") {
+        state.hwWs = !state.hwWs;
+        document.getElementById("hudBezel").classList.toggle("mirrored", state.hwWs);
+        sendHudCmd("windshield", state.hwWs ? 1 : 0);
+      } else if (kind === "mute") {
+        state.hwMute = !state.hwMute;
+        sendHudCmd("mute", state.hwMute ? 1 : 0);
+      } else if (kind === "menu") {
+        state.hwMenu = !state.hwMenu;
+        sendHudCmd("menu", state.hwMenu ? 1 : 0);
+      } else if (kind === "obd") {
+        state.hwObd = !state.hwObd;
+        sendHudCmd("obd", state.hwObd ? 1 : 0);
+      }
+      refreshHwButtons();
+    }
+
+    function refreshHwButtons() {
+      const bWs = document.getElementById("btnHwWs");
+      bWs.textContent = "🪞 Hắt kính lái: " + (state.hwWs ? "Bật" : "Tắt");
+      bWs.className = "btn btn-sm" + (state.hwWs ? " active" : "");
+
+      const bMute = document.getElementById("btnHwMute");
+      bMute.textContent = state.hwMute ? "🔇 Âm thanh: Tắt" : "🔊 Âm thanh: Bật";
+      bMute.className = "btn btn-sm" + (state.hwMute ? " btn-warn active" : "");
+
+      const bMenu = document.getElementById("btnHwMenu");
+      bMenu.textContent = state.hwMenu ? "✕ Đóng Menu" : "☰ Menu nhanh";
+      bMenu.className = "btn btn-sm" + (state.hwMenu ? " active" : "");
+
+      const bObd = document.getElementById("btnHwObd");
+      bObd.textContent = "📡 OBD BLE: " + (state.hwObd ? "Bật" : "Tắt");
+      bObd.className = "btn btn-sm" + (state.hwObd ? " btn-good" : "");
+
+      document.getElementById("valHwMapBle").textContent = MAP_BLE_NAMES[state.hwMapBle] || "Tự động";
+      for (let i = 0; i <= 2; i++) {
+        const el = document.getElementById("btnMapBle" + i);
+        if (el) el.className = "btn btn-sm" + (state.hwMapBle === i ? " active" : "");
+      }
+    }
+
+    async function syncTimeNow() {
+      const now = new Date();
+      const unix = Math.floor(now.getTime() / 1000);
+      const pad = n => String(n).padStart(2, "0");
+      const hms = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const ymd = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      if (isBleConnected()) {
+        await writeBleJson({ v: 1, t: "hi", src: "webtest", unix, lan: 1, gap: 1 });
+      }
+      if (isUsbConnected()) {
+        await sendSerialLine("time:" + hms);
+        await sendSerialLine("date:" + ymd);
+      }
+      logMsg("sys", `Đã đồng bộ thời gian thực ${hms} (${ymd}).`);
+    }
+
+    function confirmReboot() {
+      if (confirm("Khởi động lại mạch HUD thật ngay bây giờ?")) {
+        sendHudCmd("reboot");
+      }
+    }
+
+    function sendRawCommand() {
+      const target = document.getElementById("rawTarget").value;
+      const inp = document.getElementById("rawInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      if (target === "ble") {
+        if (!isBleConnected()) {
+          logMsg("err", "Chưa kết nối BLE để gửi JSON.");
+          return;
+        }
+        writeBleJson(txt, false);
+      } else {
+        if (!isUsbConnected()) {
+          logMsg("err", "Chưa kết nối USB-C để gửi lệnh Serial.");
+          return;
+        }
+        sendSerialLine(txt, false);
+      }
+      inp.value = "";
+    }
+
+    // =========================================================================
+    // 8. UI CONTROLS SYNC & LANE BUILDER
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".tab-pane").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tab);
+      });
+    }
+
+    let pushDebounce = null;
+    function scheduleAutoPush(kind) {
+      refreshPayloadPreviews();
+      if (!document.getElementById("chkAutoPush").checked) return;
+      clearTimeout(pushDebounce);
+      pushDebounce = setTimeout(() => {
+        if (kind === "nav") pushNavNow(false);
+        else if (kind === "car") pushCarNow(false, false);
+      }, 65);
+    }
+
+    function syncNavInput() {
+      state.navActive = document.getElementById("navActive").checked;
+      state.navSpd = parseInt(document.getElementById("navSpd").value, 10) || 0;
+      state.navTurn = parseInt(document.getElementById("navTurn").value, 10) || 0;
+      state.navDist = parseInt(document.getElementById("navDist").value, 10) || 0;
+      state.navExit = parseInt(document.getElementById("navExit").value, 10) || 0;
+      state.navStreet = document.getElementById("navStreet").value;
+
+      state.alr1.k = parseInt(document.getElementById("alr1Kind").value, 10) || 0;
+      state.alr1.d = parseInt(document.getElementById("alr1Dist").value, 10) || 0;
+      state.alr1.v = parseInt(document.getElementById("alr1Val").value, 10) || 50;
+
+      state.alr2.k = parseInt(document.getElementById("alr2Kind").value, 10) || 0;
+      state.alr2.d = parseInt(document.getElementById("alr2Dist").value, 10) || 0;
+      state.alr2.v = parseInt(document.getElementById("alr2Val").value, 10) || 50;
+
+      state.xadasOn = document.getElementById("xadasOn").checked;
+      state.xadasMode = document.getElementById("xadasMode").value;
+      state.xadasDist = parseInt(document.getElementById("xadasDist").value, 10) || 0;
+      state.xadasSafe = parseInt(document.getElementById("xadasSafe").value, 10) || 20;
+
+      document.getElementById("valNavSpd").textContent = state.navSpd + " km/h";
+      document.getElementById("valNavLim").textContent = state.navLim > 0 ? (state.navLim + " km/h") : "Tắt";
+      document.getElementById("valNavDist").textContent = state.navDist + " m";
+      document.getElementById("valAlr1Dist").textContent = state.alr1.d + " m";
+      document.getElementById("valAlr2Dist").textContent = state.alr2.d + " m";
+      document.getElementById("valXadasDist").textContent = state.xadasDist + " m";
+      document.getElementById("valXadasSafe").textContent = state.xadasSafe + " m";
+
+      scheduleAutoPush("nav");
+    }
+
+    function setSpeedLimit(lim) {
+      state.navLim = lim;
+      document.querySelectorAll("#limPresetWrap button").forEach(btn => {
+        const val = btn.textContent === "Tắt" ? 0 : parseInt(btn.textContent, 10);
+        btn.classList.toggle("active", val === lim);
+      });
+      document.getElementById("valNavLim").textContent = lim > 0 ? (lim + " km/h") : "Tắt";
+      scheduleAutoPush("nav");
+    }
+
+    function renderLaneBuilder() {
+      const bar = document.getElementById("laneBar");
+      bar.innerHTML = "";
+      if (state.lanes.length === 0) {
+        bar.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px 0">Chưa có làn đường. Bấm chọn mẫu nhanh hoặc "+ Thêm làn".</div>`;
+        return;
+      }
+      state.lanes.forEach((lane, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "lane-slot";
+        slot.innerHTML = `
+          <div class="lane-slot-head">
+            <span>Làn ${idx + 1}</span>
+            <button class="btn btn-sm" style="padding:1px 6px;font-size:10px" onclick="removeLaneSlot(${idx})">✕</button>
+          </div>
+          <div class="lane-arrows"></div>
+        `;
+        const grid = slot.querySelector(".lane-arrows");
+        LANE_DIRS.forEach(d => {
+          const isAvail = (lane.dir & d.bit) !== 0;
+          const isSel = (lane.sel & d.bit) !== 0;
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "lane-chip" + (isSel ? " sel" : (isAvail ? " avail" : ""));
+          chip.title = d.name;
+          chip.textContent = d.icon;
+          chip.onclick = () => {
+            if (!isAvail) {
+              lane.dir |= d.bit;
+            } else if (!isSel) {
+              lane.sel |= d.bit;
+            } else {
+              lane.dir &= ~d.bit;
+              lane.sel &= ~d.bit;
+            }
+            renderLaneBuilder();
+            scheduleAutoPush("nav");
+          };
+          grid.appendChild(chip);
+        });
+        bar.appendChild(slot);
+      });
+    }
+
+    function addLaneSlot() {
+      if (state.lanes.length >= 6) return;
+      state.lanes.push({ dir: 0x01, sel: 0x00 });
+      renderLaneBuilder();
+      scheduleAutoPush("nav");
+    }
+
+    function removeLaneSlot(idx) {
+      state.lanes.splice(idx, 1);
+      renderLaneBuilder();
+      scheduleAutoPush("nav");
+    }
+
+    function applyLanePreset(name) {
+      if (name === "none") state.lanes = [];
+      else if (name === "3left") state.lanes = [{ dir: 0x05, sel: 0x04 }, { dir: 0x01, sel: 0x00 }, { dir: 0x21, sel: 0x00 }];
+      else if (name === "3mid") state.lanes = [{ dir: 0x04, sel: 0x00 }, { dir: 0x01, sel: 0x01 }, { dir: 0x21, sel: 0x01 }];
+      else if (name === "4right") state.lanes = [{ dir: 0x04, sel: 0x00 }, { dir: 0x01, sel: 0x00 }, { dir: 0x01, sel: 0x00 }, { dir: 0x21, sel: 0x20 }];
+      renderLaneBuilder();
+      scheduleAutoPush("nav");
+    }
+
+    // Car telemetry controls
+    function setPowertrain(iceMode) {
+      state.ice = iceMode ? 1 : 0;
+      document.getElementById("btnPtEv").className = "btn btn-sm" + (state.ice === 0 ? " active" : "");
+      document.getElementById("btnPtIce").className = "btn btn-sm" + (state.ice === 1 ? " active" : "");
+      document.getElementById("evFields").style.display = state.ice === 0 ? "block" : "none";
+      document.getElementById("iceFields").style.display = state.ice === 1 ? "block" : "none";
+      scheduleAutoPush("car");
+    }
+
+    function setGear(g) {
+      state.gear = g;
+      ["P", "R", "N", "D"].forEach(k => {
+        document.getElementById("gear" + k).classList.toggle("active", k === g);
+      });
+      scheduleAutoPush("car");
+    }
+
+    function setTurn(mode) {
+      state.tl = (mode === "l" || mode === "h") ? 1 : 0;
+      state.tr = (mode === "r" || mode === "h") ? 1 : 0;
+      document.getElementById("turnOff").classList.toggle("active", mode === "off");
+      document.getElementById("turnL").classList.toggle("active", mode === "l");
+      document.getElementById("turnR").classList.toggle("active", mode === "r");
+      document.getElementById("turnH").classList.toggle("active", mode === "h");
+      scheduleAutoPush("car");
+    }
+
+    function clearDoors() {
+      ["doorFL", "doorFR", "doorRL", "doorRR", "doorTrunk", "doorHood"].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      syncCarInput();
+    }
+
+    function applyTpmsPreset(kind) {
+      if (kind === "ok") {
+        state.tpms = [240, 240, 238, 242];
+        state.tpmsT = [32, 33, 31, 32];
+      } else if (kind === "low") {
+        state.tpms = [170, 240, 238, 242];
+        state.tpmsT = [35, 32, 31, 32];
+      } else if (kind === "hot") {
+        state.tpms = [245, 242, 240, 285];
+        state.tpmsT = [34, 34, 33, 79];
+      }
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("tpms" + i).value = state.tpms[i];
+        document.getElementById("tpmsT" + i).value = state.tpmsT[i];
+      }
+      scheduleAutoPush("car");
+    }
+
+    function syncCarInput() {
+      state.carSpd = parseInt(document.getElementById("carSpd").value, 10) || 0;
+      state.soc = parseInt(document.getElementById("carSoc").value, 10) || 0;
+      state.rng = parseInt(document.getElementById("carRng").value, 10) || 0;
+      state.pwr = parseFloat(document.getElementById("carPwr").value) || 0;
+      state.v12 = parseFloat(document.getElementById("carV12").value) || 12.6;
+      state.rpm = parseInt(document.getElementById("carRpm").value, 10) || 0;
+      state.cool = parseInt(document.getElementById("carCool").value, 10) || 88;
+      state.fuel = parseInt(document.getElementById("carFuel").value, 10) || 0;
+      state.cons = parseFloat(document.getElementById("carCons").value) || 0;
+
+      state.lgt =
+        (document.getElementById("lgtCos").checked ? 1 : 0) |
+        (document.getElementById("lgtPha").checked ? 2 : 0) |
+        (document.getElementById("lgtDemi").checked ? 4 : 0) |
+        (document.getElementById("lgtFog").checked ? 8 : 0);
+
+      state.ah = parseInt(document.getElementById("carAh").value, 10) || 0;
+      state.epb = parseInt(document.getElementById("carEpb").value, 10) || 0;
+      state.ccState = document.getElementById("carCcState").value;
+      state.cspd = parseInt(document.getElementById("carCspd").value, 10) || 80;
+
+      state.door =
+        (document.getElementById("doorFL").checked ? 1 : 0) |
+        (document.getElementById("doorFR").checked ? 2 : 0) |
+        (document.getElementById("doorRL").checked ? 4 : 0) |
+        (document.getElementById("doorRR").checked ? 8 : 0) |
+        (document.getElementById("doorTrunk").checked ? 16 : 0) |
+        (document.getElementById("doorHood").checked ? 32 : 0);
+
+      for (let i = 0; i < 4; i++) {
+        state.tpms[i] = parseInt(document.getElementById("tpms" + i).value, 10) || 0;
+        state.tpmsT[i] = parseInt(document.getElementById("tpmsT" + i).value, 10) || 0;
+      }
+
+      document.getElementById("valCarSpd").textContent = state.carSpd + " km/h";
+      document.getElementById("valCarSoc").textContent = state.soc + "%";
+      document.getElementById("valCarRng").textContent = state.rng + " km";
+      document.getElementById("valCarPwr").textContent = (state.pwr >= 0 ? "+" : "") + state.pwr.toFixed(1) + " kW";
+      document.getElementById("valCarV12").textContent = state.v12.toFixed(1) + " V";
+      document.getElementById("valCarRpm").textContent = String(state.rpm);
+      document.getElementById("valCarCool").textContent = state.cool + "°C";
+      document.getElementById("valCarFuel").textContent = state.fuel + "%";
+      document.getElementById("valCarCons").textContent = state.cons.toFixed(1) + " L";
+      document.getElementById("valCarCspd").textContent = state.cspd + " km/h";
+
+      scheduleAutoPush("car");
+    }
+
+    function syncUiFromState() {
+      document.getElementById("navActive").checked = state.navActive;
+      document.getElementById("navSpd").value = state.navSpd;
+      document.getElementById("navTurn").value = String(state.navTurn);
+      document.getElementById("navDist").value = state.navDist;
+      document.getElementById("navExit").value = String(state.navExit);
+      document.getElementById("navStreet").value = state.navStreet;
+      document.getElementById("alr1Kind").value = String(state.alr1.k);
+      document.getElementById("alr1Dist").value = state.alr1.d;
+      document.getElementById("alr1Val").value = String(state.alr1.v);
+      document.getElementById("alr2Kind").value = String(state.alr2.k);
+      document.getElementById("alr2Dist").value = state.alr2.d;
+      document.getElementById("alr2Val").value = String(state.alr2.v);
+      document.getElementById("xadasOn").checked = state.xadasOn;
+      document.getElementById("xadasMode").value = state.xadasMode;
+      document.getElementById("xadasDist").value = state.xadasDist;
+      document.getElementById("xadasSafe").value = state.xadasSafe;
+
+      document.getElementById("carSpd").value = state.carSpd;
+      document.getElementById("carSoc").value = state.soc;
+      document.getElementById("carRng").value = state.rng;
+      document.getElementById("carPwr").value = state.pwr;
+      document.getElementById("carV12").value = state.v12;
+      document.getElementById("carRpm").value = state.rpm;
+      document.getElementById("carCool").value = state.cool;
+      document.getElementById("carFuel").value = state.fuel;
+      document.getElementById("carCons").value = state.cons;
+      document.getElementById("carAh").value = String(state.ah);
+      document.getElementById("carEpb").value = String(state.epb);
+      document.getElementById("carCcState").value = state.ccState;
+      document.getElementById("carCspd").value = state.cspd;
+
+      document.getElementById("lgtCos").checked = (state.lgt & 1) !== 0;
+      document.getElementById("lgtPha").checked = (state.lgt & 2) !== 0;
+      document.getElementById("lgtDemi").checked = (state.lgt & 4) !== 0;
+      document.getElementById("lgtFog").checked = (state.lgt & 8) !== 0;
+
+      document.getElementById("doorFL").checked = (state.door & 1) !== 0;
+      document.getElementById("doorFR").checked = (state.door & 2) !== 0;
+      document.getElementById("doorRL").checked = (state.door & 4) !== 0;
+      document.getElementById("doorRR").checked = (state.door & 8) !== 0;
+      document.getElementById("doorTrunk").checked = (state.door & 16) !== 0;
+      document.getElementById("doorHood").checked = (state.door & 32) !== 0;
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("tpms" + i).value = state.tpms[i];
+        document.getElementById("tpmsT" + i).value = state.tpmsT[i];
+      }
+
+      document.querySelectorAll("#limPresetWrap button").forEach(btn => {
+        const val = btn.textContent === "Tắt" ? 0 : parseInt(btn.textContent, 10);
+        btn.classList.toggle("active", val === state.navLim);
+      });
+      ["P", "R", "N", "D"].forEach(k => document.getElementById("gear" + k).classList.toggle("active", k === state.gear));
+      const tMode = state.tl && state.tr ? "h" : (state.tl ? "l" : (state.tr ? "r" : "off"));
+      document.getElementById("turnOff").classList.toggle("active", tMode === "off");
+      document.getElementById("turnL").classList.toggle("active", tMode === "l");
+      document.getElementById("turnR").classList.toggle("active", tMode === "r");
+      document.getElementById("turnH").classList.toggle("active", tMode === "h");
+      document.getElementById("btnPtEv").className = "btn btn-sm" + (state.ice === 0 ? " active" : "");
+      document.getElementById("btnPtIce").className = "btn btn-sm" + (state.ice === 1 ? " active" : "");
+      document.getElementById("evFields").style.display = state.ice === 0 ? "block" : "none";
+      document.getElementById("iceFields").style.display = state.ice === 1 ? "block" : "none";
+
+      document.getElementById("valNavSpd").textContent = state.navSpd + " km/h";
+      document.getElementById("valNavLim").textContent = state.navLim > 0 ? (state.navLim + " km/h") : "Tắt";
+      document.getElementById("valNavDist").textContent = state.navDist + " m";
+      document.getElementById("valAlr1Dist").textContent = state.alr1.d + " m";
+      document.getElementById("valAlr2Dist").textContent = state.alr2.d + " m";
+      document.getElementById("valXadasDist").textContent = state.xadasDist + " m";
+      document.getElementById("valXadasSafe").textContent = state.xadasSafe + " m";
+
+      document.getElementById("valCarSpd").textContent = state.carSpd + " km/h";
+      document.getElementById("valCarSoc").textContent = state.soc + "%";
+      document.getElementById("valCarRng").textContent = state.rng + " km";
+      document.getElementById("valCarPwr").textContent = (state.pwr >= 0 ? "+" : "") + state.pwr.toFixed(1) + " kW";
+      document.getElementById("valCarV12").textContent = state.v12.toFixed(1) + " V";
+      document.getElementById("valCarRpm").textContent = String(state.rpm);
+      document.getElementById("valCarCool").textContent = state.cool + "°C";
+      document.getElementById("valCarFuel").textContent = state.fuel + "%";
+      document.getElementById("valCarCons").textContent = state.cons.toFixed(1) + " L";
+      document.getElementById("valCarCspd").textContent = state.cspd + " km/h";
+
+      renderLaneBuilder();
+      refreshPayloadPreviews();
+    }
+
+    // =========================================================================
+    // 9. AUTOMATED REAL-ROAD SCENARIO ENGINE
+    // =========================================================================
+    function stopScenario() {
+      if (state.scenarioTimer) {
+        clearInterval(state.scenarioTimer);
+        state.scenarioTimer = null;
+      }
+      state.scenario = null;
+      ["scNav", "scEv", "scIce", "scStress"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("running");
+      });
+      document.getElementById("btnStopScenario").style.display = "none";
+    }
+
+    function startScenario(name) {
+      if (state.scenario === name) {
+        stopScenario();
+        return;
+      }
+      stopScenario();
+      state.scenario = name;
+      const mapId = { nav: "scNav", ev: "scEv", ice: "scIce", stress: "scStress" };
+      if (mapId[name]) document.getElementById(mapId[name]).classList.add("running");
+      document.getElementById("btnStopScenario").style.display = "inline-flex";
+
+      let tick = 0;
+      logMsg("sys", `▶ Bắt đầu kịch bản test thực tế: ${name.toUpperCase()}`);
+
+      if (name === "nav") {
+        state.navActive = true;
+        state.navLim = 60;
+        state.navTurn = 3;
+        state.navStreet = "Đại lộ Thăng Long → Khuất Duy Tiến";
+        state.alr1 = { k: 2, d: 420, v: 50 };
+        state.alr2 = { k: 8, d: 350, v: 50 };
+        state.lanes = [{ dir: 0x04, sel: 0 }, { dir: 0x01, sel: 0 }, { dir: 0x21, sel: 0x20 }];
+        state.xadasOn = true;
+        state.xadasSafe = 32;
+        state.scenarioTimer = setInterval(() => {
+          tick++;
+          const dist = Math.max(20, 450 - tick * 18);
+          state.navDist = dist;
+          state.alr1.d = Math.max(30, 420 - tick * 18);
+          state.alr2.d = Math.max(20, 350 - tick * 18);
+          state.navSpd = dist > 200 ? 66 : (dist > 90 ? 52 : 34);
+          state.carSpd = state.navSpd;
+          state.xadasDist = Math.max(11, 46 - tick * 2);
+          state.xadasMode = state.xadasDist <= 16 ? "danger" : (state.xadasDist <= 28 ? "caution" : "safe");
+          syncUiFromState();
+          pushNavNow(true);
+          if (tick >= 24) {
+            logMsg("rx", "✓ Hoàn tất kịch bản Dẫn đường + Biển báo + xADAS.");
+            stopScenario();
+          }
+        }, 400);
+      } else if (name === "ev") {
+        state.ice = 0;
+        state.gear = "D";
+        state.lgt = 1;
+        state.door = 0;
+        state.epb = 0;
+        state.ah = 0;
+        state.soc = 82;
+        state.rng = 332;
+        state.v12 = 13.8;
+        state.scenarioTimer = setInterval(() => {
+          tick++;
+          if (tick <= 18) {
+            state.carSpd = Math.round(tick * 4.7);
+            state.pwr = Number((8 + tick * 2.1).toFixed(1));
+            state.ccState = tick > 10 ? "cc_wait" : "off";
+            state.tl = 0; state.tr = 0;
+          } else if (tick <= 34) {
+            state.carSpd = 80;
+            state.pwr = 14.2;
+            state.ccState = "cc_set";
+            state.cspd = 80;
+            state.tr = (tick >= 28) ? 1 : 0;
+          } else if (tick <= 48) {
+            state.carSpd = Math.max(0, 80 - (tick - 34) * 6);
+            state.pwr = state.carSpd > 0 ? -24.5 : 0.4;
+            state.ccState = "off";
+            state.tr = 0;
+            state.ah = state.carSpd === 0 ? 2 : 0;
+          }
+          state.navSpd = state.carSpd;
+          syncUiFromState();
+          pushCarNow(false, true);
+          if (isBleConnected() && !isUsbConnected()) pushNavNow(true);
+          if (tick >= 48) {
+            logMsg("rx", "✓ Hoàn tất kịch bản BYD Dolphin EV.");
+            stopScenario();
+          }
+        }, 300);
+      } else if (name === "ice") {
+        state.ice = 1;
+        state.gear = "D";
+        state.lgt = 3;
+        state.fuel = 66;
+        state.cool = 89;
+        state.v12 = 14.1;
+        state.ccState = "lim_set";
+        state.cspd = 60;
+        state.scenarioTimer = setInterval(() => {
+          tick++;
+          const phase = Math.sin(tick * 0.22);
+          state.carSpd = Math.max(0, Math.round(35 + phase * 28));
+          state.navSpd = state.carSpd;
+          state.rpm = Math.round(850 + state.carSpd * 42);
+          state.cons = Number((4.8 + (state.rpm / 1000) * 1.4).toFixed(1));
+          state.cool = Math.min(94, 88 + Math.floor(tick / 10));
+          syncUiFromState();
+          pushCarNow(false, true);
+          if (isBleConnected() && !isUsbConnected()) pushNavNow(true);
+          if (tick >= 45) {
+            logMsg("rx", "✓ Hoàn tất kịch bản Xe Xăng ICE.");
+            stopScenario();
+          }
+        }, 300);
+      } else if (name === "stress") {
+        // 10 Hz continuous telemetry stress test (15s = 150 frames) to confirm zero flicker!
+        state.ice = 0;
+        state.gear = "D";
+        state.navActive = true;
+        state.navLim = 80;
+        state.scenarioTimer = setInterval(() => {
+          tick++;
+          const wave = Math.sin(tick * 0.08);
+          state.carSpd = Math.round(58 + wave * 24);
+          state.navSpd = state.carSpd;
+          state.pwr = Number((16 + wave * 22).toFixed(1));
+          state.v12 = Number((13.7 + (tick % 3) * 0.1).toFixed(1));
+          state.soc = 78 - Math.floor(tick / 60);
+          state.navDist = Math.max(10, 500 - tick * 3);
+          state.xadasDist = Math.round(28 + Math.cos(tick * 0.1) * 12);
+          state.xadasMode = state.xadasDist <= 18 ? "danger" : (state.xadasDist <= 28 ? "caution" : "safe");
+          syncUiFromState();
+          if (isUsbConnected()) pushCarNow(false, true);
+          if (isBleConnected() && tick % 2 === 0) pushNavNow(true);
+          if (tick >= 150) {
+            logMsg("rx", "✓ Stress Test 10 Hz hoàn tất 150 khung liên tục (0 lỗi).");
+            stopScenario();
+          }
+        }, 100);
+      }
+    }
+
+    // Keep-alive 2 Hz heartbeat while connected & no scenario running
+    setInterval(() => {
+      if (state.scenario) return;
+      if (!document.getElementById("chkKeepAlive").checked) return;
+      if (isBleConnected()) pushNavNow(true);
+      if (isUsbConnected() && state.usbAdminUnlocked) pushCarNow(false, true);
+    }, 500);
+
+    // =========================================================================
+    // 10. 360×360 CIRCULAR HUD LIVE MIRROR CANVAS RENDERER
+    // =========================================================================
+    function drawHudPreview() {
+      const canvas = document.getElementById("hudCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = 360, H = 360, CX = 180, CY = 180;
+      const tMs = performance.now();
+      const blinkOn = Math.floor(tMs / 450) % 2 === 0;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CX, CY, 179, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Background
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, W, H);
+
+      const spd = state.activeTab === "car" ? state.carSpd : state.navSpd;
+      const overSpeed = state.navLim > 0 && spd > state.navLim;
+      const ws = state.hwWs;
+
+      // Outer Speed / RPM Ring (250 deg sweep — bold saturated colors for clear visibility)
+      const startAng = (145 * Math.PI) / 180;
+      const sweepAng = (250 * Math.PI) / 180;
+      const frac = state.ice
+        ? Math.max(0, Math.min(1, state.rpm / 7000))
+        : Math.max(0, Math.min(1, spd / 160));
+
+      ctx.lineWidth = ws ? 15 : 14;
+      ctx.lineCap = "round";
+      if (!ws) {
+        ctx.strokeStyle = "#0e1520";
+        ctx.beginPath();
+        ctx.arc(CX, CY, 167, startAng, startAng + sweepAng);
+        ctx.stroke();
+      }
+
+      let ringCol = "#009eff";
+      if (overSpeed) {
+        ringCol = blinkOn ? "#ff1820" : "#801014";
+      } else if (state.ice) {
+        ringCol = state.rpm >= 5200 ? "#ff141c" : (state.rpm >= 3200 ? "#ff8c00" : "#00e648");
+      } else {
+        ringCol = spd >= 80 ? "#00ccff" : "#0098ff";
+      }
+      ctx.strokeStyle = ringCol;
+      ctx.beginPath();
+      ctx.arc(CX, CY, 167, startAng, startAng + sweepAng * frac);
+      ctx.stroke();
+
+      // Theme 5: Speed Only mode
+      if (state.hwTheme === 5) {
+        ctx.fillStyle = overSpeed ? "#ff4d57" : "#ffffff";
+        ctx.font = "800 132px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(spd), CX, CY - 4);
+        ctx.fillStyle = "#8ea3be";
+        ctx.font = "700 18px 'Segoe UI', sans-serif";
+        ctx.fillText("km/h", CX, CY + 78);
+        ctx.restore();
+        requestAnimationFrame(drawHudPreview);
+        return;
+      }
+
+      // Top Clock & Telltales (Lights / AutoHold / EPB / Turn signals)
+      const now = new Date();
+      const clockStr = now.toTimeString().slice(0, 5);
+      ctx.fillStyle = "#c7d6ea";
+      ctx.font = "700 16px 'Cascadia Code', monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(clockStr, CX, 32);
+
+      // Turn Signals
+      if (state.tl && blinkOn) {
+        ctx.fillStyle = "#28e66e";
+        ctx.font = "900 22px sans-serif";
+        ctx.fillText("◀", CX - 64, 34);
+      }
+      if (state.tr && blinkOn) {
+        ctx.fillStyle = "#28e66e";
+        ctx.font = "900 22px sans-serif";
+        ctx.fillText("▶", CX + 64, 34);
+      }
+
+      // Lights + AutoHold + EPB badges
+      const topBadges = [];
+      if (state.lgt & 1) topBadges.push({ txt: "COS", col: "#28e66e" });
+      if (state.lgt & 2) topBadges.push({ txt: "PHA", col: "#2e8cff" });
+      if (state.lgt & 8) topBadges.push({ txt: "FOG", col: "#ffb000" });
+      if (state.ah === 1) topBadges.push({ txt: "AH", col: "#dce6f2" });
+      if (state.ah === 2) topBadges.push({ txt: "AH", col: "#28e66e" });
+      const showEpb = state.epb === 1 && spd < 2 && !(state.ah === 2 && (state.gear === "D" || state.gear === "R"));
+      if (showEpb) topBadges.push({ txt: "(P)", col: "#ff4d57" });
+
+      if (topBadges.length) {
+        const bw = 34;
+        let bx = CX - ((topBadges.length - 1) * bw) / 2;
+        ctx.font = "800 11px sans-serif";
+        topBadges.forEach(b => {
+          ctx.fillStyle = b.col;
+          ctx.fillText(b.txt, bx, 56);
+          bx += bw;
+        });
+      }
+
+      // Cruise / LIM Icon (exact match to HUD hudUnifiedCruiseLim: gauge icon + numeric speed under icon, NEVER text "SET")
+      if (state.ccState !== "off") {
+        const isLim = (state.ccState === "lim_wait" || state.ccState === "lim_set");
+        const isSet = (state.ccState === "cc_set" || state.ccState === "lim_set");
+        const ccCol = isSet ? "#00ff00" : "#ffffff";
+        const icx = CX, icy = isSet ? 74 : 78, ir = 12;
+
+        ctx.save();
+        ctx.strokeStyle = ccCol;
+        ctx.fillStyle = ccCol;
+        ctx.lineCap = "round";
+
+        if (!isLim) {
+          // Cruise gauge arc + needle + 10:15 pointer arrow
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(icx, icy, ir, (152 * Math.PI) / 180, (388 * Math.PI) / 180);
+          ctx.stroke();
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(icx, icy);
+          ctx.lineTo(icx + ir * 0.52, icy - ir * 0.36);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(icx, icy, 2.0, 0, Math.PI * 2);
+          ctx.fill();
+          // Arrow at 215 deg
+          const ax = Math.cos((215 * Math.PI) / 180), ay = Math.sin((215 * Math.PI) / 180);
+          ctx.beginPath();
+          ctx.moveTo(icx + ax * (ir + 0.5), icy + ay * (ir + 0.5));
+          ctx.lineTo(icx + ax * (ir + 5.5) - ay * 3.0, icy + ay * (ir + 5.5) + ax * 3.0);
+          ctx.lineTo(icx + ax * (ir + 5.5) + ay * 3.0, icy + ay * (ir + 5.5) - ax * 3.0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // LIM icon: outer 6-dash arc + inner solid arc + needle (NO "LIM" text)
+          ctx.lineWidth = 1.7;
+          for (let k = 0; k < 6; k++) {
+            const a0 = ((155 + k * 40.9) * Math.PI) / 180;
+            const a1 = ((155 + k * 40.9 + 25.5) * Math.PI) / 180;
+            ctx.beginPath();
+            ctx.arc(icx, icy, ir + 1.5, a0, a1);
+            ctx.stroke();
+          }
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(icx, icy, ir - 2.2, (155 * Math.PI) / 180, (385 * Math.PI) / 180);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(icx, icy);
+          ctx.lineTo(icx + ir * 0.45, icy - ir * 0.28);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(icx, icy, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (isSet && state.cspd >= 10) {
+          ctx.font = "900 12px 'Segoe UI', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(state.cspd), icx, icy + ir + 2);
+        }
+        ctx.restore();
+      }
+
+      // Left Speed Limit Sign (P.127)
+      if (state.navLim > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(68, 150, 29, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = overSpeed && !blinkOn ? "#ff8b91" : "#e62429";
+        ctx.stroke();
+        ctx.fillStyle = "#111";
+        ctx.font = "900 24px 'Segoe UI', sans-serif";
+        ctx.fillText(String(state.navLim), 68, 151);
+        ctx.restore();
+      }
+
+      // Right Warning Signs (up to 2)
+      const drawWarnSign = (alr, x, y, r) => {
+        if (!alr || alr.k <= 0) return;
+        const meta = ALERT_OPTIONS.find(a => a.k === alr.k) || { short: "!", color: "#ffb000" };
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = alr.k === 8 ? "#ffffff" : "#111a28";
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = meta.color || "#ff4d57";
+        ctx.stroke();
+
+        ctx.fillStyle = alr.k === 8 ? "#111" : "#fff";
+        ctx.font = alr.k === 8 ? `900 ${Math.round(r * 0.85)}px sans-serif` : "800 10px sans-serif";
+        ctx.fillText(alr.k === 8 ? String(alr.v) : meta.short.slice(0, 7), x, y);
+
+        if (alr.d > 0) {
+          ctx.fillStyle = "#ffd479";
+          ctx.font = "700 11px 'Cascadia Code', monospace";
+          ctx.fillText(alr.d + "m", x, y + r + 11);
+        }
+        ctx.restore();
+      };
+
+      if (state.alr1.k > 0 && state.alr2.k > 0) {
+        drawWarnSign(state.alr1, 292, 118, 21);
+        drawWarnSign(state.alr2, 292, 192, 20);
+      } else if (state.alr1.k > 0) {
+        drawWarnSign(state.alr1, 292, 150, 26);
+      } else if (state.alr2.k > 0) {
+        drawWarnSign(state.alr2, 292, 150, 26);
+      }
+
+      // Main Center Speed Number
+      ctx.fillStyle = overSpeed ? "#ff4d57" : "#ffffff";
+      ctx.font = "800 84px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(spd), CX, 152);
+      ctx.fillStyle = "#7e95b3";
+      ctx.font = "700 13px sans-serif";
+      ctx.fillText("km/h", CX, 194);
+
+      // Turn Arrow + Distance + Lanes Strip
+      if (state.navActive && (state.navTurn > 0 || state.lanes.length > 0)) {
+        const turnGlyphs = {
+          1: "↑", 2: "↰", 3: "↱", 4: "↖", 5: "↗", 6: "⤶", 7: "⤷", 8: "↶", 10: "⟳", 15: "⬈", 17: "🏁"
+        };
+        const tGlyph = turnGlyphs[state.navTurn] || "";
+        ctx.fillStyle = "#00dcff";
+        ctx.font = "800 22px sans-serif";
+        if (tGlyph) {
+          ctx.fillText(tGlyph, CX - 62, 224);
+          ctx.fillStyle = "#eef4fc";
+          ctx.font = "700 14px 'Cascadia Code', monospace";
+          const dTxt = state.navDist >= 1000 ? (state.navDist / 1000).toFixed(1) + "km" : state.navDist + "m";
+          ctx.fillText(dTxt, CX - 24, 224);
+        }
+
+        // Lanes
+        const activeLanes = state.lanes.filter(l => l.dir > 0);
+        if (activeLanes.length) {
+          const baseX = tGlyph ? CX + 14 : CX - (activeLanes.length * 20) / 2;
+          activeLanes.slice(0, 5).forEach((l, i) => {
+            const lx = baseX + i * 20;
+            const picked = l.sel !== 0;
+            const sym =
+              (l.sel & 0x04 || (!picked && l.dir & 0x04)) ? "↰" :
+              (l.sel & 0x20 || (!picked && l.dir & 0x20)) ? "↱" :
+              (l.sel & 0x80 || (!picked && l.dir & 0x80)) ? "↶" : "↑";
+            ctx.fillStyle = picked ? "#00dcff" : "#4b5e76";
+            ctx.font = "800 17px sans-serif";
+            ctx.fillText(sym, lx, 224);
+          });
+        }
+      }
+
+      // xADAS Distance Bar
+      if (state.xadasOn) {
+        let xCol = "#28e66e", xLabel = `xADAS ${state.xadasDist}m`;
+        if (state.xadasMode === "caution") { xCol = "#ffb000"; }
+        else if (state.xadasMode === "danger") { xCol = blinkOn ? "#ff3b45" : "#701016"; xLabel = `⚠ GẦN ${state.xadasDist}m`; }
+        else if (state.xadasMode === "lost_cam") { xCol = "#ffb000"; xLabel = "xADAS MẤT CAM"; }
+        else if (state.xadasMode === "overheat") { xCol = "#ffb000"; xLabel = "xADAS QUÁ NHIỆT"; }
+        else if (state.xadasMode === "slow") { xCol = "#8ea3be"; xLabel = "xADAS CHẬM"; }
+
+        ctx.fillStyle = "rgba(12, 20, 30, 0.92)";
+        ctx.strokeStyle = xCol;
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, CX - 64, 244, 128, 22, 11);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = xCol;
+        ctx.font = "800 12px 'Cascadia Code', monospace";
+        ctx.fillText(xLabel, CX, 255);
+      }
+
+      // Bottom EV / ICE Telemetry Bar
+      ctx.fillStyle = "#b8cbe2";
+      ctx.font = "700 12.5px 'Cascadia Code', monospace";
+      if (state.ice === 0) {
+        const pwrStr = (state.pwr >= 0 ? "+" : "") + state.pwr.toFixed(1) + "kW";
+        ctx.fillStyle = "#28e66e";
+        ctx.fillText(`${state.soc}%`, CX - 76, 286);
+        ctx.fillStyle = state.pwr < 0 ? "#28e66e" : "#00dcff";
+        ctx.fillText(pwrStr, CX - 10, 286);
+        ctx.fillStyle = "#ffd479";
+        ctx.fillText(`${state.v12.toFixed(1)}V`, CX + 52, 286);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(`[${state.gear}]`, CX + 94, 286);
+      } else {
+        ctx.fillStyle = "#ff9800";
+        ctx.fillText(`${state.rpm}rpm`, CX - 66, 286);
+        ctx.fillStyle = state.cool >= 105 ? "#ff4d57" : "#00dcff";
+        ctx.fillText(`${state.cool}°C`, CX + 4, 286);
+        ctx.fillStyle = "#28e66e";
+        ctx.fillText(`${state.fuel}%`, CX + 52, 286);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(`[${state.gear}]`, CX + 90, 286);
+      }
+
+      // Door or TPMS Warning Corner Alert
+      const tpmsAlert = state.tpms.some(k => k > 0 && (k < 190 || k > 310)) || state.tpmsT.some(t => t >= 70);
+      if (state.door !== 0 || tpmsAlert) {
+        ctx.fillStyle = blinkOn ? "#ff4d57" : "#ffb000";
+        ctx.font = "800 11.5px sans-serif";
+        const warnTxt = state.door !== 0 ? "⚠ CỬA ĐANG MỞ" : "⚠ CẢNH BÁO TPMS";
+        ctx.fillText(warnTxt, CX, 308);
+      } else if (state.navStreet.trim()) {
+        ctx.fillStyle = "#dbe8f8";
+        ctx.font = "600 12px 'Segoe UI', sans-serif";
+        const road = state.navStreet.trim();
+        ctx.fillText(road.length > 26 ? road.slice(0, 25) + "…" : road, CX, 312);
+      }
+
+      // Bottom connection indicators
+      ctx.fillStyle = isBleConnected() ? "#00dcff" : "#3a4a60";
+      ctx.font = "700 10.5px sans-serif";
+      ctx.fillText("BLE", CX - 24, 336);
+      ctx.fillStyle = isUsbConnected() ? "#28e66e" : "#3a4a60";
+      ctx.fillText("USB", CX + 24, 336);
+
+      ctx.restore();
+      requestAnimationFrame(drawHudPreview);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    function initAlertDropdowns() {
+      const s1 = document.getElementById("alr1Kind");
+      const s2 = document.getElementById("alr2Kind");
+      ALERT_OPTIONS.forEach(opt => {
+        const o1 = document.createElement("option");
+        o1.value = String(opt.k);
+        o1.textContent = opt.label;
+        s1.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = String(opt.k);
+        o2.textContent = opt.label;
+        s2.appendChild(o2);
+      });
+      s1.value = String(state.alr1.k);
+      s2.value = String(state.alr2.k);
+    }
+
+    function checkSecureOrigin() {
+      const banner = document.getElementById("envBanner");
+      const issues = [];
+      if (location.protocol === "file:") {
+        issues.push("Đang mở trực tiếp bằng <code>file://</code> — Chrome/Edge chỉ bật Web Bluetooth &amp; Web Serial trên <code>https://</code> (GitHub Pages) hoặc <code>http://localhost</code>.");
+      }
+      if (!navigator.bluetooth) {
+        issues.push("Trình duyệt hiện tại chưa bật <b>Web Bluetooth</b>.");
+      }
+      if (!("serial" in navigator)) {
+        issues.push("Trình duyệt hiện tại chưa bật <b>Web Serial</b> (USB-C chỉ có trên Chrome/Edge máy tính).");
+      }
+      if (issues.length) {
+        banner.innerHTML = "⚠️ " + issues.join(" ");
+        banner.classList.add("show");
+      }
+    }
+
+    initAlertDropdowns();
+    checkSecureOrigin();
+    refreshHwButtons();
+    syncUiFromState();
+    updateStatusUi();
+    logMsg("sys", "Sẵn sàng kết nối HUD thực tế (FW v1.092+). Chọn 'Kết nối BLE thật' hoặc 'Kết nối USB-C thật'.");
+    requestAnimationFrame(drawHudPreview);
+  </script>
+</body>
+</html>

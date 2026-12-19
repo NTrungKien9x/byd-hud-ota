@@ -182,7 +182,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge" id="verBadge">BYD HUD • v1.093</div>
+      <div class="badge" id="verBadge">BYD HUD • v1.094</div>
       <h1>Nạp &amp; Cập Nhật Firmware HUD</h1>
     </header>
 
@@ -216,13 +216,13 @@
           <div class="sku">Mã mạch: SKU 10120005 (2509) • Driver LCD V1</div>
           <div id="wrapV1Update">
             <esp-web-install-button manifest="manifest_v1_update.json">
-              <button slot="activate" id="btnFlashV1Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V1 (v1.093)</button>
+              <button slot="activate" id="btnFlashV1Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V1 (v1.094)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
           <div id="wrapV1Full" style="display:none">
             <esp-web-install-button manifest="manifest_v1.json">
-              <button slot="activate" id="btnFlashV1Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V1 (v1.093)</button>
+              <button slot="activate" id="btnFlashV1Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V1 (v1.094)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
@@ -236,13 +236,13 @@
           <div class="sku">Mã mạch: SKU 10120003 (2636) • Driver LCD V2</div>
           <div id="wrapV2Update">
             <esp-web-install-button manifest="manifest_v2_update.json">
-              <button slot="activate" id="btnFlashV2Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V2 (v1.093)</button>
+              <button slot="activate" id="btnFlashV2Upd" class="btn-flash update-mode">⚡ CẬP NHẬT BẢN V2 (v1.094)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
           <div id="wrapV2Full" style="display:none">
             <esp-web-install-button manifest="manifest_v2.json">
-              <button slot="activate" id="btnFlashV2Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V2 (v1.093)</button>
+              <button slot="activate" id="btnFlashV2Full" class="btn-flash full-mode">🔥 FLASH FULL BẢN V2 (v1.094)</button>
               <span slot="unsupported" style="color:#ff5c5c;font-size:12.5px">Mở bằng Chrome hoặc Edge trên máy tính để nạp USB.</span>
             </esp-web-install-button>
           </div>
@@ -258,7 +258,7 @@
     <div class="panel">
       <h3 class="apps-title">Ứng dụng đi kèm</h3>
       <div class="btn-row">
-        <a id="btnDlApp" class="btn-app primary" href="app/HudBridge.apk" download="HudBridge.apk">⬇ HudBridge v2.6.6 (.APK)</a>
+        <a id="btnDlApp" class="btn-app primary" href="app/HudBridge.apk" download="HudBridge.apk">⬇ HudBridge v2.6.7 (.APK)</a>
         <a id="btnDlTts" class="btn-app" href="https://drive.usercontent.google.com/download?id=1pT3C2n9jgWeaCHS9kpF5NzxlPrY6JeEk&amp;export=download&amp;confirm=t" target="_blank" rel="noopener">⬇ Google TTS Tiếng Việt</a>
         <a class="btn-app primary" href="test.html">🧪 Web Test HUD Thực Tế (BLE / USB)</a>
       </div>
@@ -266,7 +266,7 @@
   </div>
 
   <script>
-    let serverVer = "1.093";
+    let serverVer = "1.094";
     let flashMode = "update"; // "update" | "full"
     let detectedVar = null;   // "V1" | "V2" | null
 
@@ -295,10 +295,10 @@
       document.getElementById("wrapV2Update").style.display = isFull ? "none" : "block";
       document.getElementById("wrapV2Full").style.display   = isFull ? "block" : "none";
 
-      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v1.093)`;
-      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v1.093)`;
-      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v1.093)`;
-      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v1.093)`;
+      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v1.094)`;
+      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v1.094)`;
+      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v1.094)`;
+      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v1.094)`;
 
       document.getElementById("modeHint").innerHTML = isFull
         ? 'Chế độ hiện tại: <b style="color:#ffb000">Flash Full</b> (nạp đủ 4 phân vùng cho mạch trắng hoặc cài mới hoàn toàn).'

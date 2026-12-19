@@ -1,11 +1,11 @@
 {
-  "version": "1.093",
-  "notes": "v1.093: Bo sung cong cu do OBD-II/UDS Mode 21/22 & CAN Bus da hang (co DIFF CAN va do dai tuy chinh + IPC 24C Fadil) tren Web /obd, sua treo khoi dong USB-CDC, bo chu SET duoi icon Cruise/LIM, dam mau RPM/toc do va nang cap quang hoc hat kinh lai.",
+  "version": "1.094",
+  "notes": "v1.094: Sua loi reset HUD khi chay dong thoi WazeMod + xADAS + HudBridge (tach dung kenh WazeMod khoi HudBridge, dung xoay ADV lien tuc, tang stack/mbuf NimBLE, chan race ADV va lwIP WiFi) va sua triet de nhap nhay tranh chap dan duong Google Maps qua HudBridge vs bien bao WazeMod/app goc.",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.6",
-  "hudbridge_code": 266
+  "hudbridge_version": "2.6.7",
+  "hudbridge_code": 267
 }

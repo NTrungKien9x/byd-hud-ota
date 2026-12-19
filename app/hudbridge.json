@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 266,
-  "versionName": "2.6.6",
+  "versionCode": 267,
+  "versionName": "2.6.7",
   "apk": "app/HudBridge.apk",
   "size": 10303487,
-  "sha256": "8766d38b4b1cb96afb150ae660821e24a30328bf4f9508e03c0669c27b0f43b6",
-  "notes": "v2.6.6: Loc triet de loi hien nham icon LIM cho (mau trang) tren BYD Dolphin do cac FID TSR / nhan dien bien bao SPEED_LIMIT (chi nhan dung Speed Limiter thuc su nhu SPEED_LIMITER / ASLD / _LIM_STATE), giu nguyen cong cu do FULL ~3,000+ BYD HAL FID va quet OBD-II ELM327 xe xang.",
-  "updatedAt": "2026-12-19 09:48:12"
+  "sha256": "a7313c991572a8bbbab133d498439408a57393f0265210e12b24619c1965a84e",
+  "notes": "v2.6.7: Chong nhap nhay dan duong Google Maps Automotive AAOS voi A11y/Notification, loai bo gioi tu thua ('tren') de luon hien dung ten duong/cao toc, va phoi hop muot voi WazeMod/VietMap/GOFA tren HUD v1.094.",
+  "updatedAt": "2026-12-19 18:56:36"
 }

@@ -7,8 +7,5 @@
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
   "hudbridge_version": "2.6.6",
-  "hudbridge_code": 266,
-  "fsd360": "app/fsd360.json",
-  "fsd360_version": "2.6.0",
-  "fsd360_code": 260
+  "hudbridge_code": 266
 }

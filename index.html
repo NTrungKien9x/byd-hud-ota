@@ -259,11 +259,7 @@
       <h3 class="apps-title">Ứng dụng đi kèm</h3>
       <div class="btn-row">
         <a id="btnDlApp" class="btn-app primary" href="app/HudBridge.apk" download="HudBridge.apk">⬇ HudBridge v2.6.6 (.APK)</a>
-        <a id="btnDlFsd" class="btn-app" href="app/FsdReality360.apk" download="FsdReality360.apk">⬇ FSD Reality 360 v2.6.0 (.APK)</a>
         <a id="btnDlTts" class="btn-app" href="https://drive.usercontent.google.com/download?id=1pT3C2n9jgWeaCHS9kpF5NzxlPrY6JeEk&amp;export=download&amp;confirm=t" target="_blank" rel="noopener">⬇ Google TTS Tiếng Việt</a>
-        <a class="btn-app" href="byd_ev/BYD_EV.apk" download="BYD_EV.apk">⬇ BYD EV (Màn xe)</a>
-        <a class="btn-app" href="byd_ev/BYD_EV_Phone.apk" download="BYD_EV_Phone.apk">⬇ BYD EV (Điện thoại)</a>
-        <a class="btn-app" href="byd_ev/" target="_blank">📱 BYD EV Web (iOS)</a>
         <a class="btn-app primary" href="test.html">🧪 Web Test HUD Thực Tế (BLE / USB)</a>
       </div>
     </div>
@@ -352,19 +348,6 @@
           const btn = document.getElementById("btnDlApp");
           btn.href = a.apk || "app/HudBridge.apk";
           btn.textContent = `⬇ HudBridge v${a.versionName} (.APK)`;
-        }
-      })
-      .catch(() => {});
-
-    fetch("app/fsd360.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(a => {
-        if (a && a.versionName) {
-          const btn = document.getElementById("btnDlFsd");
-          if (btn) {
-            btn.href = a.apk || "app/FsdReality360.apk";
-            btn.textContent = `⬇ FSD Reality 360 v${a.versionName} (.APK)`;
-          }
         }
       })
       .catch(() => {});

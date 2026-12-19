@@ -4,7 +4,7 @@
   "versionName": "2.6.6",
   "apk": "app/HudBridge.apk",
   "size": 10303487,
-  "sha256": "7d4803108f1fa33272b719180c1eed2846fc2db01413f1bbce2a1b441b6d50c0",
+  "sha256": "8766d38b4b1cb96afb150ae660821e24a30328bf4f9508e03c0669c27b0f43b6",
   "notes": "v2.6.6: Loc triet de loi hien nham icon LIM cho (mau trang) tren BYD Dolphin do cac FID TSR / nhan dien bien bao SPEED_LIMIT (chi nhan dung Speed Limiter thuc su nhu SPEED_LIMITER / ASLD / _LIM_STATE), giu nguyen cong cu do FULL ~3,000+ BYD HAL FID va quet OBD-II ELM327 xe xang.",
-  "updatedAt": "2026-12-18 09:34:08"
+  "updatedAt": "2026-12-19 09:48:12"
 }

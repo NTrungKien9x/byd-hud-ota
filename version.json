@@ -1,11 +1,11 @@
 {
-  "version": "1.095",
-  "notes": "v1.095: Ho tro khe the nho microSD lam O dia USB cai APK cho man hinh Android xe (mac dinh O dia Chi Doc + COM, tuy chon Chi O dia cho xe ken, nut Nap FW USB 1 cham, chong xung dot DWC2 FIFO) va kho cai dat APK qua Wi-Fi (/apk).",
+  "version": "1.096",
+  "notes": "",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.6.7",
-  "hudbridge_code": 267
+  "hudbridge_version": "2.6.8",
+  "hudbridge_code": 268
 }

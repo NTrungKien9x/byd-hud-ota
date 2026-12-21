@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 267,
-  "versionName": "2.6.7",
+  "versionCode": 268,
+  "versionName": "2.6.8",
   "apk": "app/HudBridge.apk",
-  "size": 10303487,
-  "sha256": "a7313c991572a8bbbab133d498439408a57393f0265210e12b24619c1965a84e",
-  "notes": "v2.6.7: Chong nhap nhay dan duong Google Maps Automotive AAOS voi A11y/Notification, loai bo gioi tu thua ('tren') de luon hien dung ten duong/cao toc, va phoi hop muot voi WazeMod/VietMap/GOFA tren HUD v1.094.",
-  "updatedAt": "2026-12-19 18:56:36"
+  "size": 10295295,
+  "sha256": "fbe071bf3082c37638c661503dbcc5924839eb0287a2626203830f69d13ccf1c",
+  "notes": "",
+  "updatedAt": "2026-12-21 08:22:45"
 }

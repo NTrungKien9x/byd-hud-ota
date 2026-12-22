@@ -295,10 +295,10 @@
       document.getElementById("wrapV2Update").style.display = isFull ? "none" : "block";
       document.getElementById("wrapV2Full").style.display   = isFull ? "block" : "none";
 
-      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v1.097)`;
-      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v1.097)`;
-      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v1.097)`;
-      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v1.097)`;
+      document.getElementById("btnFlashV1Upd").textContent  = `⚡ CẬP NHẬT BẢN V1 (v${serverVer})`;
+      document.getElementById("btnFlashV1Full").textContent = `🔥 FLASH FULL BẢN V1 (v${serverVer})`;
+      document.getElementById("btnFlashV2Upd").textContent  = `⚡ CẬP NHẬT BẢN V2 (v${serverVer})`;
+      document.getElementById("btnFlashV2Full").textContent = `🔥 FLASH FULL BẢN V2 (v${serverVer})`;
 
       document.getElementById("modeHint").innerHTML = isFull
         ? 'Chế độ hiện tại: <b style="color:#ffb000">Flash Full</b> (nạp đủ 4 phân vùng cho mạch trắng hoặc cài mới hoàn toàn).'

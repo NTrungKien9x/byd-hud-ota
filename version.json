@@ -1,11 +1,11 @@
 {
-  "version": "1.097",
+  "version": "1.098",
   "notes": "",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.7.2",
-  "hudbridge_code": 272
+  "hudbridge_version": "2.7.3",
+  "hudbridge_code": 273
 }

@@ -1,10 +1,10 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "download_url": "https://ntrungkien9x.github.io/byd-hud-ota/tools/gm_dps_checksum/GM_DPS_ChecksumTool.exe",
-  "sha256": "5D920E4C4166F0FE476E58467535005C84E04C0F091D426AB578A0E717FF50F4",
-  "size_bytes": 538112,
-  "updatedAt": "2026-12-24 09:14:39",
-  "changelog_vi": "- Thêm công cụ Đọc Mã PIN & Chẩn đoán OBD-II trực tiếp qua cáp J2534 (Bosch MDI / Scanmatik SM2 / Autel VCI): đọc VIN, Part Number, Seed 2B/5B, mở khóa 0x27 & quét bộ nhớ 0x23\n- Thêm trình Đọc PIN & VIN Offline từ file Dump EEPROM / D-Flash (ECM E84/E80/E78/E83, BCM Global-A 24C16/24C32/95160, IPC)\n- Giữ nguyên trọn bộ E80/E84/E88 Checksum + Safety Block tự động, Bật/Tắt DTC trực tiếp cột Status, Soi 864B RSA 3 lớp và OTA tự động",
-  "changelog_en": "- Added Live OBD-II PIN & Diagnostic Reader via SAE J2534 PassThru (Bosch MDI / Scanmatik SM2 / Autel VCI): VIN, Part Number, 2B/5B Seed, 0x27 unlock & 0x23 memory scan\n- Added Offline EEPROM / D-Flash Dump PIN & VIN Extractor (ECM E84/E80/E78/E83, BCM Global-A 24C16/24C32/95160, IPC)\n- Full E80/E84/E88 Checksum + auto Safety Blocks, interactive DTC Status toggle, 864B 3-Layer RSA Verifier & Safe Auto-OTA",
-  "changelog_zh": "- 新增 OBD-II 实车读 PIN 与诊断工具 (支持 J2534: Bosch MDI / Scanmatik SM2 / Autel VCI): 读取 VIN、零件号、2B/5B 种子、0x27 安全解锁与 0x23 内存读 PIN\n- 新增离线芯片数据 EEPROM / D-Flash 读 PIN 与 VIN (ECM E84/E80/E78/E83、BCM Global-A 24C16/24C32/95160、IPC)\n- 完整保留 E80/E84/E88 校验和与自动安全块、DTC 开关编辑、864B 三层 RSA 验签及安全自动 OTA"
+  "sha256": "A95CA1D952864A3857FB547D19A147FC8C1FC503F57199F114F94960A1639805",
+  "size_bytes": 548352,
+  "updatedAt": "2026-12-24 11:06:52",
+  "changelog_vi": "- Sửa lỗi không nhận phản hồi OBD J2534 trên Bosch MDI 2 / T6MDI2 / SM2 / Autel cho mọi dòng xe GM (Global-A & Global-B/UDS): chỉnh đúng BCM (0x241/0x641 HS-CAN), IPC (0x24C/0x64C SW-CAN kèm xung kích HV Wakeup 0x100 + 10 04), chuẩn hóa mask FLOW_CONTROL_FILTER (0xFFFFFFFF), hỗ trợ VIN 1A 90 / 22 F1 90 / OBD-II 09 02\n- Thêm nút 'Quét hộp ECU (HS/SW)' quét tự động toàn xe (GMLAN 0x101 + UDS/OBD 0x7DF + dò trực tiếp qua gateway), tự thêm hộp tìm thấy vào danh sách chọn\n- Giữ nguyên trọn bộ Đọc PIN Offline từ Dump EEPROM, Checksum E78..E88/BCM/IPC, Bật/Tắt DTC, Soi 864B RSA và OTA tự động",
+  "changelog_en": "- Fixed OBD J2534 no-reply on Bosch MDI 2 / T6MDI2 / SM2 / Autel across GM Global-A & Global-B/UDS vehicles: corrected BCM (0x241/0x641 HS-CAN), IPC (0x24C/0x64C SW-CAN with HV Wakeup 0x100 + 10 04), SAE J2534-1 0xFFFFFFFF FLOW_CONTROL_FILTER mask, and 1A 90 / 22 F1 90 / OBD-II 09 02 VIN fallback\n- Added universal 'Auto-Scan ECUs' button (GMLAN 0x101 + UDS/OBD 0x7DF + direct physical probe) that auto-populates discovered modules into the target selector\n- Preserves full Offline EEPROM Dump PIN Reader, E78..E88/BCM/IPC Checksum, DTC Switch Editor, 864B RSA Verifier & Auto-OTA",
+  "changelog_zh": "- 修复 Bosch MDI 2 / T6MDI2 / SM2 / Autel 在通用 Global-A 与 Global-B/UDS 车型下 OBD J2534 无应答问题：修正 BCM (0x241/0x641 HS-CAN)、IPC (0x24C/0x64C SW-CAN 含 0x100 高压唤醒 + 10 04)、FLOW_CONTROL_FILTER 掩码 (0xFFFFFFFF) 及 1A 90 / 22 F1 90 / OBD-II 09 02 读取 VIN\n- 新增「自动扫描全车模块」一键扫描全车在线控制单元（支持 GMLAN 0x101 + UDS/OBD 0x7DF + 网关直探），扫描到的模块自动加入目标下拉列表\n- 完整保留离线芯片数据读 PIN、E78..E88/BCM/IPC 校验和、DTC 开关编辑、864B RSA 验签及安全自动 OTA"
 }

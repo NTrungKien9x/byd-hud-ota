@@ -1,13 +1,13 @@
 {
-  "version": "1.101",
-  "notes": "Tich hop Cruise Control BYD qua OBD-II song song voi HudBridge (khong bi cc=0 ghi de, tang toc do cap nhat Set/Standby 300ms, ho tro ca BYD EV & DM-i PHEV)",
+  "version": "1.102",
+  "notes": "",
   "v1": "firmware/byd_hud_v1_ota.bin",
   "v2": "firmware/byd_hud_v2_ota.bin",
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "2.7.9",
-  "hudbridge_code": 279,
+  "hudbridge_version": "2.8.1",
+  "hudbridge_code": 281,
   "gm_dps_checksum": "tools/gm_dps_checksum/update.json",
   "gm_dps_checksum_version": "1.5.0"
 }

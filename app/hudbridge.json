@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 281,
-  "versionName": "2.8.1",
+  "versionCode": 282,
+  "versionName": "2.8.2",
   "apk": "app/HudBridge.apk",
-  "size": 15214943,
-  "sha256": "f112ec44b2ed7a000f4a47a960618ddab06a9c784321fc6209a3044f5062f9ec",
-  "notes": "",
-  "updatedAt": "2026-12-24 09:17:50"
+  "size": 15669599,
+  "sha256": "c6bfdeb83b594a858ed158bad97dc3caec1d5435e0095fa3e9f90b3e619dbc4e",
+  "notes": "Fix SEN AI wake-word (continuous KWS + real-time AGC + music CPU guard), fix Google Maps live map stream (shell V16 + real-app hold), BLE MTU 517 for VietMap H50 3D junction coexistence.",
+  "updatedAt": "2026-12-24 18:24:15"
 }

@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "download_url": "https://ntrungkien9x.github.io/byd-hud-ota/tools/gm_dps_checksum/GM_DPS_ChecksumTool.exe",
-  "sha256": "23C27F9881175FCFAFEA0BB9AE5C72C28EF6885A01BC0EA1AF9AB98F761B5A21",
-  "size_bytes": 488960,
-  "updatedAt": "2026-12-23 10:53:06",
-  "changelog_vi": "- Hỗ trợ đầy đủ ECU ACDelco E80 (CS1/CS2 + tự dò 3 khối Safety Block SB0..SB2 + Tra cứu DTC)\n- Bật/tắt trực tiếp mã lỗi DTC ngay cột Status (ON/OFF), tự tính lại Checksum & nén lại file/ZIP, hỗ trợ 6-segment & nút Xuất .raw\n- Tích hợp trình soi & xác thực chữ ký 864B RSA-2048 3 lớp (SHA-256 + File Sig + Root Sig), chế độ tách file, Copy HEX, PEM<->HEX\n- Tích hợp tự kiểm tra & cập nhật OTA an toàn kèm xác thực SHA-256",
-  "changelog_en": "- Full ACDelco E80 support (CS1/CS2 + auto 3-block Safety SB0..SB2 + DTC Locator)\n- Interactive DTC ON/OFF toggle right in Status column with auto Checksum + repack, 6-segment support & Export .raw\n- 864B 3-Layer RSA-2048 Signature Verifier (SHA-256 + File Sig + Root Sig), split mode, Copy HEX, PEM<->HEX\n- Safe OTA Auto-Updater with mandatory SHA-256 verification",
-  "changelog_zh": "- 完整支持 ACDelco E80 (CS1/CS2 + 自动检测3组安全块 SB0..SB2 + DTC 定位)\n- 支持在 Status 列直接开关 DTC 并自动重算校验和打包，兼容 6 段标定与一键导出 .raw\n- 集成 864B 三层 RSA-2048 验签工具 (SHA-256 + 文件签名 + 根签名)、拆分载入、复制HEX、PEM<->HEX\n- 集成安全 OTA 自动检查更新与强制 SHA-256 校验"
+  "sha256": "5D920E4C4166F0FE476E58467535005C84E04C0F091D426AB578A0E717FF50F4",
+  "size_bytes": 538112,
+  "updatedAt": "2026-12-24 09:14:39",
+  "changelog_vi": "- Thêm công cụ Đọc Mã PIN & Chẩn đoán OBD-II trực tiếp qua cáp J2534 (Bosch MDI / Scanmatik SM2 / Autel VCI): đọc VIN, Part Number, Seed 2B/5B, mở khóa 0x27 & quét bộ nhớ 0x23\n- Thêm trình Đọc PIN & VIN Offline từ file Dump EEPROM / D-Flash (ECM E84/E80/E78/E83, BCM Global-A 24C16/24C32/95160, IPC)\n- Giữ nguyên trọn bộ E80/E84/E88 Checksum + Safety Block tự động, Bật/Tắt DTC trực tiếp cột Status, Soi 864B RSA 3 lớp và OTA tự động",
+  "changelog_en": "- Added Live OBD-II PIN & Diagnostic Reader via SAE J2534 PassThru (Bosch MDI / Scanmatik SM2 / Autel VCI): VIN, Part Number, 2B/5B Seed, 0x27 unlock & 0x23 memory scan\n- Added Offline EEPROM / D-Flash Dump PIN & VIN Extractor (ECM E84/E80/E78/E83, BCM Global-A 24C16/24C32/95160, IPC)\n- Full E80/E84/E88 Checksum + auto Safety Blocks, interactive DTC Status toggle, 864B 3-Layer RSA Verifier & Safe Auto-OTA",
+  "changelog_zh": "- 新增 OBD-II 实车读 PIN 与诊断工具 (支持 J2534: Bosch MDI / Scanmatik SM2 / Autel VCI): 读取 VIN、零件号、2B/5B 种子、0x27 安全解锁与 0x23 内存读 PIN\n- 新增离线芯片数据 EEPROM / D-Flash 读 PIN 与 VIN (ECM E84/E80/E78/E83、BCM Global-A 24C16/24C32/95160、IPC)\n- 完整保留 E80/E84/E88 校验和与自动安全块、DTC 开关编辑、864B 三层 RSA 验签及安全自动 OTA"
 }

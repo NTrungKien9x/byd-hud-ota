@@ -1,8 +1,8 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v1.5.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v1.6.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E78/E80/E83/E84/E88 LZMA+0301+RSA/E92) | BCM | IPC | DTC Switch Editor |
-  864B 3-Layer RSA-2048 | GM 2-Byte Seed-Key | Safe Auto-OTA
+  864B 3-Layer RSA-2048 | GM 2-Byte Seed-Key | PIN & OBD J2534 | Safe Auto-OTA
 ================================================================================
 
 MỤC LỤC / CONTENTS / 目录:
@@ -16,14 +16,17 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v1.5.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
-   nhất chạy trên Windows 64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
-   trong Windows 10/11), hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
+   GM DPS Checksum Tool v1.6.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
+   trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
+   hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
    - Kiểm tra & tính lại Checksum tự động cho ECM, BCM, IPC (file lẻ, thư mục,
      hoặc chỉnh trực tiếp bên trong gói GM DPS .zip).
    - Giải nén & đóng gói chuẩn E84 RLE cho calibration ECM E80/E84.
    - Tra cứu & Bật/Tắt trực tiếp mã lỗi DTC (E80 / E84 / E88) kèm tự động tính
      lại Checksum và nén lại vào gói DPS.
+   - Đọc Mã PIN & VIN qua cổng OBD-II (cáp J2534: Bosch MDI, Scanmatik SM2, Autel
+     MaxiFlash...) VÀ đọc PIN & VIN 100% offline từ file Dump EEPROM / D-Flash.
    - Soi & xác thực chữ ký 864B GM RSA-2048 đủ 3 lớp (SHA-256 + File Sig + Root).
    - Tính mã Seed-Key GM 2-byte offline (768 thuật toán chuẩn dllsecurity.dll).
    - Tự kiểm tra & cập nhật phiên bản mới qua OTA có xác thực SHA-256.
@@ -175,6 +178,28 @@ MỤC LỤC / CONTENTS / 目录:
      Seed 5-byte (Global-B / VIP) dùng khóa MAC máy chủ GM nên không tính offline.
 
 --------------------------------------------------------------------------------
+7B. ĐỌC MÃ PIN & CHẨN ĐOÁN OBD J2534 / FILE DUMP (NÚT "Đọc PIN / OBD")
+--------------------------------------------------------------------------------
+   Gồm 2 thẻ tách biệt:
+   - Thẻ 1 — OBD-II Trực tiếp (J2534 PassThru):
+     * Tự động phát hiện mọi cáp J2534 đã cài trên máy (Bosch MDI, Scanmatik SM2
+       USB, Autel MaxiFlash VCI/JVCI/VCMI, Mongoose, Tactrix...). Bấm "Test Driver"
+       để kiểm tra nạp DLL 32-bit.
+     * Chọn hộp mục tiêu (BCM Global-A 0x244/0x644, ECM 0x7E0/0x7E8, IPC 0x24C/0x64C,
+       BCM Alt SW-CAN 0x241/0x641, TCM 0x7E2/0x7EA) và kênh HS-CAN 500k / SW-CAN 33.3k.
+     * "▶ Đọc VIN, Info & Seed (An toàn)": chỉ đọc điện áp ắc-quy, VIN (1A 90 /
+       22 F1 90), Part Number, MEC và Seed 2-byte/5-byte (không ghi vào xe).
+     * "Mở khóa 0x27 & Đọc PIN OBD": hỗ trợ mở khóa bằng thuật toán 2-byte tích
+       hợp (hoặc Key 2B/5B nhập tay), dừng ngay nếu hộp báo sai Key để tránh khóa
+       10 phút; tùy chọn quét bộ nhớ chỉ đọc 0x23 dò mã PIN 4 số.
+   - Thẻ 2 — Đọc PIN & VIN từ File Dump EEPROM / D-Flash (100% Offline):
+     * Kéo thả hoặc chọn file Dump EEPROM/Flash:
+       + ECM ACDelco E84 / E80 / E78 / E83 (128KB/64KB/Full Flash): xác thực
+         2 bank (+0x00504 & +0x10504) khớp tuyệt đối kèm VIN (+0x004B0).
+       + BCM / IPC Global-A (24C16, 24C32, 95160, 95320, 24C64, D-Flash): tự dò
+         chuỗi PIN 4 số ASCII song bản (mirror) và dạng đảo bit XOR 0xFF.
+
+--------------------------------------------------------------------------------
 8. CẬP NHẬT TỰ ĐỘNG OTA (NÚT "Cập nhật OTA")
 --------------------------------------------------------------------------------
    - Mỗi lần mở ứng dụng, phần mềm tự động kiểm tra ngầm xem có phiên bản mới
@@ -206,6 +231,10 @@ MỤC LỤC / CONTENTS / 目录:
    - Tính Seed-Key GM 2-byte:
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --table=0 --algo=55
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --algo=all
+   - Đọc mã PIN & VIN offline từ file Dump EEPROM/Flash:
+       GM_DPS_ChecksumTool.exe --pin "EEPROM-5740.bin" "bcm_24c16.bin"
+   - Liệt kê & kiểm tra các driver cáp OBD J2534 đã cài trên máy:
+       GM_DPS_ChecksumTool.exe --obd-list
    - Kiểm tra cập nhật OTA qua CLI:
        GM_DPS_ChecksumTool.exe --ota-check="duong_dan_hoac_url_manifest" [--ota-verify-pkg]
    - Xem trợ giúp:
@@ -234,14 +263,16 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v1.5.0 (Copyright © NTK's) is a standalone single-file
-   64-bit Windows utility (.NET Framework 4.5+, built into Windows 10/11) for
-   GM DPS programming packages:
+   GM DPS Checksum Tool v1.6.0 (Copyright © NTK's) is a standalone single-file
+   Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
+   J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM, BCM, and IPC
      (individual files, folders, or in-place inside GM DPS .zip archives).
    - E84 RLE unpacking & repacking for ACDelco E80/E84 calibrations.
    - Interactive DTC Locator & Switch Editor (E80 / E84 / E88) with automatic
      checksum recalculation and DPS repack.
+   - Live OBD-II PIN & Diagnostic Reader via SAE J2534 PassThru (Bosch MDI,
+     Scanmatik SM2, Autel MaxiFlash) PLUS 100% offline EEPROM / D-Flash PIN reader.
    - 864B GM 0301 3-Layer RSA-2048 Signature Verifier & Inspector.
    - Offline GM 2-byte Seed-Key calculator (768 dllsecurity.dll algorithms).
    - Quiet SHA-256-verified Auto-OTA updater.
@@ -378,6 +409,21 @@ MỤC LỤC / CONTENTS / 目录:
      seeds require GM server MAC/passphrase and cannot be derived offline.
 
 --------------------------------------------------------------------------------
+7B. GM PIN CODE & LIVE OBD-II J2534 / DUMP READER ("PIN & OBD")
+--------------------------------------------------------------------------------
+   - Tab 1 — Live OBD-II (SAE J2534 PassThru):
+     * Auto-detects installed J2534 adapters (Bosch MDI, Scanmatik SM2, Autel
+       MaxiFlash VCI/JVCI/VCMI, Mongoose, Tactrix) with 1-click "Test DLL".
+     * Supports HS-CAN (500 kbps) & SW-CAN (33.3 kbps J2534-2) across BCM, ECM,
+       IPC, and TCM targets: reads Battery Voltage, VIN (1A 90 / 22 F1 90), Part
+       Number, MEC, 2B/5B Seed, optional 0x27 unlock (stops immediately on NRC
+       to prevent lockout), and read-only 0x23 memory PIN scan.
+   - Tab 2 — Offline EEPROM / D-Flash Dump PIN Reader:
+     * Drag & drop ECM E84/E80/E78/E83 dumps (verified dual-bank +0x504/+0x10504
+       and dynamic VIN+0x54 matching) or Global-A BCM/IPC dumps (24C16/24C32/
+       95160/95320/24C64, mirror & XOR-0xFF PIN detection).
+
+--------------------------------------------------------------------------------
 8. SAFE AUTO-OTA UPDATER ("OTA Update")
 --------------------------------------------------------------------------------
    - Quietly checks for a newer release in the background on every startup
@@ -407,6 +453,10 @@ MỤC LỤC / CONTENTS / 目录:
    - Compute GM 2-byte Seed-Key:
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --table=0 --algo=55
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --algo=all
+   - Extract PIN & VIN offline from EEPROM/Flash dump(s):
+       GM_DPS_ChecksumTool.exe --pin "EEPROM-5740.bin" "bcm_24c16.bin"
+   - List & test installed 32-bit J2534 PassThru OBD adapters:
+       GM_DPS_ChecksumTool.exe --obd-list
    - Check OTA manifest via CLI:
        GM_DPS_ChecksumTool.exe --ota-check="<url_or_path>" [--ota-verify-pkg]
    - Print help:
@@ -432,12 +482,14 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v1.5.0（版权所有 © NTK's）是一款单文件独立运行的 64 位
-   Windows 工具（支持 Win10/11 内置的 .NET Framework 4.5+），涵盖 GM DPS 刷写包
-   常用全套功能：
+   GM DPS 校验和工具 v1.6.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
+   全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM / BCM / IPC 标定与系统文件校验和自动验证与修复（单文件、文件夹或 .zip）。
    - ACDelco E80 / E84 压缩标定文件（E84 RLE）一键解压与打包校验。
    - DTC 故障码定位与直接开关编辑（E80 / E84 / E88），修改后自动重算校验和打包。
+   - OBD-II 实车读 PIN / VIN 诊断（支持 J2534: Bosch MDI、Scanmatik SM2、Autel VCI）
+     以及 100% 离线芯片数据 EEPROM / D-Flash 读 PIN 码与 VIN。
    - GM 864B (0301) 三层 RSA-2048 验签与结构分析工具。
    - GM 2 字节种子密钥离线计算器（完整 768 套 dllsecurity.dll 算法）。
    - 安全静默 OTA 在线自动检测与 SHA-256 强校验更新。
@@ -542,6 +594,19 @@ MỤC LỤC / CONTENTS / 目录:
    - 完整覆盖 dllsecurity.dll 全部 768 套 2 字节算法。5 字节 Global-B 需在线服务器授权。
 
 --------------------------------------------------------------------------------
+7B. 防盗 PIN 码读取 — OBD-II J2534 实车 & 离线芯片数据（“读 PIN / OBD”按钮）
+--------------------------------------------------------------------------------
+   - 选项卡 1 — OBD-II 实车读取 (SAE J2534 PassThru)：
+     * 自动识别已安装的 32 位 J2534 诊断盒（Bosch MDI、Scanmatik SM2、Autel MaxiFlash
+       VCI/JVCI/VCMI 等），支持一键“测试驱动”。
+     * 支持 HS-CAN 500k 与 SW-CAN 33.3k 连接 BCM / ECM / IPC / TCM，只读获取电瓶电压、
+       VIN (1A 90 / 22 F1 90)、零件号、MEC 与 2B/5B 种子；支持 2 字节算法或手动 Key
+       安全解锁 (0x27) 及只读 0x23 内存扫描 PIN（遇拒绝立即停止防锁死）。
+   - 选项卡 2 — 离线芯片数据 EEPROM / D-Flash 读 PIN 与 VIN：
+     * 直接拖入 ECM E84/E80/E78/E83 数据（自动双区验证 +0x00504 & +0x10504 及 VIN+0x54）
+       或 BCM/IPC 数据（24C16/24C32/95160/95320/24C64 镜像与 XOR 0xFF 检测）。
+
+--------------------------------------------------------------------------------
 8. 安全 OTA 自动更新（“OTA 更新”按钮）
 --------------------------------------------------------------------------------
    - 每次启动软件时后台静默检测新版本；已是最新或断网时完全无打扰。
@@ -568,6 +633,10 @@ MỤC LỤC / CONTENTS / 目录:
    - GM 2 字节种子密钥：
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --table=0 --algo=55
        GM_DPS_ChecksumTool.exe --seedkey --seed=1A2B --algo=all
+   - 离线芯片数据读取 PIN 与 VIN：
+       GM_DPS_ChecksumTool.exe --pin "EEPROM-5740.bin" "bcm_24c16.bin"
+   - 列出并检测已安装的 J2534 OBD 驱动：
+       GM_DPS_ChecksumTool.exe --obd-list
    - 检查 OTA 清单：
        GM_DPS_ChecksumTool.exe --ota-check="<清单地址或路径>" [--ota-verify-pkg]
    - 查看帮助：
@@ -584,5 +653,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v1.5.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v1.6.0
 ================================================================================

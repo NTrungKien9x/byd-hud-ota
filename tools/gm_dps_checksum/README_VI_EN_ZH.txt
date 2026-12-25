@@ -1,7 +1,7 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v1.6.1 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v1.7.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
-  ECM (E78/E80/E83/E84/E88 LZMA+0301+RSA/E92) | BCM | IPC | DTC Switch Editor |
+  ECM (E37..E88 + Full Flash 3-6MB, E92) | BCM | IPC | DTC Switch Editor |
   864B 3-Layer RSA-2048 | GM 2-Byte Seed-Key | PIN & OBD J2534 | Safe Auto-OTA
 ================================================================================
 
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v1.6.1 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v1.7.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -37,8 +37,11 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. CÁC MODULE & THUẬT TOÁN HỖ TRỢ
 --------------------------------------------------------------------------------
-   - ECM ACDelco (E78 / E80 / E83 / E84 / E92 — Calibration):
+   - ECM ACDelco (E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 — Calibration & Full Flash 3-6MB):
      + Tự động giải nén & nén lại định dạng E84 RLE (header FF FF FF FF 00 00 00 00).
+     + Tự động nhận diện offset CS1 theo đời hộp: +0x20 (E78..E92), +0x1E (E37/E38/E67), +0x1D (A108).
+     + Hỗ trợ file Full Flash nguyên khối 3MB (E78/E83), 4MB (E80), 6MB (E84): tự động tách & kiểm tra/sửa toàn bộ segment (8102..8506: SB0..SB3 + CS1 + CS2) và tra cứu/bật-tắt DTC trực tiếp trên 1 file Full Flash duy nhất.
+     + Nhận diện & bảo vệ read-only gói Bosch EDC17/MED17 TriCore (RSA/CRC nội bộ).
      + Level-2 Safety Monitor Blocks (u16BE sum -> bù 2 u32BE):
        * Hồ sơ cố định đã xác minh: 25202941 (E84 SB0..SB2), 25202953 (E84 SB3),
          12691910 (E80 SB0..SB2).
@@ -265,7 +268,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v1.6.1 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v1.7.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM, BCM, and IPC
@@ -285,8 +288,11 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. SUPPORTED MODULES & ALGORITHMS
 --------------------------------------------------------------------------------
-   - ACDelco ECM (E78 / E80 / E83 / E84 / E92 — Calibration):
+   - ACDelco ECM (E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 — Calibration & 3-6MB Full Flash):
      + Unpacks & re-packs E84 RLE format (FF FF FF FF 00 00 00 00) automatically.
+     + Auto-detects CS1 offset per generation: +0x20 (E78..E92), +0x1E (E37/E38/E67), +0x1D (A108).
+     + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84): verifies & repairs all embedded calibration segments (8102..8506: SB0..SB3 + CS1 + CS2) and supports single-file Full Flash DTC search/toggle.
+     + Cleanly identifies Bosch EDC17/MED17 TriCore GM DPS files as read-only (internal Bosch RSA/CRC).
      + Level-2 Safety Monitor Blocks (u16BE sum -> 32-bit BE 2's complement):
        * Verified pinned profiles: 25202941 (E84 SB0..SB2), 25202953 (E84 SB3),
          12691910 (E80 SB0..SB2).
@@ -486,7 +492,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v1.6.1（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v1.7.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM / BCM / IPC 标定与系统文件校验和自动验证与修复（单文件、文件夹或 .zip）。
@@ -503,8 +509,11 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. 支持的模块与算法
 --------------------------------------------------------------------------------
-   - ACDelco ECM（E78 / E80 / E83 / E84 / E92 标定文件）：
+   - ACDelco ECM（E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 标定与 3-6MB Full Flash）：
      + 自动解压与重新打包 E84 RLE（文件头 FF FF FF FF 00 00 00 00）。
+     + 自动识别各代 CS1 偏移：+0x20（E78..E92）、+0x1E（E37/E38/E67）、+0x1D（A108）。
+     + 支持 3MB (E78/E83) / 4MB (E80) / 6MB (E84) 整车 Full Flash 数据：自动分段校验/修复全部标定段（SB0..SB3 + CS1 + CS2）并支持单文件直接 DTC 定位与开关。
+     + 自动识别博世 EDC17/MED17 TriCore 标定包为只读保护（防止误改）。
      + 二级安全监控块（u16BE 求和取 32 位大端补码）：
        * 已验证内置配置：25202941 (E84 SB0..SB2)、25202953 (E84 SB3)、
          12691910 (E80 SB0..SB2)。
@@ -659,5 +668,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v1.6.1
+  Copyright © NTK's  —  GM DPS Checksum Tool v1.7.0
 ================================================================================

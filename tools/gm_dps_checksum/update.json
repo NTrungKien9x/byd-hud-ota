@@ -1,10 +1,10 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "download_url": "https://ntrungkien9x.github.io/byd-hud-ota/tools/gm_dps_checksum/GM_DPS_ChecksumTool.exe",
-  "sha256": "91A1C9FEBC401CFD5B41456961ACAC542E906895215C34D17672DF1CEC4D3FAB",
-  "size_bytes": 555520,
-  "updatedAt": "2026-12-25 12:25:37",
-  "changelog_vi": "- Hỗ trợ ACDelco E37 / E38 / E67 Gen1: tự động nhận diện vị trí CS1 theo đời hộp (+0x20 cho E78..E92, +0x1E cho E37/E38/E67, +0x1D cho A108)\n- Hỗ trợ file Full Flash nguyên khối 3MB (E78/E83), 4MB (E80), 6MB (E84): tự động tách kiểm tra & sửa đủ SB0..SB3 + CS1 + CS2 mọi segment (8102..8506) và tra cứu/bật-tắt DTC trực tiếp trên 1 file Full Flash duy nhất\n- Nhận diện và bảo vệ chỉ đọc gói Bosch EDC17 / MED17 TriCore (RSA/CRC nội bộ Bosch)\n- Cải tiến bộ lọc VIN khi đọc PIN offline từ file Full Flash lớn (loại bỏ chuỗi VIN nhiễu)",
-  "changelog_en": "- Added ACDelco E37 / E38 / E67 Gen1 support: auto-detects CS1 offset per generation (+0x20 for E78..E92, +0x1E for E37/E38/E67, +0x1D for A108)\n- Added 3MB (E78/E83), 4MB (E80), and 6MB (E84) Full Flash dump support: verifies & fixes SB0..SB3 + CS1 + CS2 across all embedded calibration segments (8102..8506) plus single-file Full Flash DTC search & toggle\n- Clean read-only detection for Bosch EDC17 / MED17 TriCore GM DPS files (internal Bosch RSA/CRC)\n- Tightened offline PIN/VIN scanner filter on large Full Flash dumps to eliminate synthetic VIN false positives",
-  "changelog_zh": "- 新增支持 ACDelco E37 / E38 / E67 Gen1：按零件号位置自动识别 CS1 偏移（E78..E92 @ +0x20、E37/E38/E67 @ +0x1E、A108 @ +0x1D）\n- 新增支持 3MB (E78/E83) / 4MB (E80) / 6MB (E84) 整车 Full Flash 镜像：自动分段校验与修复全部标定段（SB0..SB3 + CS1 + CS2），并支持单文件直接定位与开关 DTC\n- 自动识别并只读保护博世 EDC17 / MED17 TriCore 标定包（防止误修改）\n- 优化离线读 PIN/VIN 过滤逻辑，消除大尺寸 Full Flash 中的伪 VIN 误报"
+  "sha256": "D3DA90BA515D65A34B916AAC0670BC7573FD0210B196D5954CCCE937A45C6D62",
+  "size_bytes": 562176,
+  "updatedAt": "2026-12-26 11:25:00",
+  "changelog_vi": "- Nâng cấp đọc bộ nhớ 0x23 qua OBD J2534 chuẩn GMW3110: sửa định dạng độ dài 2-byte (0x24 / 0x00 / 0x22), bổ sung chế độ Fmt=AUTO tự dò định dạng & các vùng nhớ EEPROM/RAM/D-Flash GM Global-A (V850/RH850/MPC55xx/24Cxx)\n- Thêm nút Lưu Dump 0x23 ra file .bin để phân tích offline\n- Báo rõ ràng khi firmware gốc của BCM Global-A khóa đọc trực tiếp 0x23 theo chuẩn GMW3110\n- Kế thừa toàn bộ tính năng v1.7.0 (E37..E88, Full Flash 3-6MB, DTC, 864B RSA, PIN-OBD, OTA)",
+  "changelog_en": "- Upgraded OBD J2534 0x23 ReadMemoryByAddress per GMW3110: fixed 2-byte length framing (0x24 / 0x00 / 0x22) and added Fmt=AUTO multi-format + curated GM Global-A EEPROM/RAM/D-Flash region prober (V850/RH850/MPC55xx/24Cxx)\n- Added Save Dump button to export readable 0x23 memory blocks to .bin\n- Clear diagnostic verdict when factory Global-A BCM OS locks direct 0x23 reads per GMW3110\n- Includes all v1.7.0 features (E37..E88, 3-6MB Full Flash, DTC, 864B RSA, PIN-OBD, OTA)",
+  "changelog_zh": "- 升级 OBD J2534 0x23 读内存逻辑（符合 GMW3110 2字节长度规范 0x24 / 0x00 / 0x22），新增 Fmt=AUTO 自动探测格式及 GM Global-A 常见 EEPROM/RAM/D-Flash 地址段\n- 新增“保存数据”按钮，可将 0x23 读取到的内存块导出为 .bin 文件\n- 当原厂 Global-A BCM 固件按 GMW3110 规范锁定 0x23 读取时给出清晰诊断说明\n- 包含 v1.7.0 全部功能（E37..E88、3-6MB 整车 Flash、DTC、864B RSA、PIN-OBD、OTA）"
 }

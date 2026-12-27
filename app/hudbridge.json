@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 287,
-  "versionName": "2.8.7",
+  "versionCode": 288,
+  "versionName": "2.8.8",
   "apk": "app/HudBridge.apk",
-  "size": 15673561,
-  "sha256": "8e0304c4207b9b1bf876f8f97ee5be1db16f4c239768cd637ef622e27e82e39a",
-  "notes": "",
-  "updatedAt": "2026-12-26 18:37:04"
+  "size": 15685849,
+  "sha256": "b68995696e0b221596f95fdaf9eeb07d0b6304a23ee855624cfe4d6a64809386",
+  "notes": "v2.8.8: Camera 360 2 quy tắc (<20/>30 km/h & Xi-nhan <30 Trái/Phải) + PIP nổi AVMCamera di chuyển & nhớ vị trí; Phát Wi-Fi 4G trực tiếp (HotspotShellEntry + tether wlan0); Chế độ Cắm trại; Chống giết nền BYD accmodemanager; Gán phím vô-lăng mở rộng",
+  "updatedAt": "2026-12-27 18:13:13"
 }

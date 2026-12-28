@@ -1,10 +1,10 @@
 {
-    "package":  "com.ntk.hudbridge",
-    "versionCode":  296,
-    "versionName":  "2.8.16",
-    "apk":  "app/HudBridge.apk",
-    "size":  15726809,
-    "sha256":  "02dd6c737737a5b661248e57d4ee715090dc02103ebf12845b3f23b5fc1f5466",
-    "notes":  "Sua loi day chi dan dan duong len man ODO 5 inch BYD Atto 3 (ADAS / Quoc te) va Dolphin: chay song song 2 kenh AutoNavi (IS_BYD_MAP=false + true, chuan chuoi khoang cach) va ghi truc tiep BYD HAL (BYDAutoInstrumentDevice/SettingDevice Domestic + Overseas + bien toc do ISA)",
-    "updatedAt":  "2026-12-28 12:10:03"
+  "package": "com.ntk.hudbridge",
+  "versionCode": 305,
+  "versionName": "2.8.25",
+  "apk": "app/HudBridge.apk",
+  "size": 16079769,
+  "sha256": "668c18898e3bb15ea66cca2c1ba8b4e660ab753d174274afca405b18d86b0f6d",
+  "notes": "",
+  "updatedAt": "2026-12-28 19:36:22"
 }

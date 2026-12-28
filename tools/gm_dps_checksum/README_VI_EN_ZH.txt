@@ -1,8 +1,8 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v1.7.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.0.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
-  ECM (E37..E88 + Full Flash 3-6MB, E92) | BCM | IPC | DTC Switch Editor |
-  864B 3-Layer RSA-2048 | GM 2-Byte Seed-Key | PIN & OBD J2534 | Safe Auto-OTA
+  ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
+  HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
 ================================================================================
 
 MỤC LỤC / CONTENTS / 目录:
@@ -16,18 +16,25 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v1.7.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.0.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
-   - Kiểm tra & tính lại Checksum tự động cho ECM, BCM, IPC (file lẻ, thư mục,
-     hoặc chỉnh trực tiếp bên trong gói GM DPS .zip).
-   - Giải nén & đóng gói chuẩn E84 RLE cho calibration ECM E80/E84.
-   - Tra cứu & Bật/Tắt trực tiếp mã lỗi DTC (E80 / E84 / E88) kèm tự động tính
-     lại Checksum và nén lại vào gói DPS.
+   - Kiểm tra & tính lại Checksum tự động cho ECM (E37..E98 + Full Flash + Delphi
+     MR140/HV240), TCM (T43/T76/T87), FSCM (OS 0x200 & Cal 3), BCM, IPC/HVAC/K41
+     và các module Global-A Little-Endian (HMI 2.5 MyLink, IPC P16 RH850, ARM).
+   - Kích hoạt tính năng xe (Vehicle Feature Activator — quy tắc đã xác minh từ
+     file GM thật: HMI 2.5 VIM, Astra J FogLight, Malibu BCM, Astra K A11 UVC):
+     tự nhận diện PN/Slot, hiển thị rõ file & offset bản bung + byte Zin -> Mod,
+     tự động bung -> vá -> tính lại Checksum -> đóng gói lại & xác minh hậu ghi.
+   - Giải nén & đóng gói chuẩn E84 RLE (FF..00) và FFFF_0001 LZMA1 (FF..01,
+     dict 4KB chuẩn bootloader GM) cho calibration ECM E80/E84/E92/E98.
+   - Tra cứu & Bật/Tắt trực tiếp mã lỗi DTC (E80 / E84 / E88 / E98, gồm cả gói
+     E84 RLE, FFFF_0001 LZMA1 và Full Flash) kèm tự động tính lại Checksum & nén lại.
    - Đọc Mã PIN & VIN qua cổng OBD-II (cáp J2534: Bosch MDI, Scanmatik SM2, Autel
      MaxiFlash...) VÀ đọc PIN & VIN 100% offline từ file Dump EEPROM / D-Flash.
-   - Soi & xác thực chữ ký 864B GM RSA-2048 đủ 3 lớp (SHA-256 + File Sig + Root).
+   - Soi & xác thực chữ ký 864B GM RSA-2048 đủ 3 lớp (SHA-256 + File Sig + Root),
+     hỗ trợ đầy đủ Global-A & Global-B (GB_BCM, E88, EPS_TRW đa segment, I3L/I35L...).
    - Tính mã Seed-Key GM 2-byte offline (768 thuật toán chuẩn dllsecurity.dll).
    - Tự kiểm tra & cập nhật phiên bản mới qua OTA có xác thực SHA-256.
 
@@ -37,38 +44,35 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. CÁC MODULE & THUẬT TOÁN HỖ TRỢ
 --------------------------------------------------------------------------------
-   - ECM ACDelco (E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 — Calibration & Full Flash 3-6MB):
-     + Tự động giải nén & nén lại định dạng E84 RLE (header FF FF FF FF 00 00 00 00).
-     + Tự động nhận diện offset CS1 theo đời hộp: +0x20 (E78..E92), +0x1E (E37/E38/E67), +0x1D (A108).
+   - ECM & TCM ACDelco (E37 / E38 / E39 / E40 / E67 / E78 / E80 / E83 / E84 / E92 / E98 / Bolt EV / T43 / T76 / T87 — Calibration & Full Flash 3-6MB):
+     + Tự động giải nén & nén lại cả 2 chuẩn nén GM DPS:
+       * E84 RLE (header FF FF FF FF 00 00 00 00)
+       * FFFF_0001 LZMA1 Alone (header FF FF FF FF 00 00 00 01, dict 4KB — Equinox, Malibu Premier...)
+     + Tự động nhận diện offset CS1 theo đời hộp: +0x20 (E78..E98/T87), +0x1E (E37/E38/E67/E40), +0x1D (A108), +0x1C (TCM T43/T76 & P12).
      + Hỗ trợ file Full Flash nguyên khối 3MB (E78/E83), 4MB (E80), 6MB (E84): tự động tách & kiểm tra/sửa toàn bộ segment (8102..8506: SB0..SB3 + CS1 + CS2) và tra cứu/bật-tắt DTC trực tiếp trên 1 file Full Flash duy nhất.
-     + Nhận diện & bảo vệ read-only gói Bosch EDC17/MED17 TriCore (RSA/CRC nội bộ).
+     + Xác thực read-only CS1 + CS2 trên file OS ACDelco (header copy 0x100 T43/T76, 0x200 FSCM 20791915/20964291 và 0x800 E78/E80/E84/E92/E98) — không bao giờ ghi đè OS RSA.
+     + Hỗ trợ đầy đủ FSCM Cal 3 (0x8304 0x2001 2KB đuôi AA 55 55 AA — CS1 CRC-16/ARC trên 256B đầu [0x02..0x100), CS2 toàn file) và xác thực read-only Delphi MR140/HV240 (Aveo/Lacetti 256KB zero-sum Cal 0x30000..0x38000 & Flash 0x00002..0x40000).
+     + Nhận diện & bảo vệ read-only gói Bosch ME17/EDC17/MED17 TriCore, Delphi MT80.1, Siemens/Continental Simtec 76.1, Hitachi/Jatco CVT TCM, B218L/SOD Radar, K177 HV Battery (Bolt EV) và K17 EBCM ABS.
      + Level-2 Safety Monitor Blocks (u16BE sum -> bù 2 u32BE):
-       * Hồ sơ cố định đã xác minh: 25202941 (E84 SB0..SB2), 25202953 (E84 SB3),
-         12691910 (E80 SB0..SB2).
-       * Tự động dò chuỗi 3 khối Safety Block (SB0..SB2) cho các calibration
-         E80/E84 segment 0x8506 khác (vd: 24111389, 24116544...).
-       * Các Part Number khác chưa có hồ sơ Safety Block sẽ chỉ kiểm tra/sửa
-         CS1 & CS2 và hiển thị cảnh báo rõ — tuyệt đối không ghi đè vùng lạ.
-     + Tính CS1 @ +0x0020 (CRC-16/ARC, Little-Endian) và CS2 @ +0x0000 (Bù 2 u16 BE).
-     + Tự động BỎ QUA file ECM OS/Boot có chữ ký RSA để tránh làm hỏng hộp ECU.
+       * 35 hồ sơ cố định đã xác minh (E84/E80/E78/E83/E39/E92/E98/Bolt EV cả 0x8506 lẫn 0x8304 SB3 — gồm 12724606, 12696696, 55517234 — tính lại chính xác ngay cả khi sửa trực tiếp bên trong vùng Safety Block).
+       * Tự động dò Safety Block cho các bản 0x8506 (3 khối E80/E84 & 1 khối E98/Bolt EV) và 0x8304 12KB (SB3).
+     + Tính CS1 (CRC-16/ARC, Little-Endian) và CS2 @ +0x0000 (Bù 2 u16 BE).
 
-   - ECM ACDelco E88 (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
-     + Tự động giải nén container 04020000 chuẩn LZMA1 Alone trong gói DPS E88
-       (vd Trax 2023/2024, ZR5 E88, 19MY K34).
-     + Kiểm tra đầy đủ 4 lớp: CS1 (CRC-16/ARC LE), CS2 (Bù 2 u16 BE), Header
-       SHA-256 và chữ ký số RSA-2048 PKCS#1 v1.5.
-     + Chỉ hỗ trợ KIỂM TRA (không thể ký lại RSA-2048 khi thiếu khóa riêng của GM).
-       Container 04020000 mã hóa / không phải LZMA1 được bỏ qua an toàn.
+   - ECM ACDelco E88 & Global-B GB_BCM (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
+     + Tự động giải nén container 04020000 chuẩn LZMA1 Alone (Trax E88, ZR5, 19MY K34, Tahoe 2022 Global-B BCM...).
+     + Hỗ trợ động header 0301 đa segment (delta 0, 12, 20..132; pad 0/4/8B) — kiểm tra đủ 4 lớp: CS1, CS2, Header SHA-256 và RSA-2048 PKCS#1 v1.5 (chỉ đọc).
 
-   - BCM GM Global-A (Calibration & OS, hỗ trợ cả file thường và file nén GZip):
+   - BCM GM Global-A (Calibration & OS, hỗ trợ RAW và GZip):
      + Tính checksum @ +0x0000 theo chuẩn Bù 1 u16 Big-Endian (~sum_u16_BE).
 
-   - IPC GM UDB (Đồng hồ táp-lô — Calibration & OS):
+   - IPC GM UDB / HVAC (K33) / Park Assist (K41) — Calibration & OS:
      + Tính checksum @ +0x0000 theo chuẩn Bù 2 u16 Big-Endian (-sum_u16_BE).
 
-   - Container 0301 ký RSA-2048 (IPC_C4B / I35L / I3L / LOWRADIO / BYOM2 / EPS...):
-     + Kiểm tra 3 lớp: Inner Payload Bù 2 u16 BE (nếu là UDB), Header SHA-256
-       và chữ ký RSA-2048 (chỉ đọc, không sửa đổi).
+   - GM Global-A Little-Endian (HMI 2.5 MyLink, IPC P16 RH850, Module ARM):
+     + Tính checksum @ +0x0000 theo chuẩn Bù 2 u16 Little-Endian (-sum_u16_LE), hỗ trợ cả file độ dài lẻ (HMI 2.5, đệm byte cao 0x00) lẫn độ dài chẵn (IPC P16 Equinox, Impala ARM).
+
+   - Container 0301 ký RSA-2048 (GB_BCM / IPC_C4B / I35L / I3L / LOWRADIO / BYOM2 / EPS_NXT / EPS_TRW...):
+     + Kiểm tra 3–4 lớp: Inner CS (nếu có), Header SHA-256 và chữ ký RSA-2048 (chỉ đọc).
 
    - Bảng cấu hình GM Config Table (ZX / AB / AC / AD / AA / BA / FA / GA...):
      + Nhận diện Part Number, mã bảng, số bản ghi và bỏ qua an toàn (không dùng CS).
@@ -222,9 +226,13 @@ MỤC LỤC / CONTENTS / 目录:
 9. SỬ DỤNG QUA DÒNG LỆNH (CLI — CHO KỸ THUẬT VIÊN / SCRIPT)
 --------------------------------------------------------------------------------
    - Kiểm tra checksum (chỉ đọc, không sửa):
-       GM_DPS_ChecksumTool.exe --verify [--mode=auto|ecm|bcm|ipc] "file" "goi.zip"
+       GM_DPS_ChecksumTool.exe --verify [--mode=auto|ecm|fullflash|bcm|ipc|gmle] "file" "goi.zip"
    - Sửa checksum (ghi nguyên tử + kiểm tra hậu ghi + tạo .bak trừ khi --no-backup):
-       GM_DPS_ChecksumTool.exe --fix [--no-backup] [--mode=auto|ecm|bcm|ipc] "file" "goi.zip"
+       GM_DPS_ChecksumTool.exe --fix [--no-backup] [--mode=auto|ecm|fullflash|bcm|ipc|gmle] "file" "goi.zip"
+   - Kiểm tra & Kích hoạt tính năng xe (Vehicle Features):
+       GM_DPS_ChecksumTool.exe --features-kb
+       GM_DPS_ChecksumTool.exe --features "goi_bcm_hoac_ecm.zip"
+       GM_DPS_ChecksumTool.exe --feature-apply=hmi25-vim-lockout,hmi25-vim-speed [--revert] [--no-backup] "goi_hmi.zip"
    - Tra cứu vị trí mã lỗi DTC:
        GM_DPS_ChecksumTool.exe --dtc=P0420,P0615 "goi_ecm.zip"
        GM_DPS_ChecksumTool.exe --dtc=all "goi_ecm.zip"
@@ -268,17 +276,22 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v1.7.0 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.0.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
-   - Automatic checksum verification & recalculation for ECM, BCM, and IPC
-     (individual files, folders, or in-place inside GM DPS .zip archives).
-   - E84 RLE unpacking & repacking for ACDelco E80/E84 calibrations.
-   - Interactive DTC Locator & Switch Editor (E80 / E84 / E88) with automatic
-     checksum recalculation and DPS repack.
+   - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
+     + Delphi MR140/HV240), TCM (T43/T76/T87), FSCM (OS 0x200 & Cal 3), BCM,
+     IPC/HVAC/K41, and GM Global-A Little-Endian modules (HMI 2.5, IPC P16, ARM).
+   - Vehicle Feature Activator & Offset Knowledge Base (verified GM real-file
+     rules across HMI 2.5 VIM, Astra J FogLight, Malibu BCM, plus RSA-2048
+     read-only reference for Astra K A11 UVC): unpacks -> patches exact bytes ->
+     recalculates checksums -> repacks & verifies!
+   - E84 RLE (FF..00) & FFFF_0001 LZMA1 (FF..01, 4 KB dict) unpacking & repacking.
+   - Interactive DTC Locator & Switch Editor (E80 / E84 / E88 / E98 — RAW, RLE,
+     FFFF_0001 LZMA1, and Full Flash) with automatic checksum recalculation & repack.
    - Live OBD-II PIN & Diagnostic Reader via SAE J2534 PassThru (Bosch MDI,
      Scanmatik SM2, Autel MaxiFlash) PLUS 100% offline EEPROM / D-Flash PIN reader.
-   - 864B GM 0301 3-Layer RSA-2048 Signature Verifier & Inspector.
+   - 864B GM 0301 3-Layer RSA-2048 Signature Verifier & Inspector (Global-A & Global-B).
    - Offline GM 2-byte Seed-Key calculator (768 dllsecurity.dll algorithms).
    - Quiet SHA-256-verified Auto-OTA updater.
 
@@ -288,34 +301,20 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. SUPPORTED MODULES & ALGORITHMS
 --------------------------------------------------------------------------------
-   - ACDelco ECM (E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 — Calibration & 3-6MB Full Flash):
-     + Unpacks & re-packs E84 RLE format (FF FF FF FF 00 00 00 00) automatically.
-     + Auto-detects CS1 offset per generation: +0x20 (E78..E92), +0x1E (E37/E38/E67), +0x1D (A108).
-     + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84): verifies & repairs all embedded calibration segments (8102..8506: SB0..SB3 + CS1 + CS2) and supports single-file Full Flash DTC search/toggle.
-     + Cleanly identifies Bosch EDC17/MED17 TriCore GM DPS files as read-only (internal Bosch RSA/CRC).
-     + Level-2 Safety Monitor Blocks (u16BE sum -> 32-bit BE 2's complement):
-       * Verified pinned profiles: 25202941 (E84 SB0..SB2), 25202953 (E84 SB3),
-         12691910 (E80 SB0..SB2).
-       * Dynamic 3-block Safety Block (SB0..SB2) auto-detection for E80/E84
-         segment 0x8506 calibrations (e.g., 24111389, 24116544).
-       * Unverified part numbers check/fix CS1 & CS2 only and show a clear warning.
-     + Recalculates CS1 @ +0x0020 (CRC-16/ARC LE) and CS2 @ +0x0000 (16-bit BE 2's comp).
-     + Automatically SKIPS RSA-signed ECM OS/Boot segments to prevent bricking.
+   - ACDelco ECM & TCM (E37 / E38 / E39 / E40 / E67 / E78 / E80 / E83 / E84 / E92 / E98 / Bolt EV / T43 / T76 / T87 — Calibration & 3-6MB Full Flash):
+     + Unpacks & re-packs both GM DPS compression formats: E84 RLE (FF..00) and FFFF_0001 LZMA1 Alone (FF..01, 4 KB dict).
+     + Auto-detects CS1 offset per generation: +0x20 (E78..E98/T87), +0x1E (E37/E38/E67/E40), +0x1D (A108), +0x1C (TCM T43/T76 & P12).
+     + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84), FSCM Cal 3 partial-range CS1 (0x02..0x100), read-only OS header-copy verification (0x100 T43/T76, 0x200 FSCM, 0x800 E78..E98), and Delphi MR140/HV240 256KB zero-sum verification.
+     + Read-only identification for Bosch ME17/EDC17/MED17, Delphi MT80.1, Simtec 76.1, Hitachi/Jatco CVT TCM, B218L Radar, K177 HV Battery, and K17 EBCM ABS.
+     + Level-2 Safety Monitor Blocks: 35 verified pinned profiles (0x8506 & 0x8304 SB3 across E39..E98 & Bolt EV) plus dynamic auto-detection for 0x8506 (3-block & 1-block) and 0x8304 (SB3).
 
-   - ACDelco E88 (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
-     + Unpacks 04020000 LZMA1 Alone containers automatically (e.g., Trax E88, ZR5, 19MY K34).
-     + Verifies all 4 layers: inner CS1, inner CS2, Header SHA-256, and RSA-2048
-       PKCS#1 v1.5 signature (verify-only; re-signing requires GM's private key).
-       Non-LZMA / encrypted 04020000 containers are safely skipped.
+   - ACDelco E88 & Global-B GB_BCM (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
+     + Supports dynamic multi-segment 0301 headers (delta 0, 12..132; pad 0/4/8B) with 4-layer read-only verification (CS1, CS2, SHA-256, RSA-2048).
 
-   - GM Global-A BCM (Calibration & OS, raw and GZip):
-     + Checksum @ +0x0000 using 16-bit Big-Endian 1's complement (~sum).
-
-   - GM UDB IPC (Instrument Cluster — Calibration & OS):
-     + Checksum @ +0x0000 using 16-bit Big-Endian 2's complement (-sum).
-
-   - GM 0301 RSA-Signed Containers (IPC_C4B / I35L / I3L / LOWRADIO / BYOM2 / EPS...):
-     + 3-layer verification: Inner UDB u16BE checksum, SHA-256, and RSA-2048 (read-only).
+   - GM Global-A BCM (raw & GZip): +0x0000 16-bit Big-Endian 1's complement (~sum).
+   - GM UDB IPC / HVAC (K33) / Park Assist (K41): +0x0000 16-bit Big-Endian 2's complement (-sum).
+   - GM Global-A Little-Endian (HMI 2.5 MyLink, IPC P16 RH850, ARM modules): +0x0000 16-bit Little-Endian 2's complement (-sum, supporting both odd & even lengths).
+   - GM 0301 RSA-Signed Containers (GB_BCM / IPC_C4B / I35L / I3L / LOWRADIO / BYOM2 / EPS_NXT / EPS_TRW...): 3-4 layer read-only verification.
 
    - GM Config/Record Tables (ZX / AB / AC / AD / AA / BA / FA / GA...):
      + Identifies Part Number, tag, and record count and skips safely (no checksum).
@@ -449,9 +448,13 @@ MỤC LỤC / CONTENTS / 目录:
 9. COMMAND-LINE INTERFACE (CLI — FOR AUTOMATION / SCRIPTS)
 --------------------------------------------------------------------------------
    - Verify checksums (read-only):
-       GM_DPS_ChecksumTool.exe --verify [--mode=auto|ecm|bcm|ipc] "file" "pkg.zip"
+       GM_DPS_ChecksumTool.exe --verify [--mode=auto|ecm|fullflash|bcm|ipc|gmle] "file" "pkg.zip"
    - Fix checksums (atomic write + post-verify + .bak unless --no-backup):
-       GM_DPS_ChecksumTool.exe --fix [--no-backup] [--mode=auto|ecm|bcm|ipc] "file" "pkg.zip"
+       GM_DPS_ChecksumTool.exe --fix [--no-backup] [--mode=auto|ecm|fullflash|bcm|ipc|gmle] "file" "pkg.zip"
+   - Scan / Apply / Revert Vehicle Features (+ Knowledge Base):
+       GM_DPS_ChecksumTool.exe --features-kb
+       GM_DPS_ChecksumTool.exe --features "bcm_or_ecm_pkg.zip"
+       GM_DPS_ChecksumTool.exe --feature-apply=hmi25-vim-lockout,hmi25-vim-speed [--revert] [--no-backup] "hmi_pkg.zip"
    - Locate DTC switches:
        GM_DPS_ChecksumTool.exe --dtc=P0420,P0615 "ecm_pkg.zip"
        GM_DPS_ChecksumTool.exe --dtc=all "ecm_pkg.zip"
@@ -492,15 +495,19 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v1.7.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.0.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
-   - ECM / BCM / IPC 标定与系统文件校验和自动验证与修复（单文件、文件夹或 .zip）。
-   - ACDelco E80 / E84 压缩标定文件（E84 RLE）一键解压与打包校验。
-   - DTC 故障码定位与直接开关编辑（E80 / E84 / E88），修改后自动重算校验和打包。
+   - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
+     小端模块 (HMI 2.5、P16 仪表、ARM) 校验和自动验证与修复。
+   - 车辆功能激活与偏移知识库（内置实测验证规则：HMI 2.5 行车视频 VIM、雅特 J
+     雾灯、迈锐宝 BCM 及雅特 K A11 UVC RSA 只读参考），一键自动解压、修改、
+     重算校验和并打包校验（支持一键恢复原厂）。
+   - E84 RLE (FF..00) 与 FFFF_0001 LZMA1 (FF..01, 4KB 字典) 一键解压与打包校验。
+   - DTC 故障码定位与直接开关编辑（E80 / E84 / E88 / E98），自动重算校验和并打包。
    - OBD-II 实车读 PIN / VIN 诊断（支持 J2534: Bosch MDI、Scanmatik SM2、Autel VCI）
      以及 100% 离线芯片数据 EEPROM / D-Flash 读 PIN 码与 VIN。
-   - GM 864B (0301) 三层 RSA-2048 验签与结构分析工具。
+   - GM 864B (0301) 三层 RSA-2048 验签与结构分析（全面兼容 Global-A 与 Global-B）。
    - GM 2 字节种子密钥离线计算器（完整 768 套 dllsecurity.dll 算法）。
    - 安全静默 OTA 在线自动检测与 SHA-256 强校验更新。
 
@@ -509,27 +516,20 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 2. 支持的模块与算法
 --------------------------------------------------------------------------------
-   - ACDelco ECM（E37 / E38 / E67 / E78 / E80 / E83 / E84 / E92 标定与 3-6MB Full Flash）：
-     + 自动解压与重新打包 E84 RLE（文件头 FF FF FF FF 00 00 00 00）。
-     + 自动识别各代 CS1 偏移：+0x20（E78..E92）、+0x1E（E37/E38/E67）、+0x1D（A108）。
-     + 支持 3MB (E78/E83) / 4MB (E80) / 6MB (E84) 整车 Full Flash 数据：自动分段校验/修复全部标定段（SB0..SB3 + CS1 + CS2）并支持单文件直接 DTC 定位与开关。
-     + 自动识别博世 EDC17/MED17 TriCore 标定包为只读保护（防止误改）。
-     + 二级安全监控块（u16BE 求和取 32 位大端补码）：
-       * 已验证内置配置：25202941 (E84 SB0..SB2)、25202953 (E84 SB3)、
-         12691910 (E80 SB0..SB2)。
-       * 自动检测 E80/E84 0x8506 段三组安全块 SB0..SB2（如 24111389、24116544）。
-       * 其余未验证零件号仅校验/修复 CS1 & CS2 并给出明确提示，绝不误改数据。
-     + 自动计算 CS1 @ +0x0020（CRC-16/ARC 小端）及 CS2 @ +0x0000（16位大端补码）。
-     + 自动保护跳过带 RSA 签名的 ECM OS/Boot 文件，防止变砖。
+   - ACDelco ECM 与 TCM（E37..E98 / Bolt EV / T43 / T76 / T87 标定与 3-6MB Full Flash）：
+     + 自动解压与重新打包 E84 RLE（FF..00）及 FFFF_0001 LZMA1（FF..01, 4KB 字典）。
+     + 自动识别各代 CS1 偏移：+0x20（E78..E98/T87）、+0x1E（E37/E38/E67/E40）、+0x1D（A108）、+0x1C（TCM T43/T76 & P12）。
+     + 支持 3-6MB Full Flash 分段修复、FSCM Cal 3 (0x02..0x100) 校验、ACDelco OS（0x100/0x200/0x800 头部副本）及德尔福 MR140/HV240 256KB 零和校验。
+     + 自动只读保护识别博世 ME17/EDC17/MED17、德尔福 MT80.1、西门子 Simtec 76.1、日立 CVT TCM、B218L 雷达、K177 电池包及 K17 EBCM。
+     + 35 组已验证安全块内置配置（0x8506 与 0x8304 SB3）+ 自动安全块检测。
 
-   - ACDelco E88（04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2）：
-     + 自动解压 E88 DPS 包中的 04020000 LZMA1 容器（如 Trax、ZR5、19MY K34）。
-     + 完整校验 4 层：内部 CS1、内部 CS2、头部 SHA-256 及 RSA-2048 签名（仅校验，
-       无通用私钥无法重签）。非 LZMA1 / 加密 04020000 容器安全跳过。
+   - ACDelco E88 与 Global-B GB_BCM（04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2）：
+     + 支持多段 0301 容器（delta 0, 12..132; pad 0/4/8B），完整四层只读校验。
 
-   - 通用 Global-A BCM（支持原始与 GZip 压缩）：+0x0000 16位大端反码（~sum）。
-   - 通用 UDB IPC 仪表：+0x0000 16位大端补码（-sum）。
-   - 通用 0301 RSA 签名容器（IPC_C4B / I35L / LOWRADIO / BYOM2 / EPS 等）：三层只读校验。
+   - 通用 Global-A BCM（RAW/GZip）：+0x0000 16位大端反码（~sum）。
+   - 通用 UDB IPC / HVAC (K33) / 泊车模块 (K41)：+0x0000 16位大端补码（-sum）。
+   - 通用 Global-A 小端模块（HMI 2.5、P16 仪表 RH850、ARM 模块）：+0x0000 16位小端补码（支持奇偶字节长度）。
+   - 通用 0301 RSA 签名容器（GB_BCM / IPC_C4B / I35L / I3L / LOWRADIO / BYOM2 / EPS_NXT / EPS_TRW 等）：三至四层只读校验。
    - 通用配置记录表（ZX / AB / AC / AD / AA / BA / FA / GA 等）：自动识别并安全跳过。
    - “自动识别”模式绝不盲猜；自动跳过 Utility、.tbl、.xml、.cfg、.bak、PE 可执行
      文件及嵌套 ZIP；兼容 GM DPS 常见的非标准 EOCD .zip 压缩包。

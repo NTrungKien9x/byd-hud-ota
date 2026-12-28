@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 289,
-  "versionName": "2.8.9",
+  "versionCode": 292,
+  "versionName": "2.8.12",
   "apk": "app/HudBridge.apk",
-  "size": 15685849,
-  "sha256": "d33d47827500b66326368b5bf71e428002b41aa65f70b45504b4ea32af7c5556",
-  "notes": "v2.8.9: Bổ sung chống chồng chéo CAM_HANDOFF 0ms tự nhả PIP khi cam 360 zin (com.byd.avc) xuất hiện; Camera 360 2 quy tắc + PIP di chuyển nhớ vị trí; Phát Wi-Fi 4G trực tiếp; Chế độ Cắm trại; Chống giết nền BYD accmodemanager; Gán phím vô-lăng",
-  "updatedAt": "2026-12-27 18:41:08"
+  "size": 15689945,
+  "sha256": "8d45e8aa623a9cc3cb820fa3cde489e3516fda64b269c7618ea7e3cb78b65986",
+  "notes": "Cho phep nut Test PIP va xi-nhan khi dang do so P, chi cuong buc tat PIP khi ve so lui R",
+  "updatedAt": "2026-12-28 07:48:26"
 }

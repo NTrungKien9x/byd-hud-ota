@@ -1,10 +1,10 @@
 {
     "package":  "com.ntk.hudbridge",
-    "versionCode":  293,
-    "versionName":  "2.8.13",
+    "versionCode":  294,
+    "versionName":  "2.8.14",
     "apk":  "app/HudBridge.apk",
-    "size":  15714521,
-    "sha256":  "a7e7a1f6e7ccbaa02853d8c0dcd74b688c72421608de0d44a11263237611914d",
-    "notes":  "",
-    "updatedAt":  "2026-12-28 09:34:23"
+    "size":  15718617,
+    "sha256":  "78ea39a4ae62d1d20cd3718afae3523eb065ba364f8aac4c87dbaf2caedc09dd",
+    "notes":  "Ho tro tu dong nhan dien cam hanh trinh qua cong USB (Camera2 UVC \u0026 USB mang RNDIS) + Wi-Fi, dung ngay khong can kich hoat ban quyen (tu doc bien bao, canh bao va bat PIP 3D ADAS noi)",
+    "updatedAt":  "2026-12-28 09:55:06"
 }

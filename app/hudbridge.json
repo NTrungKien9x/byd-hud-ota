@@ -1,10 +1,10 @@
 {
-  "package": "com.ntk.hudbridge",
-  "versionCode": 292,
-  "versionName": "2.8.12",
-  "apk": "app/HudBridge.apk",
-  "size": 15689945,
-  "sha256": "8d45e8aa623a9cc3cb820fa3cde489e3516fda64b269c7618ea7e3cb78b65986",
-  "notes": "Cho phep nut Test PIP va xi-nhan khi dang do so P, chi cuong buc tat PIP khi ve so lui R",
-  "updatedAt": "2026-12-28 07:48:26"
+    "package":  "com.ntk.hudbridge",
+    "versionCode":  293,
+    "versionName":  "2.8.13",
+    "apk":  "app/HudBridge.apk",
+    "size":  15714521,
+    "sha256":  "a7e7a1f6e7ccbaa02853d8c0dcd74b688c72421608de0d44a11263237611914d",
+    "notes":  "",
+    "updatedAt":  "2026-12-28 09:34:23"
 }

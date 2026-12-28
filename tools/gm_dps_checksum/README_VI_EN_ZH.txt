@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.0.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.1.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.0.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.1.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -118,8 +118,9 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 5. TRA CỨU & BẬT/TẮT MÃ LỖI DTC TRỰC TIẾP (NÚT "Tra cứu DTC")
 --------------------------------------------------------------------------------
-   Hỗ trợ đầy đủ ACDelco E80, E84 và E88 (cả bản 5-segment 0x8405 lẫn 6-segment
-   0x8506 như 19MY K34), tự động chặn chính xác cuối bảng OBD (không lẫn rác).
+   Hỗ trợ đầy đủ ACDelco E38 / E67 (PowerPC Book-E 32-bit), E80, E84, E98 và E88
+   (cả bản 5-segment 0x8405 lẫn 6-segment 0x8506 như 19MY K34 và Full Flash 3-6MB),
+   tự động đối chiếu lệnh máy lbzx chuẩn xác & chặn đúng cuối bảng OBD (không lẫn rác).
 
    Cách dùng:
    - Bước 1: Kéo thả gói ECM .zip đầy đủ (hoặc nạp cả file OS + Calibration) vào
@@ -192,20 +193,26 @@ MỤC LỤC / CONTENTS / 目录:
      * Tự động phát hiện mọi cáp J2534 đã cài trên máy (Bosch MDI, Scanmatik SM2
        USB, Autel MaxiFlash VCI/JVCI/VCMI, Mongoose, Tactrix...). Bấm "Test Driver"
        để kiểm tra nạp DLL 32-bit.
-     * Chọn hộp mục tiêu (BCM Global-A 0x241/0x641 HS-CAN/SW-CAN, ECM 0x7E0/0x7E8,
-       TCM 0x7E2/0x7EA, IPC 0x24C/0x64C SW-CAN, EPS, EBCM, SDM, Radio, HVAC) hoặc
-       bấm "Quét hộp ECU (HS/SW)" để quét tự động toàn bộ hộp đang online (chuẩn
-       broadcast GMLAN 0x101 1A B0, có xung kích HV Wakeup 0x100 trên SW-CAN).
-     * "▶ Đọc VIN, Info & Seed (An toàn)": chỉ đọc điện áp ắc-quy, VIN (1A 90 /
-       22 F1 90), Part Number, MEC và Seed 2-byte/5-byte (không ghi vào xe).
-     * "Mở khóa 0x27 & Đọc PIN OBD": hỗ trợ mở khóa bằng thuật toán 2-byte tích
-       hợp (hoặc Key 2B/5B nhập tay), dừng ngay nếu hộp báo sai Key để tránh khóa
-       10 phút; tùy chọn quét bộ nhớ chỉ đọc 0x23 dò mã PIN 4 số.
+     * Chọn 1 trong 16 hộp mục tiêu (BCM K9 0x40 Algo EA, ECM K20 0x11 Algo 8F,
+       TCM K71, IPC P16 0x60 Algo 37/5F/D6/EE, EPS K43 Algo 38, EBCM K17, SDM K36,
+       Radio A11, HMI 2.5 K74, HVAC K33, Park Assist K41 0xBB Algo 00, FSCM K27,
+       HV Battery K177, TDM/Immo K114B, CGM K56) hoặc bấm "Quét hộp ECU" để quét tự
+       động toàn xe (GMLAN 0x101 1A B0 + UDS 0x7DF + HV Wakeup 0x100 trên SW-CAN).
+     * "▶ Đọc VIN/Seed": chỉ đọc điện áp ắc-quy, VIN (1A 90 / 22 F1 90 / 09 02),
+       Part Number, MEC và Seed 2-byte/5-byte (không ghi vào xe).
+     * "Mở 0x27 & PIN": hỗ trợ mở khóa bằng thuật toán 2-byte tích hợp (tự điền
+       Algo từ XML GM chuẩn) hoặc Key 2B/5B nhập tay, dừng ngay nếu hộp báo sai Key
+       để tránh khóa 10 phút; tùy chọn quét bộ nhớ chỉ đọc 0x23 dò mã PIN 4 số.
+     * "Đọc DTC (OBD)" & "Xóa DTC": đọc mã lỗi trực tiếp từ hộp qua UDS 0x19 02 FF,
+       GMLAN 0xA9 81 (lắng nghe CAN 0x5E8) và OBD-II 0x03/0x07; xóa lỗi UDS 0x14 /
+       GMLAN 0x04 kèm hộp thoại xác nhận an toàn.
    - Thẻ 2 — Đọc PIN & VIN từ File Dump EEPROM / D-Flash (100% Offline):
      * Kéo thả hoặc chọn file Dump EEPROM/Flash:
        + ECM ACDelco E84 / E80 / E78 / E83 (128KB/64KB/Full Flash): xác thực
          2 bank (+0x00504 & +0x10504) khớp tuyệt đối kèm VIN (+0x004B0).
-       + BCM / IPC Global-A (24C16, 24C32, 95160, 95320, 24C64, D-Flash): tự dò
+       + BCM Continental/Bosch Global-A 24C32/95320 (HTMIKRON 64B blocks): giải mã
+         chính xác PIN @ +0x00A7 (gồm cả BCM mới/virgin) & VIN @ +0x01E8.
+       + BCM / IPC Global-A khác (24C16, 24C32, 95160, 95320, 24C64, D-Flash): tự dò
          chuỗi PIN 4 số ASCII song bản (mirror) và dạng đảo bit XOR 0xFF.
 
 --------------------------------------------------------------------------------
@@ -355,8 +362,9 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 5. INTERACTIVE DTC LOCATOR & SWITCH EDITOR ("Find DTC")
 --------------------------------------------------------------------------------
-   Supports ACDelco E80, E84, and E88 (both 5-segment 0x8405 and 6-segment
-   0x8506 layouts like 19MY K34) with exact monotonic OBD table boundary detection.
+   Supports ACDelco E38/E67 (PowerPC Book-E), E80, E84, E98, Full Flash, and E88
+   (both 5-segment 0x8405 and 6-segment 0x8506 layouts) with disassembly-exact lbzx
+   offset resolution and monotonic OBD table boundary detection.
 
    Steps:
    - Step 1: Load the full ECM .zip (or both OS + Calibration files) into the
@@ -422,15 +430,16 @@ MỤC LỤC / CONTENTS / 目录:
      * Auto-detects installed J2534 adapters (Bosch MDI, Scanmatik SM2, Autel
        MaxiFlash VCI/JVCI/VCMI, Mongoose, Tactrix) with 1-click "Test DLL".
      * Supports HS-CAN (500 kbps) & SW-CAN (33.3 kbps J2534-2 with HV Wakeup 0x100)
-       across BCM (0x241/0x641), ECM (0x7E0/0x7E8), TCM (0x7E2/0x7EA), IPC
-       (0x24C/0x64C SW-CAN), EPS, EBCM, SDM, Radio & HVAC, plus 1-click "Auto-Scan
-       ECUs" (GMLAN 0x101 1A B0). Reads Battery Voltage, VIN (1A 90 / 22 F1 90), Part
-       Number, ECU Address, MEC, 2B/5B Seed, optional 0x27 unlock (stops immediately
-       on NRC to prevent lockout), and read-only 0x23 memory PIN scan.
+       across 16 presets (BCM K9 Algo EA, ECM K20 Algo 8F, TCM K71, IPC P16 Algo
+       37/5F/D6/EE, EPS K43 Algo 38, EBCM, SDM, Radio, HMI 2.5 K74, HVAC, Park
+       Assist K41, FSCM K27, HV Battery K177, TDM/Immo, CGM) plus "Scan ECUs".
+       Reads VBatt, VIN, Part Number, ECU Addr, MEC, 2B/5B Seed, optional 0x27
+       unlock + read-only 0x23 memory PIN scan, plus Live "Read DTC" (UDS 0x19 02,
+       GMLAN 0xA9 81 on CAN 0x5E8, OBD-II 0x03/0x07) and confirmed "Clear DTC".
    - Tab 2 — Offline EEPROM / D-Flash Dump PIN Reader:
-     * Drag & drop ECM E84/E80/E78/E83 dumps (verified dual-bank +0x504/+0x10504
-       and dynamic VIN+0x54 matching) or Global-A BCM/IPC dumps (24C16/24C32/
-       95160/95320/24C64, mirror & XOR-0xFF PIN detection).
+     * Drag & drop ECM E84/E80/E78/E83 dumps (+0x504/+0x10504 & VIN+0x54),
+       verified Continental/Bosch Global-A BCM 24C32/95320 HTMIKRON dumps
+       (PIN @ +0x00A7, VIN @ +0x01E8), or generic Global-A BCM/IPC EEPROMs.
 
 --------------------------------------------------------------------------------
 8. SAFE AUTO-OTA UPDATER ("OTA Update")
@@ -560,8 +569,8 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 5. DTC 故障码定位与直接开关编辑（“故障码定位”按钮）
 --------------------------------------------------------------------------------
-   完整支持 ACDelco E80 / E84 / E88（含 5 段 0x8405 与 6 段 0x8506 如 19MY K34），
-   精准截断递增 OBD 表尾，杜绝尾部乱码偏移。
+   完整支持 ACDelco E38 / E67 (PowerPC Book-E)、E80 / E84 / E98 / Full Flash 与 E88
+   （含 5 段 0x8405 与 6 段 0x8506），通过反汇编 lbzx 精确定位偏移并截断表尾。
 
    使用步骤：
    - 第 1 步：先在主界面拖入完整 ECM .zip（或同时加载 OS + 标定文件），点击“故障码定位”。
@@ -612,14 +621,15 @@ MỤC LỤC / CONTENTS / 目录:
    - 选项卡 1 — OBD-II 实车读取 (SAE J2534 PassThru)：
      * 自动识别已安装的 32 位 J2534 诊断盒（Bosch MDI、Scanmatik SM2、Autel MaxiFlash
        VCI/JVCI/VCMI 等），支持一键“测试驱动”。
-     * 支持 HS-CAN 500k 与 SW-CAN 33.3k（含 0x100 高压唤醒），内置 BCM (0x241/0x641)、
-       ECM (0x7E0/0x7E8)、TCM (0x7E2/0x7EA)、IPC (0x24C/0x64C SW-CAN) 等 10 个模块及
-       「自动扫描全车模块」(GMLAN 0x101 1A B0)。只读获取电瓶电压、VIN (1A 90 / 22 F1 90)、
-       零件号、模块地址、MEC 与 2B/5B 种子；支持 2 字节算法或手动 Key 安全解锁 (0x27)
-       及只读 0x23 内存扫描 PIN（遇拒绝立即停止防锁死）。
+     * 支持 HS-CAN 500k 与 SW-CAN 33.3k（含 0x100 高压唤醒），内置 16 个模块预设及
+       XML 学习的默认 SecurityAlgoNo（BCM K9 0xEA、ECM K20 0x8F、IPC P16 0x37/5F/D6/EE、
+       EPS K43 0x38、K41 泊车 0x00、HMI 2.5 K74、FSCM K27、K177 电池等）与「扫描全车模块」；
+       支持读取电瓶电压/VIN/零件号/MEC/种子、0x27 解锁与 0x23 读内存扫 PIN，以及实车
+       「读取故障码」(UDS 0x19 / GMLAN 0xA9 0x5E8 / OBD-II 0x03) 与二次确认「清除故障码」。
    - 选项卡 2 — 离线芯片数据 EEPROM / D-Flash 读 PIN 与 VIN：
-     * 直接拖入 ECM E84/E80/E78/E83 数据（自动双区验证 +0x00504 & +0x10504 及 VIN+0x54）
-       或 BCM/IPC 数据（24C16/24C32/95160/95320/24C64 镜像与 XOR 0xFF 检测）。
+     * 直接拖入 ECM E84/E80/E78/E83 数据（+0x00504/+0x10504 及 VIN+0x54）、已验证
+       Continental/Bosch Global-A BCM 24C32/95320 (HTMIKRON, PIN @ +0x00A7, VIN @ +0x01E8)
+       或其他 BCM/IPC 芯片数据（24C16/24C32/95160/95320/24C64 镜像与 XOR 0xFF 检测）。
 
 --------------------------------------------------------------------------------
 8. 安全 OTA 自动更新（“OTA 更新”按钮）
@@ -668,5 +678,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v1.7.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.1.0
 ================================================================================

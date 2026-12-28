@@ -1,10 +1,10 @@
 {
     "package":  "com.ntk.hudbridge",
-    "versionCode":  295,
-    "versionName":  "2.8.15",
+    "versionCode":  296,
+    "versionName":  "2.8.16",
     "apk":  "app/HudBridge.apk",
-    "size":  15722713,
-    "sha256":  "5250dd562e6ea0a588126440284cb5d2522804a406d6aebfffcd55ce2ea8ec05",
-    "notes":  "Tich hop day chi dan dan duong Turn-by-Turn (Google Maps / VietMap / Waze / GOFA) len man ODO 5 inch BYD (cho o TPMS), kem tu nhan cam hanh trinh USB/Wi-Fi va PIP 3D ADAS dung ngay khong can ban quyen",
-    "updatedAt":  "2026-12-28 10:17:26"
+    "size":  15726809,
+    "sha256":  "02dd6c737737a5b661248e57d4ee715090dc02103ebf12845b3f23b5fc1f5466",
+    "notes":  "Sua loi day chi dan dan duong len man ODO 5 inch BYD Atto 3 (ADAS / Quoc te) va Dolphin: chay song song 2 kenh AutoNavi (IS_BYD_MAP=false + true, chuan chuoi khoang cach) va ghi truc tiep BYD HAL (BYDAutoInstrumentDevice/SettingDevice Domestic + Overseas + bien toc do ISA)",
+    "updatedAt":  "2026-12-28 12:10:03"
 }

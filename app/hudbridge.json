@@ -1,10 +1,10 @@
 {
     "package":  "com.ntk.hudbridge",
-    "versionCode":  294,
-    "versionName":  "2.8.14",
+    "versionCode":  295,
+    "versionName":  "2.8.15",
     "apk":  "app/HudBridge.apk",
-    "size":  15718617,
-    "sha256":  "78ea39a4ae62d1d20cd3718afae3523eb065ba364f8aac4c87dbaf2caedc09dd",
-    "notes":  "Ho tro tu dong nhan dien cam hanh trinh qua cong USB (Camera2 UVC \u0026 USB mang RNDIS) + Wi-Fi, dung ngay khong can kich hoat ban quyen (tu doc bien bao, canh bao va bat PIP 3D ADAS noi)",
-    "updatedAt":  "2026-12-28 09:55:06"
+    "size":  15722713,
+    "sha256":  "5250dd562e6ea0a588126440284cb5d2522804a406d6aebfffcd55ce2ea8ec05",
+    "notes":  "Tich hop day chi dan dan duong Turn-by-Turn (Google Maps / VietMap / Waze / GOFA) len man ODO 5 inch BYD (cho o TPMS), kem tu nhan cam hanh trinh USB/Wi-Fi va PIP 3D ADAS dung ngay khong can ban quyen",
+    "updatedAt":  "2026-12-28 10:17:26"
 }

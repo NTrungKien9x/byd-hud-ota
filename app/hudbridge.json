@@ -1,0 +1,10 @@
+{
+  "package": "com.ntk.hudbridge",
+  "versionCode": 323,
+  "versionName": "2.8.43",
+  "apk": "app/HudBridge.apk",
+  "size": 25083005,
+  "sha256": "e2b22b0444c1c7fe7639fa54a873814d4332a2eeb0c524da572acc28dc2c572f",
+  "notes": "Nang cap sieu toc YOLOX-Nano opset11 + NNAPI FP16 GPU gop 3 mat cam trong 1 luot quet tuc thi, bo thanh header YOLO tren 3D PIP, phong to so toc do, thay xe con 3D studio dep va can chinh phoi canh song song 3 lan duong",
+  "updatedAt": "2026-12-29 16:28:17"
+}

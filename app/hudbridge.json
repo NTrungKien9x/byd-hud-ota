@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 323,
-  "versionName": "2.8.43",
+  "versionCode": 324,
+  "versionName": "2.8.44",
   "apk": "app/HudBridge.apk",
-  "size": 25083005,
-  "sha256": "e2b22b0444c1c7fe7639fa54a873814d4332a2eeb0c524da572acc28dc2c572f",
-  "notes": "Nang cap sieu toc YOLOX-Nano opset11 + NNAPI FP16 GPU gop 3 mat cam trong 1 luot quet tuc thi, bo thanh header YOLO tren 3D PIP, phong to so toc do, thay xe con 3D studio dep va can chinh phoi canh song song 3 lan duong",
-  "updatedAt": "2026-12-29 16:28:17"
+  "size": 25087101,
+  "sha256": "ffd6bdb41d7c1cb6777b8f5569fb52dda61fc3eb149baf94dd1c33f3ee6b0f0e",
+  "notes": "Thiet ke AR Liquid Glass hien dai, chuyen lan muot day mat duong theo camera va xi nhan khong giat ve giua, noi suy xe 3D 60fps, ho tro DUDU PIP native va khit khung 608x911",
+  "updatedAt": "2026-12-29 17:24:57"
 }

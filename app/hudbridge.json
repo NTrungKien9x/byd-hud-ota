@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 324,
-  "versionName": "2.8.44",
+  "versionCode": 325,
+  "versionName": "2.8.45",
   "apk": "app/HudBridge.apk",
-  "size": 25087101,
-  "sha256": "ffd6bdb41d7c1cb6777b8f5569fb52dda61fc3eb149baf94dd1c33f3ee6b0f0e",
-  "notes": "Thiet ke AR Liquid Glass hien dai, chuyen lan muot day mat duong theo camera va xi nhan khong giat ve giua, noi suy xe 3D 60fps, ho tro DUDU PIP native va khit khung 608x911",
-  "updatedAt": "2026-12-29 17:24:57"
+  "size": 25083005,
+  "sha256": "eb2cb083f56b6d8a20e9fecbb53d13945793a5a5c89aaacd7d81fc6910c7f7de",
+  "notes": "",
+  "updatedAt": "2026-12-29 21:03:23"
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 314,
-  "versionName": "2.8.34",
+  "versionCode": 315,
+  "versionName": "2.8.35",
   "apk": "app/HudBridge.apk",
-  "size": 16096153,
-  "sha256": "ee1aad6af8c0948b01d3abb0379472d866fa27010b89a37b08214dd3080193bb",
-  "notes": "",
-  "updatedAt": "2026-12-29 08:03:28"
+  "size": 20929593,
+  "sha256": "a809ba4520f4136eb6c8ffb5e151be42f36d7dcfe2b06d78759e2219e33dc1ce",
+  "notes": "Tich hop AI YOLO26n ONNX (tu tai 1 lan & luu offline, APK gon <20MB upload GitHub OTA) + nang cap doc bien bao VN da cum 30-120 + xoa bo Google Driving Mode",
+  "updatedAt": "2026-12-29 09:05:20"
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 326,
-  "versionName": "2.8.46",
+  "versionCode": 327,
+  "versionName": "2.9.0",
   "apk": "app/HudBridge.apk",
-  "size": 25083005,
-  "sha256": "589f34189acf85e117d6d64d15b0fdd049cfe5cdaec2b811164731ef60e864bb",
+  "size": 15173849,
+  "sha256": "b51d579497faad5107be9aa0311d6199075eae88706aba5af9c544729d9ce4a1",
   "notes": "",
-  "updatedAt": "2026-12-29 21:50:34"
+  "updatedAt": "2026-12-30 07:00:44"
 }

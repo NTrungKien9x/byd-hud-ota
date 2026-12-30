@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 336,
-  "versionName": "2.9.9",
+  "versionCode": 337,
+  "versionName": "3.0.0",
   "apk": "app/HudBridge.apk",
   "size": 15321375,
-  "sha256": "7fbc73357cd77578ebd007caea6f4a2209b628f94f9a6b4b3a7a05daa407055d",
-  "notes": "HudBridge v2.9.9: Cam PIP siêu sạch (bỏ hiển thị tốc độ & hoạt ảnh viền rẽ, góc thẳng 90 độ sát bánh) + Giới hạn mức sạc pin BYD 70-95% (1 lần/Luôn luôn + lệnh SEN AI) + Hỗ trợ chiếu PIP lên màn ODO (Sealion 6/Seal) + Tự khởi chạy/Đóng băng Voice BYD gốc + Điều khiển Đèn trần & Điều hòa sau + Nhắc khoảng cách cao tốc Luật VN.",
-  "updatedAt": "2026-12-30 18:01:18"
+  "sha256": "52c0bb0073c42af8453706358bf9043422510685160a98df52dbf0b8b1de0442",
+  "notes": "HudBridge v3.0.0: Chống kích nhầm SEN AI triệt để (siết ngưỡng KWS 0.065->0.24, bắt buộc 2 lớp năng lượng giọng nói + Silero VAD, giới hạn khuếch đại chờ 7.5x, xóa toàn bộ từ dễ trùng hội thoại như 'em xem/hay xem/hay xe/sơn ơi/hy sinh') + Cam PIP sạch 90 độ & bộ tiện ích BYD đa dòng.",
+  "updatedAt": "2026-12-30 19:52:41"
 }

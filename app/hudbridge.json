@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 335,
-  "versionName": "2.9.8",
+  "versionCode": 336,
+  "versionName": "2.9.9",
   "apk": "app/HudBridge.apk",
-  "size": 15313183,
-  "sha256": "1c430e6a7cd29b9f9b92698a22e0439093969c0fa741e79e0a68d94871cdc631",
-  "notes": "Camera 360 PIP GPU v2.9.8: Hạ góc nhìn cam Trái/Phải chuẩn 1/2 xe phía trước, thân xe & bánh trước đứng thẳng 90 độ sát mép + tắt mặc định vạch căn lề cho hình ảnh thuần sạch như cam gốc BYD + bật PIP tức thì không delay khi gạt xi-nhan.",
-  "updatedAt": "2026-12-30 17:37:54"
+  "size": 15321375,
+  "sha256": "7fbc73357cd77578ebd007caea6f4a2209b628f94f9a6b4b3a7a05daa407055d",
+  "notes": "HudBridge v2.9.9: Cam PIP siêu sạch (bỏ hiển thị tốc độ & hoạt ảnh viền rẽ, góc thẳng 90 độ sát bánh) + Giới hạn mức sạc pin BYD 70-95% (1 lần/Luôn luôn + lệnh SEN AI) + Hỗ trợ chiếu PIP lên màn ODO (Sealion 6/Seal) + Tự khởi chạy/Đóng băng Voice BYD gốc + Điều khiển Đèn trần & Điều hòa sau + Nhắc khoảng cách cao tốc Luật VN.",
+  "updatedAt": "2026-12-30 18:01:18"
 }

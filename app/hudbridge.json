@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 328,
-  "versionName": "2.9.1",
+  "versionCode": 329,
+  "versionName": "2.9.2",
   "apk": "app/HudBridge.apk",
-  "size": 15177945,
-  "sha256": "86b3e266ab5c06af78842e02741d3a39a33d769508d4cbeae130c857d9acb12a",
-  "notes": "v2.9.1: Nâng cấp toàn diện SEN AI — gỡ hoàn toàn lỗi khóa mic do cam360Busy, bật lại nhận diện gọi tên tiếng Việt kép (KWS tức thì + Silero VAD + Zipformer-VI-30M), lọc ồn Butterworth bậc 2 110Hz + AGC cabin tự cân bằng [1.5x..16x], đệm AudioRecord 640ms (readAge=0ms), pre-cache lời chào Offline VITS <20ms, chuẩn hóa nhận diện giọng Anh/Chị/Bé & lệnh cam + số nói tiếng Việt.",
-  "updatedAt": "2026-12-30 07:25:36"
+  "size": 15304991,
+  "sha256": "3ace07286053d3b8e8441a5a4568a3f6425d8c1d443baa29e9828cda05f78f73",
+  "notes": "v2.9.2: Tích hợp bộ tách giọng nói AI thời gian thực GTCRN Neural Speech Denoiser (16kHz/16ms) lọc trực tiếp tiếng gió, tiếng động cơ, tiếng lốp và nhạc nền trước KWS/VAD/Zipformer-VI; sửa lỗi rơi câu gọi khi đang mở nhạc (cắt lát 1.8s + không drop clip >2s); tự động tạm dừng nhạc (AUDIOFOCUS_GAIN_TRANSIENT) khi SEN lắng nghe và tự phát tiếp ngay sau khi xử lý xong.",
+  "updatedAt": "2026-12-30 08:00:31"
 }

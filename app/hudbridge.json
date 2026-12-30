@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 329,
-  "versionName": "2.9.2",
+  "versionCode": 330,
+  "versionName": "2.9.3",
   "apk": "app/HudBridge.apk",
   "size": 15304991,
-  "sha256": "3ace07286053d3b8e8441a5a4568a3f6425d8c1d443baa29e9828cda05f78f73",
-  "notes": "v2.9.2: Tích hợp bộ tách giọng nói AI thời gian thực GTCRN Neural Speech Denoiser (16kHz/16ms) lọc trực tiếp tiếng gió, tiếng động cơ, tiếng lốp và nhạc nền trước KWS/VAD/Zipformer-VI; sửa lỗi rơi câu gọi khi đang mở nhạc (cắt lát 1.8s + không drop clip >2s); tự động tạm dừng nhạc (AUDIOFOCUS_GAIN_TRANSIENT) khi SEN lắng nghe và tự phát tiếp ngay sau khi xử lý xong.",
-  "updatedAt": "2026-12-30 08:00:31"
+  "sha256": "fc844302e92a192703fbc09a92ba8839df08d2621d3c7846f92130592f5d1dfb",
+  "notes": "v2.9.3: Khử triệt để giật hình Camera 360 gốc & Camera PIP nhỏ — nâng ưu tiên luồng AVMCamera_Render từ NI=19 lên DISPLAY (NI=-4), chuyển giải mã PIP sang RGB_565 + bảng tra không phép chia nhanh gấp 4 lần (~30fps), tạm dừng chụp màn hình bản đồ khi Cam 360 gốc mở (giảm 3.6x khi mở PIP), bỏ quét Accessibility 5 lần/giây, phân cấp tải SEN AI theo trạng thái Camera kèm bộ tách giọng GTCRN lọc gió/động cơ/nhạc.",
+  "updatedAt": "2026-12-30 08:14:17"
 }

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 333,
-  "versionName": "2.9.6",
+  "versionCode": 334,
+  "versionName": "2.9.7",
   "apk": "app/HudBridge.apk",
   "size": 15313183,
-  "sha256": "e5d53f4c700d6b9c6f06f61864aa755a7fee9d39ee5d4d2ba092e4d32459e339",
-  "notes": "Camera 360 PIP GPU 3D góc bánh xe Trái/Phải hướng thẳng phía trước chuẩn như cam gốc BYD (khử méo cầu 3D trên Adreno GPU, 1280x480 sắc nét, ~0.6% CPU) + vạch căn lề ôm sát bánh trước + GTCRN lọc ồn thích ứng cho SEN AI.",
-  "updatedAt": "2026-12-30 17:13:19"
+  "sha256": "7e7ce0cea314b6699f362c2a0de22a7058013193b43f69e1ebd7f884cd4199f3",
+  "notes": "Camera 360 PIP GPU v2.9.7: Ống kính lệch trục (Asymmetric Frustum) dựng thẳng thân xe & bánh trước 90 độ sát mép (1/2 thân xe từ đầu xuống chuẩn 1:1 cam gốc BYD) + bật PIP tức thì không delay khi gạt xi-nhan (luồng ngắt 0ms, mở song song phần cứng cam).",
+  "updatedAt": "2026-12-30 17:28:26"
 }

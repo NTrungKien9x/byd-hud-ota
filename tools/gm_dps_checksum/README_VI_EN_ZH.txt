@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.1.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.2.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.1.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.2.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -150,6 +150,35 @@ MỤC LỤC / CONTENTS / 目录:
      [RSA] ở cột Status để bảo vệ hộp (vẫn dùng được "Xuất .raw" để nghiên cứu).
 
 --------------------------------------------------------------------------------
+5B. TÌM KIẾM & THAY ĐỔI GIỚI HẠN VÒNG TUA MÁY (NÚT "Giới hạn RPM")
+--------------------------------------------------------------------------------
+   Hỗ trợ tự động tìm kiếm và chỉnh sửa bảng giới hạn vòng tua máy chuẩn GM
+   ACDelco EOSC (Engine Overspeed Control, hệ số u16 BE / 8.0 RPM đã xác minh
+   trực tiếp từ A2L GM chính hãng) trên các dòng ECM:
+   - EOSC-13 (0x8506 / 0x8607): ACDelco E39 / E78 / E80 / E83 / E84 / E92 / E98
+     và Full Flash 3-6MB (hỗ trợ cả file RAW, GZip, E84 RLE và FFFF_0001 LZMA1).
+   - EOSC-9 (0x8506): ACDelco E38 / E67 (PowerPC Book-E).
+   - E88 / Global-B ký RSA-2048 (0301): tự động nhận diện và hiển thị chỉ đọc
+     [RSA] để bảo vệ hộp.
+
+   Cách dùng:
+   - Bước 1: Kéo thả gói ECM .zip / file 0x8506 / Full Flash vào cửa sổ chính
+             rồi bấm nút "Giới hạn RPM" (hoặc bấm "Mở File / ZIP..." ngay trong
+             cửa sổ Giới hạn RPM).
+   - Bước 2: Xem các thông số đã tìm thấy kèm offset bản bung:
+             * Gear 1..8 / EVT1 / EVT2 (vòng tua chạy), Neutral (N), Park (P),
+               Reverse (R).
+             * Cắt nhiên liệu cứng Hard Fuel Cut (KeEOSC_n_RPM_EngExtremeHystHi/Lo).
+             * Bảng trần theo nhiệt độ nước làm mát & dầu động cơ (17x17 & 3x17).
+   - Bước 3: Nhập nhanh "Vòng tua Chạy (Drive)", "Đỗ / Mo (P / N)", "Số lùi (R)"
+             rồi bấm "Áp dụng nhanh", HOẶC sửa trực tiếp từng dòng ở cột "Mới".
+             Khuyên giữ bật 2 tùy chọn đồng bộ (ExtremeHyst Hi/Lo và bảng trần
+             Nhiệt độ Nước/Dầu) để vòng tua mới không bị các bảng phụ kìm lại.
+   - Bước 4: Bấm "Lưu & Checksum" hoặc "Lưu file mới..." (*_RPM_MOD). Tool tự
+             bung -> cập nhật byte u16BE -> tính lại toàn bộ Checksum (SB + CS1
+             + CS2) -> nén lại -> kiểm tra hậu ghi.
+
+--------------------------------------------------------------------------------
 6. SOI & XÁC THỰC CHỮ KÝ 864B GM RSA-2048 3 LỚP (NÚT "Soi 864B RSA")
 --------------------------------------------------------------------------------
    Phân tích chi tiết cấu trúc khối chữ ký GM 0301 (864B / 876B / 880B) hỗ trợ
@@ -246,6 +275,9 @@ MỤC LỤC / CONTENTS / 目录:
    - Bật/Tắt DTC & tự động tính lại checksum + nén lại:
        GM_DPS_ChecksumTool.exe --dtc-set=P0420:00,U0122:05 [--no-backup] "goi_e80_e84.zip"
        (hỗ trợ :OFF / :ON hoặc byte hex bất kỳ như :00, :05, :06; chặn file RSA)
+   - Tìm kiếm & Thay đổi Giới hạn Vòng tua máy (RPM Limiter — EOSC):
+       GM_DPS_ChecksumTool.exe --rpm "goi_ecm.zip" "Flash-5740-Ori.bin"
+       GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "goi_ecm.zip"
    - Xác thực chữ ký 864B RSA-2048 3 lớp:
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "file_hoac_goi.zip"
    - Tính Seed-Key GM 2-byte:
@@ -391,6 +423,19 @@ MỤC LỤC / CONTENTS / 目录:
      the Status column to protect the ECU ("Export .raw" remains available).
 
 --------------------------------------------------------------------------------
+5B. ENGINE RPM LIMITER FINDER & EDITOR ("RPM Limiter")
+--------------------------------------------------------------------------------
+   Automatically locates and edits GM ACDelco EOSC (Engine Overspeed Control,
+   u16 BE / 8.0 RPM verified against official GM A2L) rev limiter tables across:
+   - EOSC-13 (0x8506 / 0x8607): E39 / E78 / E80 / E83 / E84 / E92 / E98 and
+     3-6MB Full Flash (RAW, GZip, E84 RLE, and FFFF_0001 LZMA1).
+   - EOSC-9 (0x8506): E38 / E67 (PowerPC Book-E).
+   - RSA-2048 signed E88 / Global-B (0301): detected read-only [RSA] for safety.
+   - Quick-set Drive, Park/Neutral, and Reverse RPM or edit individual gears &
+     Hard Fuel Cut (ExtremeHyst Hi/Lo) in the grid, with automatic sync of
+     Coolant/Oil Temp ceiling maps (17x17 / 3x17) + full checksum & repack.
+
+--------------------------------------------------------------------------------
 6. 864B GM 0301 3-LAYER RSA-2048 VERIFIER ("864B RSA")
 --------------------------------------------------------------------------------
    Inspects and verifies GM 0301 signature blocks (864B / 876B / 880B), with
@@ -470,6 +515,9 @@ MỤC LỤC / CONTENTS / 目录:
    - Toggle DTC switches + auto-fix checksum & repack:
        GM_DPS_ChecksumTool.exe --dtc-set=P0420:00,U0122:05 [--no-backup] "e80_e84.zip"
        (supports :OFF / :ON or any hex byte like :00, :05, :06; blocks RSA files)
+   - Locate / Edit Engine RPM Limiter (GM ACDelco EOSC):
+       GM_DPS_ChecksumTool.exe --rpm "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "ecm_pkg.zip"
    - Verify 864B 3-Layer RSA-2048 signatures:
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "file_or_pkg.zip"
    - Compute GM 2-byte Seed-Key:
@@ -594,6 +642,15 @@ MỤC LỤC / CONTENTS / 目录:
      （仍可点击“导出 .raw”进行研究）。
 
 --------------------------------------------------------------------------------
+5B. 发动机转速限制查找与修改（“转速限制”按钮）
+--------------------------------------------------------------------------------
+   自动定位并编辑 GM ACDelco EOSC（u16 大端 / 8.0 RPM，已由原厂 A2L 验证）转速限制表：
+   - 支持 EOSC-13 (E39/E78/E80/E83/E84/E92/E98 及 3-6MB 全闪存，含 E84 RLE 与
+     FFFF_0001 LZMA1)、EOSC-9 (E38/E67) 及 E88 0301 RSA 只读查看。
+   - 支持快速设置行驶挡 (Drive)、P/N 空挡、倒挡转速或逐项编辑各挡位与硬断油阈值
+     (ExtremeHyst Hi/Lo)，并自动同步水温/油温上限图谱、重算全部校验和并重新打包。
+
+--------------------------------------------------------------------------------
 6. 864B 三层 RSA-2048 验签与结构分析（“864B 验签”按钮）
 --------------------------------------------------------------------------------
    支持完整校验 GM 0301 签名块（864B / 876B / 880B），自动解包 GZip 与 0402+LZMA1：
@@ -653,6 +710,9 @@ MỤC LỤC / CONTENTS / 目录:
    - 直接开关 DTC 并自动重算校验和打包：
        GM_DPS_ChecksumTool.exe --dtc-set=P0420:00,U0122:05 [--no-backup] "e80_e84.zip"
        （支持 :OFF / :ON 或任意十六进制字节如 :00、:05、:06；自动拦截 RSA 文件）
+   - 查找与修改发动机转速限制 (RPM Limiter — EOSC)：
+       GM_DPS_ChecksumTool.exe --rpm "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "ecm_pkg.zip"
    - 864B 三层 RSA-2048 验签：
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "文件或包.zip"
    - GM 2 字节种子密钥：
@@ -678,5 +738,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.1.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.2.0
 ================================================================================

@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 337,
-  "versionName": "3.0.0",
+  "versionCode": 338,
+  "versionName": "3.0.1",
   "apk": "app/HudBridge.apk",
   "size": 15321375,
-  "sha256": "52c0bb0073c42af8453706358bf9043422510685160a98df52dbf0b8b1de0442",
-  "notes": "HudBridge v3.0.0: Chống kích nhầm SEN AI triệt để (siết ngưỡng KWS 0.065->0.24, bắt buộc 2 lớp năng lượng giọng nói + Silero VAD, giới hạn khuếch đại chờ 7.5x, xóa toàn bộ từ dễ trùng hội thoại như 'em xem/hay xem/hay xe/sơn ơi/hy sinh') + Cam PIP sạch 90 độ & bộ tiện ích BYD đa dòng.",
-  "updatedAt": "2026-12-30 19:52:41"
+  "sha256": "f800e8de2af72180e2cf7c54b796aebcc1fcdd1279521c310fa1d8375cc2795d",
+  "notes": "HudBridge v3.0.1: Bổ sung Quy tắc 3 Cam 360 PIP — Tự bật cửa sổ PIP đúng góc Trước / Trái / Phải (0ms) khi cảm biến va chạm BYD báo gần (<=85cm ở tốc độ <15 km/h số D), tự giữ 4.5s chống chớp và nhường tuyệt đối số R & Cam 360 zin; kèm SEN AI chống kích nhầm v3.0.0.",
+  "updatedAt": "2026-12-30 20:24:04"
 }

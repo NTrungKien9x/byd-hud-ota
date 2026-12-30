@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 327,
-  "versionName": "2.9.0",
+  "versionCode": 328,
+  "versionName": "2.9.1",
   "apk": "app/HudBridge.apk",
-  "size": 15173849,
-  "sha256": "b51d579497faad5107be9aa0311d6199075eae88706aba5af9c544729d9ce4a1",
-  "notes": "",
-  "updatedAt": "2026-12-30 07:00:44"
+  "size": 15177945,
+  "sha256": "86b3e266ab5c06af78842e02741d3a39a33d769508d4cbeae130c857d9acb12a",
+  "notes": "v2.9.1: Nâng cấp toàn diện SEN AI — gỡ hoàn toàn lỗi khóa mic do cam360Busy, bật lại nhận diện gọi tên tiếng Việt kép (KWS tức thì + Silero VAD + Zipformer-VI-30M), lọc ồn Butterworth bậc 2 110Hz + AGC cabin tự cân bằng [1.5x..16x], đệm AudioRecord 640ms (readAge=0ms), pre-cache lời chào Offline VITS <20ms, chuẩn hóa nhận diện giọng Anh/Chị/Bé & lệnh cam + số nói tiếng Việt.",
+  "updatedAt": "2026-12-30 07:25:36"
 }

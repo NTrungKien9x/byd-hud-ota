@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 330,
-  "versionName": "2.9.3",
+  "versionCode": 331,
+  "versionName": "2.9.4",
   "apk": "app/HudBridge.apk",
-  "size": 15304991,
-  "sha256": "fc844302e92a192703fbc09a92ba8839df08d2621d3c7846f92130592f5d1dfb",
-  "notes": "v2.9.3: Khử triệt để giật hình Camera 360 gốc & Camera PIP nhỏ — nâng ưu tiên luồng AVMCamera_Render từ NI=19 lên DISPLAY (NI=-4), chuyển giải mã PIP sang RGB_565 + bảng tra không phép chia nhanh gấp 4 lần (~30fps), tạm dừng chụp màn hình bản đồ khi Cam 360 gốc mở (giảm 3.6x khi mở PIP), bỏ quét Accessibility 5 lần/giây, phân cấp tải SEN AI theo trạng thái Camera kèm bộ tách giọng GTCRN lọc gió/động cơ/nhạc.",
-  "updatedAt": "2026-12-30 08:14:17"
+  "size": 15313183,
+  "sha256": "f7bad2fca658e41fea83cb13c22d91c060df209a7049bf7219ab420c256a3c5c",
+  "notes": "v2.9.4: Nâng cấp cửa sổ Camera 360 PIP lên GPU OpenGL ES 2.0 (Adreno 610, gần 0% CPU, ~30fps nét căng) + khử méo ống kính mắt cá thời gian thực (nút Phẳng/Rộng), vạch căn lề bánh xe Trái/Phải & vạch khoảng cách Trước/Sau + viền sáng xi-nhan + tốc độ/cần số live (nút Vạch); kèm toàn bộ cải tiến khử giật Cam 360 gốc và bộ tách giọng AI GTCRN của SEN.",
+  "updatedAt": "2026-12-30 12:14:23"
 }

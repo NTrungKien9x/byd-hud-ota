@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.2.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.3.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.2.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.3.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -50,11 +50,11 @@ MỤC LỤC / CONTENTS / 目录:
        * FFFF_0001 LZMA1 Alone (header FF FF FF FF 00 00 00 01, dict 4KB — Equinox, Malibu Premier...)
      + Tự động nhận diện offset CS1 theo đời hộp: +0x20 (E78..E98/T87), +0x1E (E37/E38/E67/E40), +0x1D (A108), +0x1C (TCM T43/T76 & P12).
      + Hỗ trợ file Full Flash nguyên khối 3MB (E78/E83), 4MB (E80), 6MB (E84): tự động tách & kiểm tra/sửa toàn bộ segment (8102..8506: SB0..SB3 + CS1 + CS2) và tra cứu/bật-tắt DTC trực tiếp trên 1 file Full Flash duy nhất.
-     + Xác thực read-only CS1 + CS2 trên file OS ACDelco (header copy 0x100 T43/T76, 0x200 FSCM 20791915/20964291 và 0x800 E78/E80/E84/E92/E98) — không bao giờ ghi đè OS RSA.
+     + Xác thực read-only CS1 + CS2 trên file OS ACDelco (header copy 0x80 cho Slave/Monitor CPU OS 0x2007 E38/E39, 0x100 T43/T76, 0x200 FSCM 20791915/20964291 và 0x800 E39/E78/E80/E84/E92/E98) — không bao giờ ghi đè OS RSA.
      + Hỗ trợ đầy đủ FSCM Cal 3 (0x8304 0x2001 2KB đuôi AA 55 55 AA — CS1 CRC-16/ARC trên 256B đầu [0x02..0x100), CS2 toàn file) và xác thực read-only Delphi MR140/HV240 (Aveo/Lacetti 256KB zero-sum Cal 0x30000..0x38000 & Flash 0x00002..0x40000).
      + Nhận diện & bảo vệ read-only gói Bosch ME17/EDC17/MED17 TriCore, Delphi MT80.1, Siemens/Continental Simtec 76.1, Hitachi/Jatco CVT TCM, B218L/SOD Radar, K177 HV Battery (Bolt EV) và K17 EBCM ABS.
      + Level-2 Safety Monitor Blocks (u16BE sum -> bù 2 u32BE):
-       * 35 hồ sơ cố định đã xác minh (E84/E80/E78/E83/E39/E92/E98/Bolt EV cả 0x8506 lẫn 0x8304 SB3 — gồm 12724606, 12696696, 55517234 — tính lại chính xác ngay cả khi sửa trực tiếp bên trong vùng Safety Block).
+       * 36 hồ sơ cố định đã xác minh (E84/E80/E78/E83/E39/E92/E98/Bolt EV cả 0x8506 lẫn 0x8304 SB3 — gồm E39 12646229, 12724606, 12696696, 55517234 — tính lại chính xác ngay cả khi sửa trực tiếp bên trong vùng Safety Block).
        * Tự động dò Safety Block cho các bản 0x8506 (3 khối E80/E84 & 1 khối E98/Bolt EV) và 0x8304 12KB (SB3).
      + Tính CS1 (CRC-16/ARC, Little-Endian) và CS2 @ +0x0000 (Bù 2 u16 BE).
 
@@ -155,8 +155,10 @@ MỤC LỤC / CONTENTS / 目录:
    Hỗ trợ tự động tìm kiếm và chỉnh sửa bảng giới hạn vòng tua máy chuẩn GM
    ACDelco EOSC (Engine Overspeed Control, hệ số u16 BE / 8.0 RPM đã xác minh
    trực tiếp từ A2L GM chính hãng) trên các dòng ECM:
-   - EOSC-13 (0x8506 / 0x8607): ACDelco E39 / E78 / E80 / E83 / E84 / E92 / E98
+   - EOSC-13 (0x8506 / 0x8607): ACDelco E39 (đời mới) / E78 / E80 / E83 / E84 / E92 / E98
      và Full Flash 3-6MB (hỗ trợ cả file RAW, GZip, E84 RLE và FFFF_0001 LZMA1).
+   - EOSC-11 (0x8506): ACDelco E39 đời đầu 2010..2012 (11 số G1..G6 + EVT1/2 + N/R/P,
+     bảng trần 17x17 + 1x17 Dầu + 1x17 Nước và ExtremeHyst Hi/Lo @ +0x2FE).
    - EOSC-9 (0x8506): ACDelco E38 / E67 (PowerPC Book-E).
    - E88 / Global-B ký RSA-2048 (0301): tự động nhận diện và hiển thị chỉ đọc
      [RSA] để bảo vệ hộp.
@@ -315,7 +317,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v2.0.0 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.3.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
@@ -343,9 +345,9 @@ MỤC LỤC / CONTENTS / 目录:
    - ACDelco ECM & TCM (E37 / E38 / E39 / E40 / E67 / E78 / E80 / E83 / E84 / E92 / E98 / Bolt EV / T43 / T76 / T87 — Calibration & 3-6MB Full Flash):
      + Unpacks & re-packs both GM DPS compression formats: E84 RLE (FF..00) and FFFF_0001 LZMA1 Alone (FF..01, 4 KB dict).
      + Auto-detects CS1 offset per generation: +0x20 (E78..E98/T87), +0x1E (E37/E38/E67/E40), +0x1D (A108), +0x1C (TCM T43/T76 & P12).
-     + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84), FSCM Cal 3 partial-range CS1 (0x02..0x100), read-only OS header-copy verification (0x100 T43/T76, 0x200 FSCM, 0x800 E78..E98), and Delphi MR140/HV240 256KB zero-sum verification.
+     + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84), FSCM Cal 3 partial-range CS1 (0x02..0x100), read-only OS header-copy verification (0x80 0x2007 Slave OS E38/E39, 0x100 T43/T76, 0x200 FSCM, 0x800 E39/E78..E98), and Delphi MR140/HV240 256KB zero-sum verification.
      + Read-only identification for Bosch ME17/EDC17/MED17, Delphi MT80.1, Simtec 76.1, Hitachi/Jatco CVT TCM, B218L Radar, K177 HV Battery, and K17 EBCM ABS.
-     + Level-2 Safety Monitor Blocks: 35 verified pinned profiles (0x8506 & 0x8304 SB3 across E39..E98 & Bolt EV) plus dynamic auto-detection for 0x8506 (3-block & 1-block) and 0x8304 (SB3).
+     + Level-2 Safety Monitor Blocks: 36 verified pinned profiles (0x8506 & 0x8304 SB3 across E39..E98 & Bolt EV, including E39 12646229) plus dynamic auto-detection for 0x8506 (3-block & 1-block) and 0x8304 (SB3).
 
    - ACDelco E88 & Global-B GB_BCM (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
      + Supports dynamic multi-segment 0301 headers (delta 0, 12..132; pad 0/4/8B) with 4-layer read-only verification (CS1, CS2, SHA-256, RSA-2048).
@@ -394,7 +396,7 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 5. INTERACTIVE DTC LOCATOR & SWITCH EDITOR ("Find DTC")
 --------------------------------------------------------------------------------
-   Supports ACDelco E38/E67 (PowerPC Book-E), E80, E84, E98, Full Flash, and E88
+   Supports ACDelco E38/E67/E39 (PowerPC Book-E), E80, E84, E98, Full Flash, and E88
    (both 5-segment 0x8405 and 6-segment 0x8506 layouts) with disassembly-exact lbzx
    offset resolution and monotonic OBD table boundary detection.
 
@@ -427,8 +429,10 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
    Automatically locates and edits GM ACDelco EOSC (Engine Overspeed Control,
    u16 BE / 8.0 RPM verified against official GM A2L) rev limiter tables across:
-   - EOSC-13 (0x8506 / 0x8607): E39 / E78 / E80 / E83 / E84 / E92 / E98 and
+   - EOSC-13 (0x8506 / 0x8607): E39 (late) / E78 / E80 / E83 / E84 / E92 / E98 and
      3-6MB Full Flash (RAW, GZip, E84 RLE, and FFFF_0001 LZMA1).
+   - EOSC-11 (0x8506): Early ACDelco E39 (2010..2012, 11 gear slots + 17x17/1x17/1x17
+     ceiling maps + ExtremeHyst Hi/Lo @ +0x2FE).
    - EOSC-9 (0x8506): E38 / E67 (PowerPC Book-E).
    - RSA-2048 signed E88 / Global-B (0301): detected read-only [RSA] for safety.
    - Quick-set Drive, Park/Neutral, and Reverse RPM or edit individual gears &
@@ -552,7 +556,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v2.0.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.3.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
@@ -576,9 +580,9 @@ MỤC LỤC / CONTENTS / 目录:
    - ACDelco ECM 与 TCM（E37..E98 / Bolt EV / T43 / T76 / T87 标定与 3-6MB Full Flash）：
      + 自动解压与重新打包 E84 RLE（FF..00）及 FFFF_0001 LZMA1（FF..01, 4KB 字典）。
      + 自动识别各代 CS1 偏移：+0x20（E78..E98/T87）、+0x1E（E37/E38/E67/E40）、+0x1D（A108）、+0x1C（TCM T43/T76 & P12）。
-     + 支持 3-6MB Full Flash 分段修复、FSCM Cal 3 (0x02..0x100) 校验、ACDelco OS（0x100/0x200/0x800 头部副本）及德尔福 MR140/HV240 256KB 零和校验。
+     + 支持 3-6MB Full Flash 分段修复、FSCM Cal 3 (0x02..0x100) 校验、ACDelco OS（0x80 从核 0x2007 / 0x100 / 0x200 / 0x800 头部副本）及德尔福 MR140/HV240 256KB 零和校验。
      + 自动只读保护识别博世 ME17/EDC17/MED17、德尔福 MT80.1、西门子 Simtec 76.1、日立 CVT TCM、B218L 雷达、K177 电池包及 K17 EBCM。
-     + 35 组已验证安全块内置配置（0x8506 与 0x8304 SB3）+ 自动安全块检测。
+     + 36 组已验证安全块内置配置（含 E39 12646229、0x8506 与 0x8304 SB3）+ 自动安全块检测。
 
    - ACDelco E88 与 Global-B GB_BCM（04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2）：
      + 支持多段 0301 容器（delta 0, 12..132; pad 0/4/8B），完整四层只读校验。
@@ -617,7 +621,7 @@ MỤC LỤC / CONTENTS / 目录:
 --------------------------------------------------------------------------------
 5. DTC 故障码定位与直接开关编辑（“故障码定位”按钮）
 --------------------------------------------------------------------------------
-   完整支持 ACDelco E38 / E67 (PowerPC Book-E)、E80 / E84 / E98 / Full Flash 与 E88
+   完整支持 ACDelco E38 / E67 / E39 (PowerPC Book-E)、E80 / E84 / E98 / Full Flash 与 E88
    （含 5 段 0x8405 与 6 段 0x8506），通过反汇编 lbzx 精确定位偏移并截断表尾。
 
    使用步骤：
@@ -645,8 +649,8 @@ MỤC LỤC / CONTENTS / 目录:
 5B. 发动机转速限制查找与修改（“转速限制”按钮）
 --------------------------------------------------------------------------------
    自动定位并编辑 GM ACDelco EOSC（u16 大端 / 8.0 RPM，已由原厂 A2L 验证）转速限制表：
-   - 支持 EOSC-13 (E39/E78/E80/E83/E84/E92/E98 及 3-6MB 全闪存，含 E84 RLE 与
-     FFFF_0001 LZMA1)、EOSC-9 (E38/E67) 及 E88 0301 RSA 只读查看。
+   - 支持 EOSC-13 (E39 后期/E78/E80/E83/E84/E92/E98 及 3-6MB 全闪存，含 E84 RLE 与
+     FFFF_0001 LZMA1)、EOSC-11 (早期 E39 11 挡位)、EOSC-9 (E38/E67) 及 E88 0301 RSA 只读查看。
    - 支持快速设置行驶挡 (Drive)、P/N 空挡、倒挡转速或逐项编辑各挡位与硬断油阈值
      (ExtremeHyst Hi/Lo)，并自动同步水温/油温上限图谱、重算全部校验和并重新打包。
 
@@ -738,5 +742,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.2.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.3.0
 ================================================================================

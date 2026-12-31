@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 338,
-  "versionName": "3.0.1",
+  "versionCode": 339,
+  "versionName": "3.0.2",
   "apk": "app/HudBridge.apk",
   "size": 15321375,
-  "sha256": "f800e8de2af72180e2cf7c54b796aebcc1fcdd1279521c310fa1d8375cc2795d",
-  "notes": "HudBridge v3.0.1: Bổ sung Quy tắc 3 Cam 360 PIP — Tự bật cửa sổ PIP đúng góc Trước / Trái / Phải (0ms) khi cảm biến va chạm BYD báo gần (<=85cm ở tốc độ <15 km/h số D), tự giữ 4.5s chống chớp và nhường tuyệt đối số R & Cam 360 zin; kèm SEN AI chống kích nhầm v3.0.0.",
-  "updatedAt": "2026-12-30 20:24:04"
+  "sha256": "405489e333b6fda5b976dddb1ab4bfa64c734355eb9277c5b1ce45ee277b7bb7",
+  "notes": "HudBridge v3.0.2: (1) Fix triệt để lỗi HUD nhảy về map offline sau khi mở/đóng Cam 360 (giữ heartbeat frame thực 3.2s + nâng grace 25s/60s); (2) Fix lỗi đua luồng đóng/mở AVMCamera gây đen màn 1-2s & mất tín hiệu cả cam zin lẫn PIP (tuần tự hóa 1 luồng + khóa phần cứng + ẩn khung đen trước frame đầu).",
+  "updatedAt": "2026-12-31 08:57:07"
 }

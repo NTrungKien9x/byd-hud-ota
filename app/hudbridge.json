@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 339,
-  "versionName": "3.0.2",
+  "versionCode": 341,
+  "versionName": "3.0.4",
   "apk": "app/HudBridge.apk",
-  "size": 15321375,
-  "sha256": "405489e333b6fda5b976dddb1ab4bfa64c734355eb9277c5b1ce45ee277b7bb7",
-  "notes": "HudBridge v3.0.2: (1) Fix triệt để lỗi HUD nhảy về map offline sau khi mở/đóng Cam 360 (giữ heartbeat frame thực 3.2s + nâng grace 25s/60s); (2) Fix lỗi đua luồng đóng/mở AVMCamera gây đen màn 1-2s & mất tín hiệu cả cam zin lẫn PIP (tuần tự hóa 1 luồng + khóa phần cứng + ẩn khung đen trước frame đầu).",
-  "updatedAt": "2026-12-31 08:57:07"
+  "size": 17246939,
+  "sha256": "a86e84de2f074cc5444b05e4b1e736c11e7500713749552e0d05021d1ddda1d0",
+  "notes": "",
+  "updatedAt": "2026-12-31 20:28:04"
 }

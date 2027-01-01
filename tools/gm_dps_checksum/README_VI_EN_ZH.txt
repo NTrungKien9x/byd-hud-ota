@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.5.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.6.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.5.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.6.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -364,7 +364,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v2.5.0 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.6.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
@@ -638,7 +638,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v2.5.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.6.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
@@ -851,5 +851,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.5.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.6.0
 ================================================================================

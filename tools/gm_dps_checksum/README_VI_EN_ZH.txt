@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.6.1 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.7.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.6.1 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.7.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -54,7 +54,7 @@ MỤC LỤC / CONTENTS / 目录:
      + Hỗ trợ đầy đủ FSCM Cal 3 (0x8304 0x2001 2KB đuôi AA 55 55 AA — CS1 CRC-16/ARC trên 256B đầu [0x02..0x100), CS2 toàn file) và xác thực read-only Delphi MR140/HV240 (Aveo/Lacetti 256KB zero-sum Cal 0x30000..0x38000 & Flash 0x00002..0x40000).
      + Nhận diện & bảo vệ read-only gói Bosch ME17/EDC17/MED17 TriCore, Delphi MT80.1, Siemens/Continental Simtec 76.1, Hitachi/Jatco CVT TCM, B218L/SOD Radar, K177 HV Battery (Bolt EV) và K17 EBCM ABS.
      + Level-2 Safety Monitor Blocks (u16BE sum -> bù 2 u32BE):
-       * 36 hồ sơ cố định đã xác minh (E84/E80/E78/E83/E39/E92/E98/Bolt EV cả 0x8506 lẫn 0x8304 SB3 — gồm E39 12646229, 12724606, 12696696, 55517234 — tính lại chính xác ngay cả khi sửa trực tiếp bên trong vùng Safety Block).
+       * 37 hồ sơ cố định đã xác minh (E84/E80/E78/E83/E39/E92/E98/E88/Bolt EV cả 0x8506 lẫn 0x8304 SB3 — gồm E39 12648987 [2012 SRX 3.6L LFX], E39 12646229, E88 24117101/24117109 — tính lại chính xác ngay cả khi sửa trực tiếp bên trong vùng Safety Block).
        * Tự động dò Safety Block cho các bản 0x8506 (3 khối E80/E84 & 1 khối E98/Bolt EV) và 0x8304 12KB (SB3).
      + Tính CS1 (CRC-16/ARC, Little-Endian) và CS2 @ +0x0000 (Bù 2 u16 BE).
 
@@ -364,7 +364,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v2.6.1 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.7.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
@@ -394,7 +394,7 @@ MỤC LỤC / CONTENTS / 目录:
      + Auto-detects CS1 offset per generation: +0x20 (E78..E98/T87), +0x1E (E37/E38/E67/E40), +0x1D (A108), +0x1C (TCM T43/T76 & P12).
      + Full Flash dump support (3MB E78/E83, 4MB E80, 6MB E84), FSCM Cal 3 partial-range CS1 (0x02..0x100), read-only OS header-copy verification (0x80 0x2007 Slave OS E38/E39, 0x100 T43/T76, 0x200 FSCM, 0x800 E39/E78..E98), and Delphi MR140/HV240 256KB zero-sum verification.
      + Read-only identification for Bosch ME17/EDC17/MED17, Delphi MT80.1, Simtec 76.1, Hitachi/Jatco CVT TCM, B218L Radar, K177 HV Battery, and K17 EBCM ABS.
-     + Level-2 Safety Monitor Blocks: 36 verified pinned profiles (0x8506 & 0x8304 SB3 across E39..E98 & Bolt EV, including E39 12646229) plus dynamic auto-detection for 0x8506 (3-block & 1-block) and 0x8304 (SB3).
+     + Level-2 Safety Monitor Blocks: 37 verified pinned profiles (0x8506 & 0x8304 SB3 across E39..E98, E88 & Bolt EV, including E39 12648987 [2012 SRX LFX] & 12646229) plus dynamic auto-detection for 0x8506 (3-block & 1-block) and 0x8304 (SB3).
 
    - ACDelco E88 & Global-B GB_BCM (04020000 + LZMA1 -> 0301 RSA-2048/SHA-256 -> CS1/CS2):
      + Supports dynamic multi-segment 0301 headers (delta 0, 12..132; pad 0/4/8B) with 4-layer read-only verification (CS1, CS2, SHA-256, RSA-2048).
@@ -638,7 +638,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v2.6.1（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.7.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
@@ -851,5 +851,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.6.1
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.7.0
 ================================================================================

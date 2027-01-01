@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.3.1 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.4.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.3.1 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.4.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -181,6 +181,26 @@ MỤC LỤC / CONTENTS / 目录:
              + CS2) -> nén lại -> kiểm tra hậu ghi.
 
 --------------------------------------------------------------------------------
+5C. ĐIỀU CHỈNH QUẠT KÉT NƯỚC — THỜI GIAN CHẠY & NHIỆT ĐỘ NƯỚC (NÚT "Quạt két nước")
+--------------------------------------------------------------------------------
+   Hỗ trợ tự động dò tìm & điều chỉnh chuẩn GM ACDelco FANC / THMC (đã xác minh
+   trực tiếp từ A2L GM chính hãng) trên segment 0x8102 & Full Flash 3-6MB của
+   các dòng ECM E38/E67, E39, E78, E80, E83, E84, E92, E98:
+   - Thẻ ① Thời gian chạy quạt theo Nhiệt độ nước (Afterrun — FANC-V1/V2/E39):
+     * Thời gian chạy tối đa (KeFANC_t_AftRunTimeMax) & 5 mức thời gian chạy
+       (KaFANC_t_AfterRunTime[0..4], đơn vị giây, độ phân giải 0.05s).
+     * Ngưỡng nhiệt độ nước mát bật quạt & duy trì/ngắt quạt cho cả 2 chế độ
+       Thường và Tốc độ cao (KeFANC_T_AftRunStartHi, KaFANC_T_AftRunContTemp,
+       KeFANC_T_AftRunHiStartHi, KaFANC_T_AftRunHiContTemp — độ C).
+     * Công suất % quạt chạy tiếp (KeFANC_Pct_AftRunFan / Hi).
+   - Thẻ ② Tốc độ Quạt (%) theo Nhiệt độ Nước mát khi nổ máy:
+     * Chỉnh trục nhiệt độ nước mát 17 điểm (°C — có nút dịch nhanh cả trục,
+       vd -5°C để quạt bật sớm hơn) và % công suất quạt (THMC 3×17 trên
+       E78/E80/E84/E92/E98 & FANC 17 điểm trên E38/E39).
+   - Bấm "Lưu & Checksum" hoặc "Lưu file mới..." (*_FAN_MOD) để tự bung -> ghi
+     thông số -> tính lại Checksum -> đóng gói lại & xác minh hậu ghi.
+
+--------------------------------------------------------------------------------
 6. SOI & XÁC THỰC CHỮ KÝ 864B GM RSA-2048 3 LỚP (NÚT "Soi 864B RSA")
 --------------------------------------------------------------------------------
    Phân tích chi tiết cấu trúc khối chữ ký GM 0301 (864B / 876B / 880B) hỗ trợ
@@ -317,7 +337,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v2.3.1 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.4.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
@@ -440,6 +460,19 @@ MỤC LỤC / CONTENTS / 目录:
      Coolant/Oil Temp ceiling maps (17x17 / 3x17) + full checksum & repack.
 
 --------------------------------------------------------------------------------
+5C. COOLING FAN CONTROL — RUNTIME & COOLANT TEMP ("Cooling Fan")
+--------------------------------------------------------------------------------
+   Locates and edits GM ACDelco FANC / THMC cooling fan calibrations (verified
+   against official GM A2L) in segment 0x8102 & 3-6MB Full Flash across E38/E67,
+   E39, E78, E80, E83, E84, E92, and E98:
+   - Tab ① Afterrun Fan Runtime & Coolant Temp: adjust max runtime, 5-stage run
+     times (seconds), Normal/High start & continue coolant temperatures (°C),
+     and afterrun fan duty (%).
+   - Tab ② Engine-Running Coolant Temp -> Fan Duty %: shift the 17-point coolant
+     temperature axis (°C) and edit fan duty % across THMC 3×17 & FANC 17-pt.
+   - Atomic save with automatic checksum recalculation, repack & verification.
+
+--------------------------------------------------------------------------------
 6. 864B GM 0301 3-LAYER RSA-2048 VERIFIER ("864B RSA")
 --------------------------------------------------------------------------------
    Inspects and verifies GM 0301 signature blocks (864B / 876B / 880B), with
@@ -522,6 +555,9 @@ MỤC LỤC / CONTENTS / 目录:
    - Locate / Edit Engine RPM Limiter (GM ACDelco EOSC):
        GM_DPS_ChecksumTool.exe --rpm "ecm_pkg.zip" "fullflash.bin"
        GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "ecm_pkg.zip"
+   - Locate / Edit Cooling Fan Runtime & Coolant Temp (GM ACDelco FANC/THMC):
+       GM_DPS_ChecksumTool.exe --fan "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --fan-set=time=180,temp_on=98,temp_cont=94,shift_c=-5 [--no-backup] "ecm_pkg.zip"
    - Verify 864B 3-Layer RSA-2048 signatures:
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "file_or_pkg.zip"
    - Compute GM 2-byte Seed-Key:
@@ -556,7 +592,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v2.3.1（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.4.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
@@ -655,6 +691,16 @@ MỤC LỤC / CONTENTS / 目录:
      (ExtremeHyst Hi/Lo)，并自动同步水温/油温上限图谱、重算全部校验和并重新打包。
 
 --------------------------------------------------------------------------------
+5C. 冷却风扇控制 — 运行时间与水温阈值调节（“冷却风扇”按钮）
+--------------------------------------------------------------------------------
+   自动识别并编辑 GM ACDelco FANC / THMC 冷却风扇标定（0x8102 与 3-6MB 全闪存，
+   覆盖 E38/E67、E39、E78、E80、E83、E84、E92、E98）：
+   - ① 熄火延转风扇 (Afterrun)：调节最大运行时间、5 挡延转时长（秒）、常规/高速
+     启动与维持关闭水温 (°C) 及占空比 (%)。
+   - ② 运行时水温-风扇占空比曲线：整体平移水温轴 (°C) 或逐点调整 THMC 3×17 /
+     FANC 17 点占空比 (%)，保存自动重算校验和并打包验证。
+
+--------------------------------------------------------------------------------
 6. 864B 三层 RSA-2048 验签与结构分析（“864B 验签”按钮）
 --------------------------------------------------------------------------------
    支持完整校验 GM 0301 签名块（864B / 876B / 880B），自动解包 GZip 与 0402+LZMA1：
@@ -717,6 +763,9 @@ MỤC LỤC / CONTENTS / 目录:
    - 查找与修改发动机转速限制 (RPM Limiter — EOSC)：
        GM_DPS_ChecksumTool.exe --rpm "ecm_pkg.zip" "fullflash.bin"
        GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "ecm_pkg.zip"
+   - 查找与修改冷却风扇运行时间与水温阈值 (FANC/THMC)：
+       GM_DPS_ChecksumTool.exe --fan "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --fan-set=time=180,temp_on=98,temp_cont=94,shift_c=-5 [--no-backup] "ecm_pkg.zip"
    - 864B 三层 RSA-2048 验签：
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "文件或包.zip"
    - GM 2 字节种子密钥：
@@ -742,5 +791,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.3.1
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.4.0
 ================================================================================

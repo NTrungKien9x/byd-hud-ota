@@ -6,8 +6,8 @@
   "v1_enc": "firmware/byd_hud_v1_ota.ebin",
   "v2_enc": "firmware/byd_hud_v2_ota.ebin",
   "hudbridge": "app/hudbridge.json",
-  "hudbridge_version": "3.0.6",
-  "hudbridge_code": 343,
+  "hudbridge_version": "3.0.7",
+  "hudbridge_code": 344,
   "gm_dps_checksum": "tools/gm_dps_checksum/update.json",
-  "gm_dps_checksum_version": "2.4.0"
+  "gm_dps_checksum_version": "2.5.0"
 }

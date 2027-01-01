@@ -1,5 +1,5 @@
 ﻿================================================================================
-  GM DPS CHECKSUM TOOL v2.4.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
+  GM DPS CHECKSUM TOOL v2.5.0 — HƯỚNG DẪN SỬ DỤNG / USER GUIDE / 使用说明
   Copyright © NTK's
   ECM (E37..E98/MR140 + Full Flash) | TCM | FSCM | BCM | IPC/HVAC/K41 |
   HMI 2.5 / P16 LE | Global-B 0301 | Vehicle Features | DTC | 864B RSA | PIN/OBD
@@ -16,7 +16,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. GIỚI THIỆU
-   GM DPS Checksum Tool v2.4.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
+   GM DPS Checksum Tool v2.5.0 (Bản quyền © NTK's) là công cụ độc lập 1 file duy
    nhất chạy trên Windows 32/64-bit (.NET Framework 4.5 trở lên — đã tích hợp sẵn
    trong Windows 10/11, biên dịch x86 để nạp trực tiếp mọi driver J2534 32-bit),
    hỗ trợ trọn bộ công việc trên gói lập trình GM DPS:
@@ -201,6 +201,25 @@ MỤC LỤC / CONTENTS / 目录:
      thông số -> tính lại Checksum -> đóng gói lại & xác minh hậu ghi.
 
 --------------------------------------------------------------------------------
+5D. TẮT / BẬT CHỨC NĂNG AUTO START-STOP (A) (NÚT "Tắt Start-Stop (A)")
+--------------------------------------------------------------------------------
+   Hỗ trợ tự động dò tìm & vô hiệu hóa sạch chức năng Auto Start-Stop (A) theo
+   chuẩn khối GM ACDelco ASSR (Auto Stop Start Request — đã xác minh từ A2L GM
+   chính hãng) trên segment 0x8506 & Full Flash 3-6MB của các dòng ECM E39A,
+   E78, E80, E83, E84, E92, E98 (RAW / GZip / E84_RLE / FFFF_0001 LZMA1):
+   - Cơ chế an toàn 100% (KHÔNG báo lỗi DTC, KHÔNG đèn Check, KHÔNG lỗi nút (A)):
+     * Nâng ngưỡng điện áp ắc quy 12V tối thiểu cho phép Auto Stop
+       (KeASSR_U_AStop12VBatVoltMin) và ngưỡng dự báo đề máy SOF
+       (KeASSR_U_AStop12VBatSOFMin) từ ~12.0V / 7.6V lên 20.0V (lớn hơn điện áp
+       máy phát ~14.5V) để ECU tự ức chế tắt máy tạm thời tại đèn đỏ.
+     * Tùy chọn ức chế kép kèm ngưỡng nhiệt độ ngoài trời tối thiểu
+       (KeASSR_T_AStopAmbTempMin = 90°C) trên các hộp E80 / E98 / E78 có hỗ trợ.
+   - Bấm "TẮT Auto Start-Stop (A) — An toàn (20V)" hoặc "Bật lại Zin (ON)", sau
+     đó bấm "Lưu & Tính lại Checksum" hoặc "Lưu thành file mới..." (*_StartStopOff)
+     để tự tính lại toàn bộ SB0..SB2 + CS1 + CS2, đóng gói lại & xác minh hậu ghi.
+   - Tự động chặn sửa các file ký số RSA-2048 (0301) ở chế độ chỉ đọc.
+
+--------------------------------------------------------------------------------
 6. SOI & XÁC THỰC CHỮ KÝ 864B GM RSA-2048 3 LỚP (NÚT "Soi 864B RSA")
 --------------------------------------------------------------------------------
    Phân tích chi tiết cấu trúc khối chữ ký GM 0301 (864B / 876B / 880B) hỗ trợ
@@ -300,6 +319,14 @@ MỤC LỤC / CONTENTS / 目录:
    - Tìm kiếm & Thay đổi Giới hạn Vòng tua máy (RPM Limiter — EOSC):
        GM_DPS_ChecksumTool.exe --rpm "goi_ecm.zip" "Flash-5740-Ori.bin"
        GM_DPS_ChecksumTool.exe --rpm-set=drive=7000,pn=5000,rev=5000,sync=1 [--no-backup] "goi_ecm.zip"
+   - Điều chỉnh Quạt két nước (FANC / THMC):
+       GM_DPS_ChecksumTool.exe --fan "goi_ecm.zip" "Flash-5740-Ori.bin"
+       GM_DPS_ChecksumTool.exe --fan-set=time=180,temp_on=98,temp_cont=94,shift_c=-5 [--no-backup] "goi_ecm.zip"
+   - Kiểm tra & Tắt/Bật Auto Start-Stop (A) (GM ACDelco ASSR):
+       GM_DPS_ChecksumTool.exe --startstop "goi_ecm.zip" "Flash-5740-Ori.bin"
+       GM_DPS_ChecksumTool.exe --startstop-set=off [--no-backup] "goi_ecm.zip"
+       GM_DPS_ChecksumTool.exe --startstop-set=off,volt=20,temp=1 [--no-backup] "goi_ecm.zip"
+       GM_DPS_ChecksumTool.exe --startstop-set=on [--no-backup] "goi_ecm.zip"
    - Xác thực chữ ký 864B RSA-2048 3 lớp:
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "file_hoac_goi.zip"
    - Tính Seed-Key GM 2-byte:
@@ -337,7 +364,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. OVERVIEW
-   GM DPS Checksum Tool v2.4.0 (Copyright © NTK's) is a standalone single-file
+   GM DPS Checksum Tool v2.5.0 (Copyright © NTK's) is a standalone single-file
    Windows utility (.NET Framework 4.5+, built as x86 to load all 32-bit SAE
    J2534 PassThru drivers natively on both 32-bit and 64-bit Windows):
    - Automatic checksum verification & recalculation for ECM (E37..E98 + Full Flash
@@ -473,6 +500,21 @@ MỤC LỤC / CONTENTS / 目录:
    - Atomic save with automatic checksum recalculation, repack & verification.
 
 --------------------------------------------------------------------------------
+5D. AUTO START-STOP (A) DISABLE / RESTORE ("Auto Start-Stop")
+--------------------------------------------------------------------------------
+   Locates and cleanly disables GM ACDelco ASSR (Auto Stop Start Request)
+   calibrations (verified from official GM A2L) in segment 0x8506 & 3-6MB Full
+   Flash across E39A, E78, E80, E83, E84, E92, and E98:
+   - 100% Safe Industry-Standard Inhibit (ZERO DTC, ZERO CEL, ZERO (A) fault):
+     raises KeASSR_U_AStop12VBatVoltMin & KeASSR_U_AStop12VBatSOFMin from stock
+     (~12.0V / 7.6V) to 20.0V (above alternator output) so ECM cleanly inhibits
+     Auto-Stop. Optional dual-inhibit with KeASSR_T_AStopAmbTempMin = 90°C on
+     E80/E98/E78.
+   - 1-click Disable (20V) / Restore Stock (12.0V) with atomic save, automatic
+     SB0..SB2 + CS1 + CS2 checksum recalculation, repack & post-write verify.
+   - Blocks modifications on RSA-2048 signed (0301) files (read-only).
+
+--------------------------------------------------------------------------------
 6. 864B GM 0301 3-LAYER RSA-2048 VERIFIER ("864B RSA")
 --------------------------------------------------------------------------------
    Inspects and verifies GM 0301 signature blocks (864B / 876B / 880B), with
@@ -558,6 +600,10 @@ MỤC LỤC / CONTENTS / 目录:
    - Locate / Edit Cooling Fan Runtime & Coolant Temp (GM ACDelco FANC/THMC):
        GM_DPS_ChecksumTool.exe --fan "ecm_pkg.zip" "fullflash.bin"
        GM_DPS_ChecksumTool.exe --fan-set=time=180,temp_on=98,temp_cont=94,shift_c=-5 [--no-backup] "ecm_pkg.zip"
+   - Locate / Disable / Restore Auto Start-Stop (A) (GM ACDelco ASSR):
+       GM_DPS_ChecksumTool.exe --startstop "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --startstop-set=off [--no-backup] "ecm_pkg.zip"
+       GM_DPS_ChecksumTool.exe --startstop-set=on [--no-backup] "ecm_pkg.zip"
    - Verify 864B 3-Layer RSA-2048 signatures:
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "file_or_pkg.zip"
    - Compute GM 2-byte Seed-Key:
@@ -592,7 +638,7 @@ MỤC LỤC / CONTENTS / 目录:
 ================================================================================
 
 1. 软件简介
-   GM DPS 校验和工具 v2.4.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
+   GM DPS 校验和工具 v2.5.0（版权所有 © NTK's）是一款单文件独立运行的 Windows
    工具（支持 Win10/11 内置 .NET Framework 4.5+，采用 x86 编译以原生直接加载
    全部 32 位 J2534 OBD 诊断盒驱动），涵盖 GM DPS 刷写包常用全套功能：
    - ECM (E37..E98/MR140 及 Full Flash) / TCM / FSCM / BCM / IPC / HVAC / K41 /
@@ -701,6 +747,16 @@ MỤC LỤC / CONTENTS / 目录:
      FANC 17 点占空比 (%)，保存自动重算校验和并打包验证。
 
 --------------------------------------------------------------------------------
+5D. 自动启停 (A) 关闭与恢复（“启停关闭 (A)”按钮）
+--------------------------------------------------------------------------------
+   自动识别 GM ACDelco ASSR（0x8506 标定与 3-6MB 全闪存，支持 E39A、E78、E80、
+   E83、E84、E92、E98）：
+   - 100% 安全无故障方案：将 KeASSR_U_AStop12VBatVoltMin 与 KeASSR_U_AStop12VBatSOFMin
+     由原厂 ~12.0V / 7.6V 提升至 20.0V（高于发电机 14.5V），实现无 DTC、无故障灯、
+     无 (A) 报错关闭自动启停；支持 E80/E98/E78 环境温度双重抑制 (90°C) 及一键恢复原厂。
+   - 保存时自动重算 SB0..SB2 + CS1 + CS2 校验和并重新打包验证；自动拦截 RSA-2048 (0301)。
+
+--------------------------------------------------------------------------------
 6. 864B 三层 RSA-2048 验签与结构分析（“864B 验签”按钮）
 --------------------------------------------------------------------------------
    支持完整校验 GM 0301 签名块（864B / 876B / 880B），自动解包 GZip 与 0402+LZMA1：
@@ -766,6 +822,10 @@ MỤC LỤC / CONTENTS / 目录:
    - 查找与修改冷却风扇运行时间与水温阈值 (FANC/THMC)：
        GM_DPS_ChecksumTool.exe --fan "ecm_pkg.zip" "fullflash.bin"
        GM_DPS_ChecksumTool.exe --fan-set=time=180,temp_on=98,temp_cont=94,shift_c=-5 [--no-backup] "ecm_pkg.zip"
+   - 查找与关闭/恢复自动启停 (A) (GM ACDelco ASSR)：
+       GM_DPS_ChecksumTool.exe --startstop "ecm_pkg.zip" "fullflash.bin"
+       GM_DPS_ChecksumTool.exe --startstop-set=off [--no-backup] "ecm_pkg.zip"
+       GM_DPS_ChecksumTool.exe --startstop-set=on [--no-backup] "ecm_pkg.zip"
    - 864B 三层 RSA-2048 验签：
        GM_DPS_ChecksumTool.exe --rsa-verify [--root=root.pem] [--payload=pay.bin] "文件或包.zip"
    - GM 2 字节种子密钥：
@@ -791,5 +851,5 @@ MỤC LỤC / CONTENTS / 目录:
    - 校验和通过仅代表文件完整性正确，不代表标定内容已在实车验证安全。
 
 ================================================================================
-  Copyright © NTK's  —  GM DPS Checksum Tool v2.4.0
+  Copyright © NTK's  —  GM DPS Checksum Tool v2.5.0
 ================================================================================

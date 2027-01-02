@@ -1,10 +1,10 @@
 {
   "package": "com.ntk.hudbridge",
-  "versionCode": 346,
-  "versionName": "3.0.9",
+  "versionCode": 347,
+  "versionName": "3.0.10",
   "apk": "app/HudBridge.apk",
-  "size": 17255131,
-  "sha256": "fe57ed83cdbf0f3eb47a011757d77d8f54d18c8877c7c3a26981635d8edb83f8",
-  "notes": "",
-  "updatedAt": "2027-01-02 08:40:16"
+  "size": 17259227,
+  "sha256": "a4290b88eda1320250a0cd906c109d267e98e57eaf4842a26af1baea004944ec",
+  "notes": "Tu cap full quyen 1 cham tren man BYD DiLink (khong con bao loi IVI khong ho tro), nang cap BYD Shell V28 (GRANT_FULL + tu dong bo quyen) va giu nguyen canh bao XADAS vang/do tren HUD.",
+  "updatedAt": "2027-01-02 10:08:03"
 }
